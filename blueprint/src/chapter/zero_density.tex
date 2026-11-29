@@ -410,7 +410,7 @@ We can improve this bound as follows:
 
 The arguments can be pushed to some $\sigma$ below $17/22$, but in that range the estimate in Corollary \ref{further_ivic_zero} becomes superior, so we do not pursue this further.
 
-\begin{proof}\uses{zero-large-cor3, hb-12, jutila-lvt, borg-lv-simp}  We apply Corollary \ref{zero-large-cor3} with $\tau_0 := \min( \frac{ 9(3\sigma-2)}{2}, \frac{8(2\sigma-1)}{3} )$.  For future reference we note that
+\begin{proof}\uses{zero-large-cor2, hb-12, jutila-lvt, borg-lv-simp}  We apply Corollary \ref{zero-large-cor2} with $\tau_0 := \min( \frac{ 9(3\sigma-2)}{2}, \frac{8(2\sigma-1)}{3} )$.  For future reference we note that
 \begin{equation}\label{slope}
     \frac{1}{3} < \frac{3-3\sigma}{\tau_0} < \frac{1}{2}.
 \end{equation}
@@ -429,12 +429,16 @@ $2\tau - 12 (\sigma-1/2)$ in $\tau$ exceeds that of $\frac{\tau}{\tau_0} (3-3\si
 $$ 8\tau_0/3 - 12 (\sigma-1/2) \leq 4 -4\sigma$$
 or equivalently $\tau_0 \leq \frac{3(4\sigma-1)}{4}$, which one can easily check to be the case.
 
-Now we prove \eqref{lv-st}.  Set $\rho := \LV(\sigma,\tau)$.  From the $k=3$ case of Theorem \ref{jutila-lvt} we again have
-\eqref{rhomax}, which implies the required bound $\rho \leq \frac{\tau}{\tau_0}(3-3\sigma)$ unless one has
-\begin{equation}\label{tau-lower}
-    \tau \geq - \max( \frac{10-16\sigma}{3}, 18-24\sigma) / (1 - \frac{3-3\sigma}{\tau_0})
+Now we prove \eqref{lv-st}.  Set $\rho := \LV(\sigma,\tau)$.  From the $k=4$ case of Theorem \ref{jutila-lvt} we have
+\begin{equation}\label{rhomax4}
+    \rho \leq \max \bigg(2-2\sigma, \tau + \frac{7-11\sigma}{2}, \tau + 24-32\sigma \bigg),
 \end{equation}
-In this regime, one can also check from \eqref{rhomax} that
+which implies the required bound $\rho \leq \frac{\tau}{\tau_0}(3-3\sigma)$ unless one has
+\begin{equation}\label{tau-lower}
+    \tau \geq - \max( \frac{7-11\sigma}{2}, 24-32\sigma) / (1 - \frac{3-3\sigma}{\tau_0})
+\end{equation}
+(The $k=3$ case of Theorem \ref{jutila-lvt} does not suffice here: at $\sigma = 17/22$, $\tau = 23/20$ it gives only $\rho \leq 133/220$, which exceeds $\frac{\tau}{\tau_0}(3-3\sigma) = 23/42$, and Corollary \ref{borg-lv-simp} cannot close the gap at that point.)
+In this regime, one can also check from \eqref{rhomax4} that
 $$ \rho \leq \min(1, 4-2\tau)$$
 (with room to spare) so we may apply Corollary \ref{borg-lv-simp} to obtain
 \begin{equation}\label{40-alt}
@@ -452,9 +456,9 @@ and
 $$ \alpha_1 := \frac{\tau}{3} - \frac{2}{3} (7\sigma-5) - \alpha_2/6.$$
 With this choice, the expressions $\alpha_1+\alpha_2/2 + 2-2\sigma$ and $-2\alpha_1 + \tau + 12 - 16 \sigma$ are both equal to
 $\frac{\tau}{3} + \frac{16-20\sigma}{3} + \frac{\alpha_2}{3}$, while $-\alpha_2 + 2\tau+4-8\sigma$ is equal to
-$$ \frac{\tau}{3} + \frac{16-20\sigma}{3} + \frac{\alpha_2}{3} - \frac{4}{3} \left(\alpha_2 - \frac{5\tau}{4} - (1+\sigma)\right)$$
+$$ \frac{\tau}{3} + \frac{16-20\sigma}{3} + \frac{\alpha_2}{3} - \frac{4}{3} \left(\alpha_2 - \left(\frac{5\tau}{4} - (1+\sigma)\right)\right)$$
 which is less than or equal to the previous expression by definition of $\alpha_2$.  Finally, the expression
-$4\alpha_1 + 1+\max(2,2\tau-2)-4\sigma$ is equal to
+$4\alpha_1 + 2+\max(1,2\tau-2)-4\sigma$ is equal to
 $$ \frac{4\tau}{3} + \frac{46-68\sigma}{3} + \max(1,2\tau-2) - \frac{2\alpha_2}{3}.$$
 Thus it remains to show the bounds
 \begin{equation}\label{bound-1}
@@ -469,11 +473,13 @@ and
 \end{equation}
 For \eqref{bound-1}, we trivially have $2-2\sigma \leq \frac{\tau}{\tau_0}(3-3\sigma)$ since $\tau \geq 2\tau_0/3$, and the slope of $\frac{5\tau}{4} - (1+\sigma) + 2-2\sigma$ in $\tau$ certainly exceeds $\frac{3-3\sigma}{\tau_0}$ by \eqref{slope}, so it suffices to check the endpoint
 $$ \frac{5\tau_0}{4} - (1+\sigma) + 2-2\sigma \leq 3-3\sigma$$
-which one can check to be valid for $\sigma \leq 4/5$. Now we turn to \eqref{taut}.  From \eqref{slope} it suffices to show that
+which one can check to be valid for $\sigma \leq 4/5$. Now we turn to \eqref{taut}.  When $\alpha_2 > 0$ the left-hand side of \eqref{taut} has slope $3/4$ in $\tau$, which exceeds that of the right-hand side by \eqref{slope}; when $\alpha_2 = 0$ it has slope $1/3$, which is less.  So it suffices to show that
 $$ \frac{\tau_0}{3} + \frac{16-20\sigma}{3} + \frac{\frac{5\tau_0}{4} - (1+\sigma)}{3} \leq 3 -3 \sigma$$
-and
-$$ \frac{\tau}{3} + \frac{16-20\sigma}{3} + \frac{0}{3} \leq 2 -2 \sigma.$$
-The former is an identity, and the latter simplifies to $\tau \geq 14\sigma-10$, which one can check follows from \eqref{tau-lower} (with some room to spare) in the regime $38/49 \leq \sigma \leq 4/5$, giving the claim.  Finally, for \eqref{tar} it suffices to show that
+and that
+\begin{equation}\label{taut-zero}
+ \frac{\tau}{3} + \frac{16-20\sigma}{3} \leq \frac{\tau}{\tau_0} (3-3\sigma)
+\end{equation}
+at the smallest $\tau$ allowed by \eqref{tau-lower}.  The former is an identity.  As for \eqref{taut-zero}, by \eqref{slope} it is equivalent to $\tau \geq (16-20\sigma)/(3\frac{3-3\sigma}{\tau_0} - 1)$, which one can check follows from \eqref{tau-lower} (with some room to spare) in the regime $38/49 \leq \sigma \leq 4/5$, giving the claim.  Finally, for \eqref{tar} it suffices to show that
 $$ \frac{4\tau}{3} + \frac{46-68\sigma}{3}  + \max(1,2\tau_0-2) - \frac{2(\frac{5\tau}{4} - (1+\sigma))}{3} \leq \frac{\tau}{\tau_0} (3-3\sigma)$$
 which by \eqref{slope} would follow from
 $$ \frac{4\tau_0}{3} + \frac{46-68\sigma}{3} + \max(1,2\tau_0-2) - \frac{2(\frac{5\tau_0}{4} - (1+\sigma))}{3} \leq 3-3\sigma$$
@@ -492,10 +498,9 @@ As before, we conclude that the quantities $\alpha_1+\alpha_2/2 + 2-2\sigma$ and
 For \eqref{bound-1} we argue as before to reduce to showing that
 $$ 11 - 16 \sigma + \tau_0 + 2 - 2 \sigma \leq 3 - 3\sigma$$
 which one can check to be true (with room to spare) for $\sigma \geq 17/22$.  For \eqref{taut}, we use \eqref{slope} as before to reduce to showing that
-$$ \frac{\tau_0}{3} + \frac{16-20\sigma}{3} + \frac{11 - 16 \sigma + \tau}{3} \leq 3 -3 \sigma$$
-and
-$$ \frac{\tau}{3} + \frac{16-20\sigma}{3} + \frac{0}{3} \leq 2 -2 \sigma.$$
-The first inequality is an identity, and the latter again reduces to  $\tau \geq 14\sigma-10$ which one can check follows from \eqref{tau-lower}.  For \eqref{tar} it suffices to show that
+$$ \frac{\tau_0}{3} + \frac{16-20\sigma}{3} + \frac{11 - 16 \sigma + \tau_0}{3} \leq 3 -3 \sigma$$
+and \eqref{taut-zero} at the smallest $\tau$ allowed by \eqref{tau-lower}.
+The first inequality is an identity, and the latter again reduces to $\tau \geq (16-20\sigma)/(3\frac{3-3\sigma}{\tau_0} - 1)$, which one can check follows from \eqref{tau-lower} in the regime $17/22 \leq \sigma \leq 38/49$.  For \eqref{tar} it suffices to show that
 $$ \frac{4\tau}{3} + \frac{46-68\sigma}{3}  + 1 - \frac{2(11 - 16 \sigma + \tau)}{3} \leq \frac{\tau}{\tau_0} (3-3\sigma)$$
 which by \eqref{slope} follows from
 $$ \frac{4\tau_0}{3} + \frac{46-68\sigma}{3}  + 1 - \frac{2(11 - 16 \sigma + \tau_0)}{3} \leq 3 - 3\sigma,$$
@@ -565,7 +570,7 @@ We take the following choices of $(k, \ell)$ (found with the aid of computer ass
 \]
 Of these exponent pairs:
 \begin{itemize}
-    \item $(\frac{11}{85}, \frac{59}{85})$ is the intersection of the lines $k = 1/5$ and $15\ell + 20k = 13$;
+    \item $(\frac{11}{85}, \frac{59}{85})$ is the intersection of the lines $k = 11/85$ and $15\ell + 20k = 13$;
     \item $(\frac{391}{4595}, \frac{3461}{4595})$ is an intersection of the line $15\ell + 20k = 13$ and the boundary of $H$;
     \item all other exponent pairs are vertices of $H$.
 \end{itemize}
@@ -586,7 +591,7 @@ The desired result follows from taking a minimum over the implied bounds. Sharpe
 $$  \LV(\sigma,\tau) \leq \max( 2-2\sigma, \tau + 9-12\sigma, \tau - \frac{84\sigma-65}{6})$$
 for all $\tau \geq 0$.  Meanwhile, applying Lemma \ref{zeta-from-exp} with the exponent pair $(2/7,4/7)$ we have
 $$ \LV_\zeta(\sigma,\tau) \leq \max( \tau + (3-6\sigma), 3\tau + 19(1/2-\sigma)).$$
-We apply Corollary \ref{zero-large-cor2} with $\tau_0 := \max( \frac{30\sigma-11}{8}, \frac{6\sigma+3}{4} )$, and reduce to showing that \eqref{lvo} for $2\tau_0/3 \leq \tau \leq \tau_0$ and \eqref{lvoz} for $2 \leq \tau < 4\tau_0/3$.  But this follows from the preceding estimates after routine calculations.
+We apply Corollary \ref{zero-large-cor2} with $\tau_0 := \min( \frac{30\sigma-11}{8}, \frac{6\sigma+3}{4} )$, and reduce to showing that \eqref{lvo} for $2\tau_0/3 \leq \tau \leq \tau_0$ and \eqref{lvoz} for $2 \leq \tau < 4\tau_0/3$.  But this follows from the preceding estimates after routine calculations.
 \end{proof}
 
 One can also use bounds on $\mu$ to obtain zero density theorems:
@@ -612,7 +617,7 @@ $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, m(2-4\sigma) + m\tau, \min( X, Y ))$$
 where
 $$ X := 2\tau/3 + 4m(3-4\sigma)/3$$
 and
-$$ Y := \max( \tau + 3m(3-4\sigma), (k+\ell)\tau/k + k(1+2k+2\ell)(3-4\sigma)/k).$$
+$$ Y := \max( \tau + 3m(3-4\sigma), (k+\ell)\tau/k + m(1+2k+2\ell)(3-4\sigma)/k).$$
 \end{lemma}
 
 \begin{proof}  See \cite[(11.74)]{ivic}.
