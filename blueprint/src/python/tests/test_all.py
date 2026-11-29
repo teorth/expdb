@@ -9,6 +9,7 @@ sys.path[:0] = [_TESTS_DIR, os.path.dirname(_TESTS_DIR)]
 
 # Tests will run as part of these imports
 import test_affine2
+import test_affine_envelope_regression
 
 print("All Affine2 test cases passed.")
 
@@ -31,6 +32,9 @@ import test_polynomial
 print("All Polynomial test cases passed.")
 
 import test_polytope
+import test_coverage_regression
+import test_equality_regression
+import test_subset_regression
 
 print("All Polytope test cases passed.")
 
@@ -38,10 +42,15 @@ import test_rationalfunction
 import test_rationalfunction_eq_regression
 import test_rational_roots_regression
 import test_rational_subtraction
+import test_function_degree_regression
+import test_polynomial_input_regression
 
 print("All RationalFunction test cases passed.")
 
 import test_region
+import test_region_projection_regression
+import test_unbounded_projection_regression
+import test_thin_union_regression
 
 print("All Region test cases passed.")
 

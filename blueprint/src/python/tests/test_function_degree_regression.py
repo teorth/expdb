@@ -26,3 +26,8 @@ def test_nonconstant_denominator_is_not_affine():
     reciprocal = function((1,), (1, 0))
     assert not reciprocal.is_constant()
     assert not reciprocal.is_affine()
+
+
+test_monomials_have_their_actual_degree()
+test_leading_zeros_do_not_raise_degree()
+test_nonconstant_denominator_is_not_affine()

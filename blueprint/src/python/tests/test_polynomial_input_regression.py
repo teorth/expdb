@@ -18,3 +18,8 @@ def test_single_coefficient_input_unchanged():
     function = RationalFunction2([2], Interval(0, 1))
     assert function._num_coeffs == (2,)
     assert function._den_coeffs == (1,)
+
+
+test_multi_coefficient_polynomial_input()
+test_rational_pair_input_unchanged()
+test_single_coefficient_input_unchanged()
