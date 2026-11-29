@@ -71,6 +71,17 @@ jobs:
       - name: Check public Lean declarations
         run: lake exe checkdecls scripts/lean_declarations.txt
 
+      # On pushes to main, docgen-action also builds API docs for the whole dependency tree.
+      # Without a cached copy, building docs for all of Mathlib exceeds the runner's 16 GB of RAM
+      # ("cannot allocate memory"), so add swap first.
+      - name: Add swap space for API docs
+        if: github.event_name == 'push'
+        run: |
+          sudo fallocate -l 12G /docs-swapfile
+          sudo chmod 600 /docs-swapfile
+          sudo mkswap /docs-swapfile
+          sudo swapon /docs-swapfile
+          free -h
       - name: Compile blueprint and documentation
         uses: leanprover-community/docgen-action@56023ee2a4b3630c1071825be5bafdb43f540bbd # supports ruby-version and PR homepage builds
         with:
