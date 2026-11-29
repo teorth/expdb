@@ -26,11 +26,21 @@ Python code is stored in [this directory](https://github.com/teorth/expdb/tree/m
 
 ## Contributing to Lean code
 
-Lean code is stored in [this directory](https://github.com/teorth/expdb/tree/main/Expdb).  A formalization effort is underway, but at present it covers only a small portion of the blueprint (the basic notation, $L^2$ integral estimate, and exponential sum growth exponent chapters); contributions extending it to further chapters are very welcome.  If you would like to work on a substantial piece of formalization, please do not hesitate to discuss it with the maintainers of the ANTEDB first, or raise a suitable [issue on the Github repository](https://github.com/teorth/expdb/issues), in order to coordinate with any other contributors.
+Lean code is stored in [this directory](https://github.com/teorth/expdb/tree/main/Expdb).  A formalization effort is underway, but at present it covers only a small portion of the blueprint (the basic notation, $L^2$ integral estimate, exponential sum growth exponent, and exponent pair chapters); contributions extending it to further chapters are very welcome.  If you would like to work on a substantial piece of formalization, please do not hesitate to discuss it with the maintainers of the ANTEDB first, or raise a suitable [issue on the Github repository](https://github.com/teorth/expdb/issues), in order to coordinate with any other contributors.
 
 When a blueprint result is formalized, annotate its statement in the blueprint with the `\lean{}` macro, listing the names of the corresponding Lean declarations, together with the `\leanok` macro.  Every declaration named in a `\lean{}` macro must also be listed in [lean_declarations.txt](https://github.com/teorth/expdb/blob/main/scripts/lean_declarations.txt), which is checked against the compiled Lean code by continuous integration; a renamed declaration therefore has to be updated in all three places.
 
 Where a blueprint convention already has a standard Mathlib representation, please use that representation rather than introducing a new one.  Lean docstrings should refer to blueprint results by their label (for instance `beta-def`) rather than by their number, as the numbering is liable to change.
+
+Every Lean file begins with the following copyright header, placed before the `module` line; individual contributions are recorded in the Git history.
+
+```lean
+/-
+Copyright (c) 2026 Expdb contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Expdb contributors
+-/
+```
 
 ## A note on notational conventions
 
