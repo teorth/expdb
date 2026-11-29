@@ -19,3 +19,7 @@ def test_simplification_preserves_segment_outside_full_dimensional_component():
     before = [region.contains(point) for point in points]
     region.simplify()
     assert [region.contains(point) for point in points] == before
+
+
+test_simplification_preserves_isolated_point()
+test_simplification_preserves_segment_outside_full_dimensional_component()
