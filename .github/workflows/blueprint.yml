@@ -42,7 +42,9 @@ permissions:
 
 jobs:
   build_project:
-    runs-on: ubuntu-latest
+    # Pinned: on the ubuntu-26.04 image (ubuntu-latest since 2026-10-30), doc-gen4's
+    # `<package>:srcUri.github` targets fail with errno 12 when Lake spawns git.
+    runs-on: ubuntu-24.04
     name: Build project
     steps:
       - name: Cleanup to free disk space
@@ -72,11 +74,14 @@ jobs:
         run: lake exe checkdecls scripts/lean_declarations.txt
 
       # On pushes to main, docgen-action also builds API docs for the whole dependency tree.
-      # Without a cached copy, building docs for all of Mathlib exceeds the runner's 16 GB of RAM
-      # ("cannot allocate memory"), so add swap first.
-      - name: Add swap space for API docs
+      # Without a cached copy, Lake fails to spawn the `git` subprocesses behind the
+      # `<package>:srcUri.github` targets ("resource exhausted (error code: 12, cannot allocate
+      # memory)") even with free RAM: the kernel's heuristic overcommit check refuses to fork
+      # the large Lake process. Allow overcommit, and add swap for genuine memory pressure.
+      - name: Prepare memory for API docs
         if: github.event_name == 'push'
         run: |
+          sudo sysctl -w vm.overcommit_memory=1
           sudo fallocate -l 12G /docs-swapfile
           sudo chmod 600 /docs-swapfile
           sudo mkswap /docs-swapfile
