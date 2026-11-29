@@ -363,34 +363,6 @@ def zero_density_estimates_examples():
         "Best zero density estimate",
     )
 
-def zero_density_estimates_examples2():
-    hypotheses = Hypothesis_Set()
-
-    # Large value estimates
-    hypotheses.add_hypothesis(lv.large_value_estimate_L2)
-    hypotheses.add_hypotheses(
-        literature.find_hypothesis(
-            hypothesis_type="Large value estimate", keywords="Jutila, k = 3"
-        )
-    )
-    for k in range(2, 10):
-        hypotheses.add_hypothesis(lv.raise_to_power_hypothesis(k))
-
-    # Zeta large value estimates
-    hypotheses.add_hypothesis(
-        literature.find_hypothesis(
-            hypothesis_type="Zeta large value estimate", keywords="Heath-Brown"
-        )
-    )
-
-    zd.approximate_sup_LV_on_tau(hypotheses, lambda s: frac(7, 3) * s - frac(1, 3))
-    zdt = zd.compute_best_zero_density_estimate(hypotheses, Interval(frac(1, 2), 1))
-    print("Verifying Heath-Brown's zero-density estimate")
-    print("A(x)(1-x) \\leq")
-    for h in zdt:
-        h.recursively_list_proofs()
-    plot(zdt, "Heath-Brown zero density estimate")
-
 def zero_density_estimates_examples3():
     hypotheses = Hypothesis_Set()
     hypotheses.add_hypothesis(lv.large_value_estimate_L2)
@@ -583,7 +555,6 @@ def all_examples():
     large_values_examples()
     # zeta_large_values_examples()
     # zero_density_estimates_examples()
-    # zero_density_estimates_examples2()
     # zero_density_estimates_examples3()
     # zero_density_estimates_examples4()
     # lver_to_zero_density_example()
