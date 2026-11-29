@@ -35,6 +35,7 @@ import test_polytope
 print("All Polytope test cases passed.")
 
 import test_rationalfunction
+import test_rationalfunction_eq_regression
 import test_rational_roots_regression
 import test_rational_subtraction
 
