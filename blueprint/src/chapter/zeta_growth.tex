@@ -134,7 +134,31 @@ for large $T$, giving the claim.
 \begin{theorem}[Historical bounds]\label{mu-hist}\uses{zeta-grow-def}  The upper bounds on $\mu(\sigma)$ given by Table \ref{mu-table} are known.
 \end{theorem}
 
-\textbf{TODO: supplement as many of these citations as possible with derivations from other exponents and relations in the database}
+\begin{table}[ht]
+\caption{Derivations of the entries of Table \ref{mu-table} from the current sharpest bounds.}
+\label{mu-derived-table}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}
+\hline
+Reference & Implied by & Derived from \\
+\hline
+Walfisz--Kolesnik (1985), $\mu(1/2)$ entries & $\mu(1/2) \le 13/84$ & \Cref{exp-pair-mu} applied to Bourgain's pair $(13/84, 1/2+13/84)$ \\
+\hline
+Bombieri--Iwaniec, Watt, Huxley--Kolesnik, Huxley (1993, 2005) & $\mu(1/2) \le 13/84$ & same as above \\
+\hline
+Huxley (1996) & $\mu(1934/3655) \le 0.14227\ldots$ & First line of \Cref{mu_est_thm} \\
+\hline
+Sargos (2003) & $\mu(49/51) \le 0.0036$, $\mu(361/370) \le 0.0017$ & \Cref{hb_mu_bounds} ($k=8,9$ and $k=10,11$) and convexity (\Cref{zeta-convex}) \\
+\hline
+Lelechenko (2014) & $\mu(3/5) \le 0.1126$, $\mu(4/5) \le 0.0416$ & Second and sixth lines of \Cref{mu_est_thm} \\
+\hline
+Heath-Brown (2017) & $\mu(\sigma) \le \tfrac{2}{13}\sqrt{10}(1-\sigma)^{3/2}$ & \Cref{mu_est_thm}, since $\tfrac{2}{13}\sqrt{10} < \tfrac{8}{63}\sqrt{15}$ \\
+\hline
+Heath-Brown (2020) & $\mu(11/15) \le 0.0618$ & Fifth line of \Cref{mu_est_thm} \\
+\hline
+\end{tabular}
+\end{table}
 
 \begin{table}[ht]
 \caption{Historical bounds on $\mu(\sigma)$ for $1/2 \le \sigma \le 1$, and the exponent pair generating them (if applicable).}
