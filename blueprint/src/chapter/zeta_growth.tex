@@ -134,26 +134,39 @@ for large $T$, giving the claim.
 \begin{theorem}[Historical bounds]\label{mu-hist}\uses{zeta-grow-def}  The upper bounds on $\mu(\sigma)$ given by Table \ref{mu-table} are known.
 \end{theorem}
 
-\textbf{TODO:} derive the pre-1985 entries (Walfisz through Kolesnik) directly from the exponent pairs / relations in the database, rather than merely bounding them by stronger results.
+The entries from Walfisz (1924) to Kolesnik (1985) follow from Corollary \ref{exp-pair-mu} applied to
+$(k,k+1/2)$ for any $13/84 \le k \le 1/4$, which is an exponent pair by Corollary \ref{exp-pair-closed}
+since it lies on the segment joining $(13/84,55/84)$ and $(1/4,3/4)$. The original arguments of these
+authors are not reproduced here.
 
 \begin{table}[ht]
-\caption{Derivations of the entries of Table \ref{mu-table} from the current sharpest bounds.}
+\caption{Derivations of entries of Table \ref{mu-table} from other results in the database.}
 \label{mu-derived-table}
 \centering
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|l|l|}
 \hline
-Reference & Implied by & Derived from \\
+Reference & Implied bound & Derived from \\
 \hline
-Hardy--Littlewood (1923) & $\mu(1/2) \le 1/6$ & \Cref{exp-pair-mu} applied to the pair $(1/6, 2/3)$ in Table \ref{mu-table} \\
+Hardy--Littlewood (1923) & $\mu(1/2) \le 1/6$ & \Cref{exp-pair-mu}, pair $(1/6,2/3)$ from \Cref{vdc-class} \\
 \hline
-Walfisz--Kolesnik (1985), $\mu(1/2)$ entries & $\mu(1/2) \le 13/84$ & \Cref{exp-pair-mu} applied to Bourgain's pair $(13/84, 1/2+13/84)$ \\
+Bombieri--Iwaniec (1985) & $\mu(1/2) \le 9/56$ & \Cref{exp-pair-mu}, \Cref{line-sym}(i) \\
 \hline
-Bombieri--Iwaniec, Watt, Huxley--Kolesnik, Huxley (1993, 2005) & $\mu(1/2) \le 13/84$ & same as above \\
+Watt (1989) & $\mu(1/2) \le 89/560$ & \Cref{exp-pair-mu}, \Cref{line-sym}(ii) \\
 \hline
-Huxley (1996) & $\mu(1934/3655) \le 0.14227\ldots$ & First line of \Cref{mu_est_thm} \\
+Huxley--Kolesnik (1991) & $\mu(1/2) \le 17/108$ & \Cref{exp-pair-mu}, \Cref{line-sym}(iii) \\
 \hline
-Sargos (2003) & $\mu(49/51) \le 0.0036$, $\mu(361/370) \le 0.0017$ & \Cref{hb_mu_bounds} ($k=8,9$ and $k=10,11$) and convexity (\Cref{zeta-convex}) \\
+Huxley (1993) & $\mu(1/2) \le 89/570$ & \Cref{exp-pair-mu}, \Cref{line-sym}(iv) \\
+\hline
+Huxley (2005) & $\mu(1/2) \le 32/205$ & \Cref{exp-pair-mu}, \Cref{line-sym}(v) \\
+\hline
+Bourgain (2017) & $\mu(1/2) \le 13/84$ & \Cref{exp-pair-mu}, \Cref{line-sym}(vi) \\
+\hline
+Huxley (1996) & $\mu(1934/3655) \le 6299/43860$ & \Cref{exp-pair-mu}, \Cref{exp_pair_bombieri-iwaniec}(ii) \\
+\hline
+Sargos (2003) & $\mu(49/51) \le 1/204$ & \Cref{exp-pair-mu}, \Cref{exp_pair_deriv_test}(ii) \\
+\hline
+Sargos (2003) & $\mu(361/370) \le 0.0017$ & \Cref{hb_mu_bounds} ($k=10,11$) and convexity \\
 \hline
 Lelechenko (2014) & $\mu(3/5) \le 0.1126$, $\mu(4/5) \le 0.0416$ & Second and sixth lines of \Cref{mu_est_thm} \\
 \hline
@@ -161,59 +174,7 @@ Heath-Brown (2017) & $\mu(\sigma) \le \tfrac{2}{13}\sqrt{10}(1-\sigma)^{3/2}$ & 
 \hline
 Heath-Brown (2020) & $\mu(11/15) \le 0.0618$ & Fifth line of \Cref{mu_est_thm} \\
 \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\caption{Historical bounds on $\mu(\sigma)$ for $1/2 \le \sigma \le 1$, and the exponent pair generating them (if applicable).}
-\label{mu-table}
-\centering
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|c|}
-\hline
-Reference & Results & Exponent pair \\
-\hline
-Hardy--Littlewood (1923) \cite{hardy_littlewood_1923} & $\mu(1/2) \le 1/6$ & (1/6, 2/3)\\
-\hline
-Walfisz (1924) \cite{walfisz_1924} & $\mu(1/2) \le 193/988$ & \\
-\hline
-Titchmarsh (1932) \cite{titchmarsh_van_1931} & $\mu(1/2) \leq 27/164$ & \\
-\hline
-Phillips (1933) \cite{phillips_zeta_1933} & $\mu(1/2) \leq 229/1392$ & \\
-\hline
-Titchmarsh (1942) \cite{titchmarsh_order_1942}  & $\mu(1/2) \leq 19/116$ & \\
-\hline
-Min (1949) \cite{min_on_1949} & $\mu(1/2) \leq 15/92$ & \\
-\hline
-Haneke (1962) \cite{haneke_verscharfung_1963} & $\mu(1/2) \leq 6/37$&  \\
-\hline
-Kolesnik (1973) \cite{kolesnik_1973} & $\mu(1/2) \leq 173/1067$ & \\
-\hline
-Kolesnik (1982) \cite{kolesnik_order_1982} & $\mu(1/2) \leq 35/216$ & \\
-\hline
-Kolesnik (1985) \cite{kolesnik_1985} & $\mu(1/2) \leq 139/858$ & \\
-\hline
-Bombieri--Iwaniec (1985) \cite{bombieri_order_1986} & $\mu(1/2) \leq 9/56$ & $(9/56, 1/2+9/56)$\\
-\hline
-Watt (1989) \cite{watt_exponential_1989} & $\mu(1/2) \leq 89/560$ & $(89/560, 1/2+89/560)$\\
-\hline
-Huxley--Kolesnik (1991) \cite{huxley_exponential_1991} & $\mu(1/2) \leq 17/108$ & $(17/108, 1/2+17/108)$\\
-\hline
-Huxley (1993) \cite{huxley_exponential_1993} & $\mu(1/2) \leq 89/570$ & $(89/570, 1/2+89/570)$\\
-\hline
-Huxley (1996) \cite{huxley_area_1996} & $\mu(1934/3655) \leq 6299/43860$ & \\
-\hline
-Sargos (2003) \cite{sargos_analog_2003} & $\mu(49/51) \leq 1/204$, $\mu(361/370) \leq 1/370$&  \\
-\hline
-Huxley (2005) \cite{huxley_exponential_2005} & $\mu(1/2) \leq 32/205$ & $(32/205, 1/2+32/205)$ \\
-\hline
-Lelechenko (2014) \cite{Lelechenko_linear_2014} & $\mu(3/5) \leq 1409/12170$, $\mu(4/5) \leq 3/71$& \\
-\hline
-Bourgain (2017) \cite{bourgain_decoupling_2017} & $\mu(1/2) \leq 13/84$ & $(13/84, 1/2+13/84)$ \\
-\hline
-Heath-Brown (2017) \cite{heathbrown_new_2017} & $\mu(\sigma) \le \frac{8}{63}\sqrt{15}(1 - \sigma)^{3/2}$ for $1/2 \le \sigma \le 1$& \\
-\hline
-Heath-Brown (2020) \cite{demeter_small_2020} & $\mu(11/15) \leq 1/15$& \\
+Walfisz (1924) through Kolesnik (1985), $\mu(1/2)$ entries & $\mu(1/2) \le 13/84$ & \Cref{exp-pair-mu}; see remark below \\
 \hline
 \end{tabular}
 \end{table}
