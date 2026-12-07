@@ -71,7 +71,17 @@ One has $\theta^{\operatorname{Gauss}}_{2} \ge 1/2$ and $\theta^{\operatorname{G
 
 In light of Conjecture \ref{gauss-circle-conj} and \Cref{gauss-circle-lower-23}, in the rest of this section we shall focus on upper bounds on $\theta^{\operatorname{Gauss}}_{k}$ for $k = 2, 3$.
 
-The case $k = 2$ is known classically as Gauss's circle problem. The following bound is given in Hu's preprint:
+The case $k = 2$ is known classically as Gauss's circle problem. The following bound is given in the preprint of Cen, Gao, Zhang and Zhang:
+\begin{theorem}[Cen--Gao--Zhang--Zhang (2026) \cite{cen_gao_zhang_zhang_gauss_2026}]\label{gauss-circle-cgzz-2026}
+One has
+\[
+\theta_2^{\operatorname{Gauss}} \le \frac{209}{335} = 0.6238805970\ldots.
+\]
+\end{theorem}
+
+The manuscript \cite[Theorem 1.1]{cen_gao_zhang_zhang_gauss_2026} uses the squared-radius variable $X=R^2$ and proves that the error term $\#\{(a,b) \in \mathbb{Z}^2: a^2+b^2 \le X\} - \pi X$ is $O_\varepsilon(X^{209/670+\varepsilon})$ for every $\varepsilon>0$, uniformly for real $X \ge 4$. Substituting $X=R^2$ and rescaling $\varepsilon$ gives the radius exponent $209/335$ used here. Note that $\frac{209}{670} = \frac{5}{16} - \frac{3}{5360}$, so this goes below the threshold $5/16$ (in the $X$ normalization) suggested by Huxley as a possible limit of the Bombieri--Iwaniec method. The argument combines an amplitude-dependent estimate of Guth--Maldague with the Robert--Sargos and Watt spacing estimates and the Vinogradov mean value theorem.
+
+Hu obtained the following earlier bound in a preprint:
 \begin{theorem}[Hu (2026) \cite{hu_first_spacing_2026}]\label{gauss-circle-hu-2026}
 One has
 \[
@@ -130,6 +140,8 @@ The historical progression of upper bounds on $\theta_2^{\operatorname{Gauss}}$ 
     Li--Yang (2023) \cite{li_yang_gauss_2024} & $2\alpha = 0.6289\ldots$\\
     \hline
     Hu (2026) \cite{hu_first_spacing_2026} & $573/914 = 0.626914\ldots$\\
+    \hline
+    Cen--Gao--Zhang--Zhang (2026) \cite{cen_gao_zhang_zhang_gauss_2026} & $209/335 = 0.623880\ldots$\\
     \hline
     \end{tabular}
 \label{gauss-circle-table-2}
