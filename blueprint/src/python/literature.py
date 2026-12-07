@@ -895,6 +895,36 @@ literature.add_hypothesis(
     zlv.literature_bound_ZLV_Max([[6, -12, 2]], rm.get("heathbrown_twelfth_1978"))
 )
 
+# A. de Faveri, M. Pandey (2026) The sixth moment of the Riemann zeta function,
+# Theorems 1.1 and 10.1: M(1/2, 6) <= 37/30 and M(1/2, 12) <= 2 - 520/445121.
+# By Lemma mad, a bound M(1/2, A) <= M is equivalent to
+# LV_zeta(s, t) <= M t - A (s - 1/2) for 1/2 <= s <= 1 and t >= 2.
+def add_zeta_moment_bounds_de_faveri_pandey_2026():
+    ref = rm.get("de_faveri_pandey_sixth_2026")
+    for A, M in ((6, frac(37, 30)), (12, 2 - frac(520, 445121))):
+        region = Region.from_polytope(
+            Polytope(
+                [
+                    [frac(A, 2), -A, M, -1],                # rho <= M tau - A (sigma - 1/2)
+                    [0, 0, 0, 1],                           # rho >= 0
+                    [-frac(1, 2), 1, 0, 0],                 # sigma >= 1/2
+                    [1, -1, 0, 0],                          # sigma <= 1
+                    [-2, 0, 1, 0],                          # tau >= 2
+                    [Constants.TAU_UPPER_LIMIT, 0, -1, 0],  # tau <= TAU_UPPER_LIMIT
+                ]
+            )
+        )
+        literature.add_hypothesis(
+            Hypothesis(
+                f"{ref.author()} ({ref.year()}) zeta large value estimate from M(1/2, {A}) <= {M}",
+                "Zeta large value estimate",
+                lv.Large_Value_Estimate(region, repr=f"ρ <= {M}τ - {A}(σ - 1/2)"),
+                f"See [{ref.author()}, {ref.year()}]",
+                ref,
+            )
+        )
+add_zeta_moment_bounds_de_faveri_pandey_2026()
+
 
 #################################################################
 # Chapter 10: List of large value energy region theorems from the literature
