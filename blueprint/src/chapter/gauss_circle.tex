@@ -141,3 +141,35 @@ The historical progression of upper bounds on $\theta_2^{\operatorname{Gauss}}$ 
     \caption{Historical upper bounds on $\theta_2^{\rm Gauss}$ through 2023}
     \label{fig:gauss_circle_historical}
 \end{figure}
+
+The case $k = 3$ is known as the Gauss sphere problem. The following bound is given in the preprint of Bellotti and Kerr:
+\begin{theorem}[Bellotti--Kerr (2026) \cite{bellotti_kerr_sphere_2026}]\label{gauss-sphere-bellotti-kerr-2026}
+One has
+\[
+\theta_3^{\operatorname{Gauss}} \le \frac{55}{42} = 1.3095238095\ldots.
+\]
+\end{theorem}
+
+This is \cite[Theorem 1.1]{bellotti_kerr_sphere_2026}, which improves the exponent $21/16$ of Heath-Brown \cite{heathbrown_sphere_1999} (note that $\frac{21}{16} = \frac{55}{42} + \frac{1}{336}$). The proof follows the reduction of Chamizo and Iwaniec \cite{chamizo_iwaniec_sphere_1995} to class numbers in short intervals and hence to bilinear forms with real characters, and improves a lemma of Heath-Brown \cite[Lemma 5]{heathbrown_sphere_1999} by reducing to an estimate of Cilleruelo and Garaev for how often a product of two values of a quadratic polynomial is a square; it also uses an exponent pair of Bourgain \cite{bourgain_decoupling_2017} and the Conrey--Iwaniec Weyl-strength subconvexity bound for real characters. The same preprint \cite[Theorem 1.2]{bellotti_kerr_sphere_2026} obtains the further improvement $\theta_3^{\operatorname{Gauss}} \le \frac{2274811}{1743872} = 1.3044598\ldots$ conditionally on an unrefereed 2026 preprint of OpenAI claiming that Dirichlet $L$-functions have no zeros with real part greater than $7/8$; this conditional bound is not recorded in \Cref{gauss-circle-table-3}.
+
+The historical progression of upper bounds on $\theta_3^{\operatorname{Gauss}}$ is recorded in \Cref{gauss-circle-table-3}.
+
+\begin{table}[ht]
+    \def\arraystretch{1.2}
+    \centering
+    \caption{Historical upper bounds on $\theta_3^{\operatorname{Gauss}}$}
+    \begin{tabular}{|c|c|}
+    \hline
+    Reference & Bound on $\theta_3^{\operatorname{Gauss}}$\\
+    \hline
+    Chen (1963) \cite{chen_sphere_1963}, Vinogradov (1963) \cite{vinogradov_sphere_1963} & $4/3 = 1.3333\ldots$\\
+    \hline
+    Chamizo--Iwaniec (1995) \cite{chamizo_iwaniec_sphere_1995} & $29/22 = 1.3181\ldots$\\
+    \hline
+    Heath-Brown (1999) \cite{heathbrown_sphere_1999} & $21/16 = 1.3125$\\
+    \hline
+    Bellotti--Kerr (2026) \cite{bellotti_kerr_sphere_2026} & $55/42 = 1.3095\ldots$\\
+    \hline
+    \end{tabular}
+\label{gauss-circle-table-3}
+\end{table}
