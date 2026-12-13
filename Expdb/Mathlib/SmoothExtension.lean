@@ -269,11 +269,8 @@ private theorem borelTerm_iteratedDeriv_zero (c : ℕ → F) (n k : ℕ) :
 private theorem borelTerm_bound_of_norm_le_one (n k : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (c : ℕ → F), ‖c n‖ ≤ 1 →
       ∀ t : ℝ, ‖iteratedDeriv k (borelTerm c n) t‖ ≤ B := by
-  have hcs : HasCompactSupport (iteratedFDeriv ℝ k (borelBumpMono n)) :=
-    (borelBumpMono_hasCompactSupport n).iteratedFDeriv k
-  have hcont := (borelBumpMono_contDiff (N := (⊤ : ℕ∞)) n).continuous_iteratedFDeriv
-    (by exact_mod_cast le_top : (k : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))
-  obtain ⟨D, hD⟩ := hcs.exists_bound_of_continuous hcont
+  obtain ⟨D, hD⟩ := exists_bound_iteratedDeriv_of_hasCompactSupport
+    (borelBumpMono_contDiff n) (borelBumpMono_hasCompactSupport n) k
   let G := Classical.choose (borelBumpMono_deriv_bound n)
   have hG : 0 ≤ G := (Classical.choose_spec (borelBumpMono_deriv_bound n)).1
   let U : ℝ := max 1 (2 ^ n * G * 2)
@@ -287,9 +284,8 @@ private theorem borelTerm_bound_of_norm_le_one (n k : ℕ) :
   have hL0 := borelScale_pos c n
   have hi : (borelScale c n)⁻¹ ^ n ≤ 1 := by
     exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (one_le_borelScale c n))
-  have hd : ‖iteratedDeriv k (borelBumpMono n) (borelScale c n * t)‖ ≤ max D 0 := by
-    rw [← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
-    exact (hD (borelScale c n * t)).trans (le_max_left _ _)
+  have hd : ‖iteratedDeriv k (borelBumpMono n) (borelScale c n * t)‖ ≤ max D 0 :=
+    (hD (borelScale c n * t)).trans (le_max_left _ _)
   rw [borelTerm_iteratedDeriv, norm_smul, norm_mul, norm_mul, norm_pow, norm_pow,
     Real.norm_of_nonneg (inv_nonneg.2 hL0.le), Real.norm_of_nonneg hL0.le]
   calc

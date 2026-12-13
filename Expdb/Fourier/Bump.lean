@@ -54,13 +54,12 @@ private theorem rawL2_pos : 0 < rawL2 := by
   apply integral_pos_of_integrable_nonneg_ne_zero (x := 0)
   · exact hsq
   · apply hsq.integrable_of_hasCompactSupport
-    apply HasCompactSupport.of_support_subset_isCompact rawBump.hasCompactSupport.isCompact
-    intro x hx
-    apply subset_tsupport rawBump
-    simp only [Function.mem_support] at hx ⊢
-    intro hzero
-    apply hx
-    simp [hzero]
+    have hsquare : (fun x : ℝ => (rawBump x) ^ 2) =
+        (rawBump : ℝ → ℝ) * (rawBump : ℝ → ℝ) := by
+      funext x
+      simp only [Pi.mul_apply, pow_two]
+    rw [hsquare]
+    exact rawBump.hasCompactSupport.mul_right
   · intro x
     positivity
   · have hzero : (rawBump : ℝ → ℝ) 0 = 1 := by
