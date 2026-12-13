@@ -51,7 +51,7 @@ private theorem rawL2_pos : 0 < rawL2 := by
     convert (continuous_pow 2).comp hraw using 1
     ext x
     rfl
-  apply integral_pos_of_integrable_nonneg_nonzero (x := 0)
+  apply integral_pos_of_integrable_nonneg_ne_zero (x := 0)
   · exact hsq
   · apply hsq.integrable_of_hasCompactSupport
     apply HasCompactSupport.of_support_subset_isCompact rawBump.hasCompactSupport.isCompact
@@ -130,7 +130,7 @@ private theorem bump_integral_pos : 0 < ∫ x : ℝ, bump x := by
         _ = 0 := by simp
     linarith [bump_l2norm, hsquare]
   obtain ⟨x, hx⟩ := hne
-  exact integral_pos_of_integrable_nonneg_nonzero
+  exact integral_pos_of_integrable_nonneg_ne_zero
     bump_smooth.continuous bump_integrable bump_nonneg hx
 
 /-! ## Plancherel and decay of the bump's Fourier transform -/
