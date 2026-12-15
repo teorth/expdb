@@ -59,14 +59,8 @@ theorem IsPowerAsymptotic.comp_tendsto
 
 private theorem isEqUpToInfinitesimal_fixed_iff_tendsto {e : VariableObject ℝ} {α : ℝ} :
     e =o VariableObject.fixed α ↔ Tendsto e atTop (𝓝 α) := by
-  rw [IsEqUpToInfinitesimal, VariableObject.IsInfinitesimal]
-  constructor
-  · intro he
-    have hzero : Tendsto (fun i ↦ e i - α) atTop (𝓝 0) :=
-      tendsto_zero_iff_norm_tendsto_zero.mpr he
-    simpa using hzero.add (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ α) atTop (𝓝 α))
-  · intro he
-    simpa using (he.sub (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ α) atTop (𝓝 α))).norm
+  rw [isEqUpToInfinitesimal_iff_tendsto_sub]
+  exact tendsto_sub_nhds_zero_iff
 
 /-- Changing to a height of positive growth divides the scale exponent. -/
 theorem IsPowerAsymptotic.change_base {N S T : VariableObject ℝ} {α κ : ℝ}
@@ -261,10 +255,7 @@ theorem IsPowerAsymptotic.mul
   obtain ⟨a, ha, hAeq⟩ := hA
   obtain ⟨b, hb, hBeq⟩ := hB
   refine ⟨a + b, ?_, ?_⟩
-  · have hab := ha.add hb
-    convert hab using 1
-    · ext i
-      rfl
+  · exact ha.add hb
   · filter_upwards [hAeq, hBeq] with i hiA hiB
     simp only [Pi.mul_apply, hiA, hiB]
     simpa only [Pi.add_apply] using
@@ -279,10 +270,7 @@ theorem IsPowerAsymptotic.div
   obtain ⟨a, ha, hAeq⟩ := hA
   obtain ⟨b, hb, hBeq⟩ := hB
   refine ⟨a - b, ?_, ?_⟩
-  · have hab := ha.sub hb
-    convert hab using 1
-    · ext i
-      rfl
+  · exact ha.sub hb
   · filter_upwards [hAeq, hBeq] with i hiA hiB
     simp only [Pi.div_apply, hiA, hiB]
     simpa only [Pi.sub_apply] using
@@ -598,11 +586,9 @@ theorem IsPowerBounded.mono
   · have hshift := hexponent.add
       (IsEqUpToInfinitesimal.refl (VariableObject.fixed (γ - β)))
     convert hshift using 1
-    · ext i
-      dsimp [shiftedExponent]
-    · ext i
-      dsimp [shiftedExponent]
-      ring
+    ext i
+    dsimp [VariableObject.fixed]
+    ring
   filter_upwards [hT] with i hiT
   have hT0 : 0 ≤ T i := zero_le_one.trans hiT
   rw [one_mul, Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg hT0 _),

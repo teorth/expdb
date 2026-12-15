@@ -26,19 +26,6 @@ variable {ι α : Type*} [SeminormedAddCommGroup α]
 
 /-! ## Auxiliary lemmas for subsequence extraction -/
 
-/-- From a property holding arbitrarily late, extract a strictly
-    increasing sequence on which it holds. -/
-private theorem extract_strictMono_subseq {P : ℕ → Prop}
-    (h : ∀ j, ∃ i ≥ j, P i) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, P (φ n) := by
-  have step : ∀ prev, ∃ i > prev, P i :=
-    fun prev => let ⟨i, hi, hP⟩ := h (prev + 1); ⟨i, by omega, hP⟩
-  let φ : ℕ → ℕ :=
-    fun n => n.rec (h 0).choose (fun _ prev => (step prev).choose)
-  exact ⟨φ, strictMono_nat_of_lt_succ fun n => (step (φ n)).choose_spec.1,
-         fun n => n.casesOn (h 0).choose_spec.2
-                             (fun _ => (step (φ _)).choose_spec.2)⟩
-
 /-- Extract a strictly increasing φ and bad elements x(n) ∈ E(φ n)
     with |f(φ n)(x n)| > n. Used in the proof of the Automatic uniformity result (`auto`),
     case (i). -/
@@ -47,19 +34,14 @@ private theorem extract_bad_seq_i
     (bad : ∀ j, ∃ i ≥ j, ∃ x : E i, (j : ℝ) < ‖f i x‖) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ x : ∀ n, E (φ n), ∀ n, n < ‖f (φ n) (x n)‖ := by
-  have step : ∀ (n prev : ℕ), ∃ i > prev, ∃ x : E i, (n : ℝ) < ‖f i x‖ :=
-    fun n prev => by
-      obtain ⟨i, hi, x, hx⟩ := bad (max (prev + 1) n)
-      exact ⟨i, by have := le_max_left (prev+1) n; omega,
-             x, lt_of_le_of_lt (by exact_mod_cast le_max_right (prev+1) n) hx⟩
-  let data : ℕ → Σ i, E i :=
-    fun n => n.rec ⟨(step 0 0).choose, (step 0 0).choose_spec.2.choose⟩
-      fun n p => ⟨(step (n+1) p.1).choose, (step (n+1) p.1).choose_spec.2.choose⟩
-  exact ⟨fun n => (data n).1,
-         strictMono_nat_of_lt_succ fun n => (step (n+1) (data n).1).choose_spec.1,
-         fun n => (data n).2,
-         fun n => n.casesOn (step 0 0).choose_spec.2.choose_spec
-                             (fun _ => (step _ _).choose_spec.2.choose_spec)⟩
+  obtain ⟨φ, hφ, hbad⟩ := extraction_forall_of_frequently
+    (P := fun n i ↦ ∃ x : E i, (n : ℝ) < ‖f i x‖)
+    (fun n ↦ frequently_atTop.mpr fun a ↦ by
+      obtain ⟨i, hi, x, hx⟩ := bad (max a n)
+      exact ⟨i, (le_max_left _ _).trans hi, x,
+        lt_of_le_of_lt (by exact_mod_cast le_max_right a n) hx⟩)
+  choose x hx using hbad
+  exact ⟨φ, hφ, x, hx⟩
 
 /-- For a fixed threshold ε, extract a strictly increasing φ and bad elements
     x(n) ∈ E(φ n) with |f(φ n)(x n)| > ε. Used in the Automatic uniformity result (`auto`),
@@ -70,8 +52,8 @@ private theorem extract_bad_seq_ii
     (bad : ∀ j, ∃ i ≥ j, ∃ x : E i, ε < ‖f i x‖) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ x : ∀ n, E (φ n), ∀ n, ε < ‖f (φ n) (x n)‖ := by
-  obtain ⟨φ, hφ, hbad⟩ := extract_strictMono_subseq
-    (P := fun i => ∃ x : E i, ε < ‖f i x‖) bad
+  obtain ⟨φ, hφ, hbad⟩ :=
+    extraction_of_frequently_atTop (frequently_atTop.mpr bad)
   choose x hx using hbad
   exact ⟨φ, hφ, x, hx⟩
 
@@ -83,18 +65,10 @@ private theorem build_increasing_thresholds
              ‖f i x‖ ≤ 1/n) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∀ n, ∀ x : E (φ n), ‖f (φ n) x‖ ≤ 1/(n+1) := by
-  choose i_seq hi_seq using fun n => scale (n+1) (Nat.succ_pos n)
-  let φ : ℕ → ℕ :=
-    fun n => n.rec (i_seq 0) (fun k p => max (i_seq (k+1)) (p+1))
-  refine ⟨φ, strictMono_nat_of_lt_succ fun n =>
-           Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _),
-         fun n x => ?_⟩
-  have hge : φ n ≥ i_seq n := by
-    cases n with
-    | zero => exact le_refl _
-    | succ n => exact le_max_left _ _
-  have hb := hi_seq n (φ n) hge x
-  rwa [Nat.cast_add, Nat.cast_one] at hb
+  exact extraction_forall_of_eventually'
+    (P := fun n i ↦ ∀ x : E i, ‖f i x‖ ≤ 1 / (n + 1))
+    (fun n ↦ by
+      simpa only [Nat.cast_add, Nat.cast_one] using scale (n + 1) (Nat.succ_pos n))
 
 /-! ## Automatic uniformity (`auto`) -/
 
@@ -258,7 +232,7 @@ theorem VariableFunction.isChoicewiseInfinitesimal_iff_forall_pos_uniform
       if h : ∃ y : E i, ε ≤ ‖f i y‖ then h.choose else x₀ i
     have hx (i : ℕ) (h : ∃ y : E i, ε ≤ ‖f i y‖) :
         ε ≤ ‖f i (x i)‖ := by
-      simp only [x, dif_pos h]
+      simp only [x, dite_eq_left h]
       exact h.choose_spec
     have hsmall :=
       (VariableObject.isInfinitesimal_iff_forall_pos

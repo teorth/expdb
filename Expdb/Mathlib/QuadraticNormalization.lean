@@ -10,7 +10,7 @@ public import Expdb.Mathlib.InverseFunction
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -111,33 +111,25 @@ private theorem hasDerivAt_average {f f' : ℝ → ℝ → ℝ} (x : ℝ)
     (hd : ∀ x t, HasDerivAt (fun y => f y t) (f' x t) x) :
     HasDerivAt (fun y => ∫ t : ℝ in 0..1, f y t)
       (∫ t : ℝ in 0..1, f' x t) x := by
-  obtain ⟨B, hB⟩ := ((isCompact_Icc : IsCompact (Set.Icc (x - 1) (x + 1))).prod
-    (isCompact_Icc : IsCompact (Set.Icc (0 : ℝ) 1))).bddAbove_image
-    (hf'.norm.continuousOn : ContinuousOn
-      (fun p : ℝ × ℝ => ‖f' p.1 p.2‖)
-      (Set.Icc (x - 1) (x + 1) ×ˢ Set.Icc 0 1))
-  have hm (y : ℝ) : Continuous (f y) :=
-    hf.comp (continuous_const.prodMk continuous_id)
-  have hm' : Continuous (f' x) :=
-    hf'.comp (continuous_const.prodMk continuous_id)
-  have hb : ∀ᵐ t ∂volume.restrict (Set.Ioc (0 : ℝ) 1),
-      ∀ y ∈ Set.Ioo (x - 1) (x + 1), ‖f' y t‖ ≤ B := by
-    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    intro y hy
-    have hp : (y, t) ∈ Set.Icc (x - 1) (x + 1) ×ˢ Set.Icc (0 : ℝ) 1 :=
-      ⟨⟨hy.1.le, hy.2.le⟩, ⟨ht.1.le, ht.2⟩⟩
-    exact hB (Set.mem_image_of_mem (fun p : ℝ × ℝ => ‖f' p.1 p.2‖) hp)
-  have hd' : ∀ᵐ t ∂volume.restrict (Set.Ioc (0 : ℝ) 1),
-      ∀ y ∈ Set.Ioo (x - 1) (x + 1), HasDerivAt (fun z => f z t) (f' y t) y :=
-    Filter.Eventually.of_forall (fun t y _ => hd y t)
-  have hi := hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (μ := volume.restrict (Set.Ioc (0 : ℝ) 1))
-    (bound := fun _ => B)
-    (Ioo_mem_nhds (by linarith : x - 1 < x) (by linarith : x < x + 1))
-    (Filter.Eventually.of_forall (fun y => (hm y).aestronglyMeasurable))
-    ((hm x).intervalIntegrable 0 1).1 hm'.aestronglyMeasurable hb
-    (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => B) volume 0 1).1 hd'
-  simpa only [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)] using hi.2
+  have hdf (y t : ℝ) : fderiv ℝ (fun z ↦ f z t) y =
+      ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℝ) (E := ℝ) (f' y t) :=
+    (hd y t).hasFDerivAt.fderiv
+  have hcont : Continuous (fun p : ℝ × ℝ ↦ fderiv ℝ (fun y ↦ f y p.2) p.1) := by
+    simp_rw [hdf]
+    exact (ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℝ) (E := ℝ)).continuous.comp hf'
+  have hi := intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv
+    (μ := volume) (𝕜 := ℝ) (f := f) (x₀ := x) (u := Set.univ) (a := 0) (b := 1)
+    Filter.univ_mem hf.continuousOn
+    (fun t _ ↦ (show Differentiable ℝ (fun y ↦ f y t) from
+      fun y ↦ (hd y t).differentiableAt).differentiableOn) hcont.continuousOn
+  convert! hi.hasDerivAt using 1
+  symm
+  have hcontx : Continuous (fun t ↦ fderiv ℝ (fun y ↦ f y t) x) :=
+    hcont.comp (continuous_const.prodMk continuous_id)
+  rw [ContinuousLinearMap.intervalIntegral_apply (hcontx.intervalIntegrable 0 1)]
+  apply intervalIntegral.integral_congr
+  intro t _
+  exact (hd x t).deriv
 
 /-- The averaged Taylor factor has a derivative without a singular quotient
 at the stationary point. -/
@@ -214,15 +206,16 @@ theorem iteratedDeriv_phaseQuadraticFactor (F : ℝ → ℝ) (v x : ℝ) (j : �
 /-- The integral factor stays smooth across the stationary point. -/
 theorem contDiff_phaseQuadraticFactor (F : ℝ → ℝ) (v : ℝ)
     (hF : ContDiff ℝ ∞ F) : ContDiff ℝ ∞ (phaseQuadraticFactor F v) := by
-  apply contDiff_iff_iteratedDeriv.mpr
-  constructor
-  · intro j _
-    rw [iteratedDeriv_quadraticFactorJet F v hF j]
-    exact continuous_iff_continuousAt.mpr
-      (fun x => (hasDerivAt_quadraticFactorJet F v x j hF).continuousAt)
-  · intro j _
-    rw [iteratedDeriv_quadraticFactorJet F v hF j]
-    exact fun x => (hasDerivAt_quadraticFactorJet F v x j hF).differentiableAt
+  have hderiv : ContDiff ℝ ∞ (iteratedDeriv 2 F) := by
+    rw [iteratedDeriv_eq_iterate]
+    exact hF.iterate_deriv 2
+  have hintegrand : ContDiff ℝ ∞ (fun p : ℝ × ℝ =>
+      (1 - p.2) * iteratedDeriv 2 F (v + p.2 * (p.1 - v))) :=
+    (contDiff_const.sub contDiff_snd).mul
+      (hderiv.comp (contDiff_const.add (contDiff_snd.mul
+        (contDiff_fst.sub contDiff_const))))
+  convert! contDiff_const.mul (hintegrand.parametric_intervalIntegral (a := 0) (b := 1)) using 1
+  infer_instance
 
 /-- The increasing quadratic coordinate for a phase of negative curvature. -/
 def phaseQuadraticCoordinate (F : ℝ → ℝ) (v x : ℝ) : ℝ :=
