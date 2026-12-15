@@ -302,24 +302,29 @@ def lver_to_energy_bound(
             for s in sup:
                 print(s)
 
-    # domain representing 2 <= tau <= tau0
-    LVER_zeta_domain = Region.from_polytope(
-        Polytope([
-            [-tau0.domain.x0, 1, 0],     # sigma >= sigma_interval.x0
-            [tau0.domain.x1, -1, 0],     # sigma <= sigma_interval.x1
-            [-2, 0, 1],                  # tau0 >= 2
-            [tau0.c, tau0.m, -1],        # tau <= tau0 = m sigma + c
-        ])
-    )
-    zlver = ad.compute_best_lver(hypotheses, LVER_zeta_domain, zeta=True, debug=debug)
-    energy_zeta = ad.lver_to_energy(zlver)
-    if energy_zeta is not None:
-        sup = compute_sup_LV_on_tau(energy_zeta.data.region, sigma_interval)
-        fns.extend(list(sup))
-        deps.add(energy_zeta)
-        if debug:
-            for s in sup:
-                print(s)
+    # domain representing 2 <= tau < tau0
+    LVER_zeta_domain = Polytope([
+        [-tau0.domain.x0, 1, 0],     # sigma >= sigma_interval.x0
+        [tau0.domain.x1, -1, 0],     # sigma <= sigma_interval.x1
+        [-2, 0, 1],                  # tau >= 2
+        [tau0.c, tau0.m, -1],        # tau <= tau0 = m sigma + c
+    ])
+    # The corollary's zeta supremum is over 2 <= tau < tau0, which is empty when
+    # tau0 <= 2 throughout sigma_interval (e.g. tau0 = 2). Skip it then: the region
+    # has no interior, and computing an energy region over it raises.
+    zlver = None
+    if not LVER_zeta_domain.is_empty(include_boundary=False):
+        zlver = ad.compute_best_lver(
+            hypotheses, Region.from_polytope(LVER_zeta_domain), zeta=True, debug=debug
+        )
+        energy_zeta = ad.lver_to_energy(zlver)
+        if energy_zeta is not None:
+            sup = compute_sup_LV_on_tau(energy_zeta.data.region, sigma_interval)
+            fns.extend(list(sup))
+            deps.add(energy_zeta)
+            if debug:
+                for s in sup:
+                    print(s)
 
     # Take maximum
     bounds = [(f[0], f[1]) for f in fns]
@@ -333,7 +338,7 @@ def lver_to_energy_bound(
             # Remember to divide by (1 - \\sigma)
             Zero_Density_Energy_Estimate.from_rational_func(s[0] / RF([-1, 1]), s[1]),
             f"Follows from combining {len(lver.dependencies)} large value energy regions " + \
-            f"and {len(zlver.dependencies)} zeta large value energy regions",
+            f"and {len(zlver.dependencies) if zlver is not None else 0} zeta large value energy regions",
             deps
         )
         for s in sup
