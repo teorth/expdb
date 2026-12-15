@@ -831,12 +831,22 @@ class RationalFunction:
                 return []
             return sympy.real_roots(expression)
 
+        # An infinite constant (such as the default this method returns on cells that
+        # no function covers, when its output is fed back in) never crosses a finite
+        # function, and sympy cannot find the roots of an expression containing it.
+        def is_infinite(func):
+            return sympy.sympify(func.num / func.den).is_infinite is True
+
         # A winner can change at a domain endpoint, an intersection, or a pole.
         crits = {domain.x0, domain.x1}
         for i, (func, interval) in enumerate(func_and_domains):
             crits.update([interval.x0, interval.x1])
+            if is_infinite(func):
+                continue
             crits.update(real_roots(func.den))
             for other, _ in func_and_domains[:i]:
+                if is_infinite(other):
+                    continue
                 crits.update(real_roots(func.num * other.den - other.num * func.den))
         crits = sorted(c for c in crits if domain.x0 <= c <= domain.x1)
         cells = []
