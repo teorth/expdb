@@ -197,6 +197,29 @@ Additionally, for $\sigma=2/3$ one can take $A = 9.6187\dots$, for $\sigma = 7/1
     M(1/2,16) &\le 2.5570,&M(1/2,17) &\le 2.7016,&M(1/2,18) &\le 2.8466.
 \end{align*}
 
+The fourth moment bound in Lemma \ref{mad_known_est} and Theorem \ref{hb-12} imply by H\"older's inequality that $M(1/2,A) \leq 1 + (A-4)/8$ for $4 \leq A \leq 12$; in particular $M(1/2,6) \leq 5/4$.  These bounds were improved by de Faveri and Pandey:
+
+\begin{theorem}[de Faveri--Pandey moment bounds]\label{dfp-moments}\cite[Theorems 1.1, 10.1]{de_faveri_pandey_sixth_2026}\uses{zeta-moment-def, lvz-def, mad} $M(1/2,6) \leq \frac{37}{30} = \frac{5}{4} - \frac{1}{60}$ and $M(1/2,12) \leq 2 - \frac{520}{445121} = \frac{889722}{445121}$.  Equivalently (by Lemma \ref{mad}), one has
+$$ \LV_\zeta(\sigma,\tau) \leq \frac{37}{30}\tau - 6(\sigma-1/2) \quad \hbox{and} \quad \LV_\zeta(\sigma,\tau) \leq \frac{889722}{445121}\tau - 12(\sigma-1/2)$$
+for all $\tau \geq 2$ and $1/2 \leq \sigma \leq 1$.
+\end{theorem}
+\literature
+\code{add_zeta_moment_bounds_de_faveri_pandey_2026()}
+
+In \cite{de_faveri_pandey_sixth_2026} these bounds are stated for $\int_0^T$ rather than $\int_T^{2T}$, which gives the same exponents.  By H\"older's inequality, the twelfth moment bound together with Lemma \ref{mad_known_est} improves the bound $M(1/2,A) \leq 1 + (A-4)/8$ for every $4 < A \leq 12$ \cite[Theorem 1.2]{de_faveri_pandey_sixth_2026}.  Both bounds in Theorem \ref{dfp-moments} are deduced from the following large value estimate for $\zeta$ on the critical line, which improves upon the bound $|W| \ll T^{o(1)} \min(T^{1-4h}, T^{2-12h})$ given by the fourth and twelfth moment bounds near the critical value $h = 1/8$ where these two bounds meet.
+
+\begin{theorem}[de Faveri--Pandey large values of $\zeta$]\label{dfp-large-values}\cite[Theorems 1.3, 9.1]{de_faveri_pandey_sixth_2026}  Let $T$ be unbounded, let $h$ be fixed, and let $W \subset [T,2T]$ be a $1$-separated set such that $|\zeta(1/2+it)| \geq T^h$ for all $t \in W$.
+\begin{itemize}
+\item[(i)] If $\frac{7}{60} \leq h \leq \frac{5}{38}$, then $|W| \ll T^{\frac{24-128h}{17}+o(1)}$.
+\item[(ii)] If $k \geq 3$ is a fixed integer and
+$$ \frac{16k^2 - 22k + 7}{8(16k^2 - 20k + 5)} \leq h \leq \frac{4k-3}{30k-22},$$
+then
+$$ |W| \ll T^{\frac{32k^2 - 12k - 10 - (192k^2 - 120k - 28)h}{16k^2 + 10k - 17}+o(1)}.$$
+\end{itemize}
+\end{theorem}
+
+The sixth moment bound in Theorem \ref{dfp-moments} follows from (i) by dyadic decomposition, using the fourth and twelfth moment bounds for $h$ outside of $[7/60, 5/38]$.  The twelfth moment bound follows from the case $k=6$ of (ii), namely $|W| \ll T^{\frac{1070-6164h}{619}+o(1)}$ for $\frac{451}{3688} \leq h \leq \frac{21}{158}$, combined with \cite[Lemma 5.1]{trudgian-yang} applied to the exponent pair $(\frac{64}{135}, \frac{122}{243})$ and the bound $\mu(1/2) \leq 13/84$ of \cite{bourgain_decoupling_2017}.  The key new input in \cite{de_faveri_pandey_sixth_2026} is a large value estimate for exponential sums with perturbed square-root phases, which arise from Atkinson's formula for the second moment of $\zeta$ in short intervals.
+
 
 \section{Large values of \texorpdfstring{$\zeta$}{zeta} moments}
 
