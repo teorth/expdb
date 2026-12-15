@@ -134,8 +134,6 @@ for large $T$, giving the claim.
 \begin{theorem}[Historical bounds]\label{mu-hist}\uses{zeta-grow-def}  The upper bounds on $\mu(\sigma)$ given by Table \ref{mu-table} are known.
 \end{theorem}
 
-\textbf{TODO: supplement as many of these citations as possible with derivations from other exponents and relations in the database}
-
 \begin{table}[ht]
 \caption{Historical bounds on $\mu(\sigma)$ for $1/2 \le \sigma \le 1$, and the exponent pair generating them (if applicable).}
 \label{mu-table}
@@ -189,6 +187,52 @@ Heath-Brown (2020) \cite{demeter_small_2020} & $\mu(11/15) \leq 1/15$& \\
 \hline
 \end{tabular}
 \end{table}
+
+\begin{table}[ht]
+\caption{Derivations of entries of Table \ref{mu-table} from other results in the database.}
+\label{mu-derived-table}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}
+\hline
+Reference & Implied bound & Derived from \\
+\hline
+Hardy--Littlewood (1923) & $\mu(1/2) \le 1/6$ & \Cref{exp-pair-mu}, pair $(1/6,2/3)$ from \Cref{vdc-class} \\
+\hline
+Bombieri--Iwaniec (1985) & $\mu(1/2) \le 9/56$ & \Cref{exp-pair-mu}, \Cref{line-sym}(i) \\
+\hline
+Watt (1989) & $\mu(1/2) \le 89/560$ & \Cref{exp-pair-mu}, \Cref{line-sym}(ii) \\
+\hline
+Huxley--Kolesnik (1991) & $\mu(1/2) \le 17/108$ & \Cref{exp-pair-mu}, \Cref{line-sym}(iii) \\
+\hline
+Huxley (1993) & $\mu(1/2) \le 89/570$ & \Cref{exp-pair-mu}, \Cref{line-sym}(iv) \\
+\hline
+Huxley (2005) & $\mu(1/2) \le 32/205$ & \Cref{exp-pair-mu}, \Cref{line-sym}(v) \\
+\hline
+Bourgain (2017) & $\mu(1/2) \le 13/84$ & \Cref{exp-pair-mu}, \Cref{line-sym}(vi) \\
+\hline
+Huxley (1996) & $\mu(1934/3655) \le 6299/43860$ & \Cref{exp-pair-mu}, \Cref{exp_pair_bombieri-iwaniec}(ii) \\
+\hline
+Sargos (2003) & $\mu(49/51) \le 1/204$ & \Cref{exp-pair-mu}, \Cref{exp_pair_deriv_test}(ii) \\
+\hline
+Sargos (2003) & $\mu(361/370) \le 0.0017$ & \Cref{hb_mu_bounds} ($k=10,11$) and convexity \\
+\hline
+Lelechenko (2014) & $\mu(3/5) \le 0.1126$, $\mu(4/5) \le 0.0416$ & Second and sixth lines of \Cref{mu_est_thm} \\
+\hline
+Heath-Brown (2017) & $\mu(\sigma) \le \tfrac{2}{13}\sqrt{10}(1-\sigma)^{3/2}$ & \Cref{mu_est_thm}, since $\tfrac{2}{13}\sqrt{10} < \tfrac{8}{63}\sqrt{15}$ \\
+\hline
+Heath-Brown (2020) & $\mu(11/15) \le 0.0618$ & Fifth line of \Cref{mu_est_thm} \\
+\hline
+Walfisz (1924) through Kolesnik (1985), $\mu(1/2)$ entries & $\mu(1/2) \le k$ for $13/84 \le k \le 1/4$ & \Cref{exp-pair-mu}; see the paragraph below \\
+\hline
+\end{tabular}
+\end{table}
+
+Decimal values in Table \ref{mu-derived-table} are rounded upwards, so they remain valid upper bounds.
+The entries from Walfisz (1924) to Kolesnik (1985) follow from Corollary \ref{exp-pair-mu} applied to
+$(k,k+1/2)$ for any $13/84 \le k \le 1/4$, which is an exponent pair by Corollary \ref{exp-pair-closed}
+since it lies on the segment joining $(13/84,55/84)$ and $(1/4,3/4)$. The original arguments of these
+authors are not reproduced here.
 
 \literature
 \code{add_literature_bounds_mu()}
