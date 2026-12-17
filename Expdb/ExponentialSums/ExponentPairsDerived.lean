@@ -15,8 +15,8 @@ section of the blueprint's Exponent pairs chapter (`exponent-pairs-chapter`):
 
 * Classical van der Corput exponent pairs (`vdc-class`), obtained by iterating the `A`-process
   on `B(0, 1) = (1/2, 1/2)`;
-* Additional exponent pairs (`add-exponential`), obtained from `(1/6, 2/3)` via the `A`- and
-  `B`-processes and convexity.
+* Additional exponent pairs (`add-exponential`), obtained from the classical van der Corput
+  pairs via the `A`- and `B`-processes and convexity.
 -/
 
 @[expose] public section
@@ -28,12 +28,9 @@ namespace Expdb
 /-! ## Classical van der Corput exponent pairs -/
 
 /-- Iterating the van der Corput `A`-process preserves exponent pairs. -/
-theorem IsExponentPair.vanDerCorputA_iterate {k l : ℝ} (hp : IsExponentPair k l) :
-    ∀ n : ℕ, IsExponentPair (Expdb.vanDerCorputA^[n] (k, l)).1 (Expdb.vanDerCorputA^[n] (k, l)).2
-  | 0 => hp
-  | n + 1 => by
-    rw [Function.iterate_succ_apply']
-    exact (hp.vanDerCorputA_iterate n).vanDerCorputA
+theorem IsExponentPair.vanDerCorputA_iterate {k l : ℝ} (hp : IsExponentPair k l) (n : ℕ) :
+    IsExponentPair (Expdb.vanDerCorputA^[n] (k, l)).1 (Expdb.vanDerCorputA^[n] (k, l)).2 :=
+  Set.MapsTo.iterate (s := exponentPairs) (fun _ h ↦ h.vanDerCorputA) n hp
 
 /-- Closed form for `A^{k-2} B(0, 1)` for every natural number `k ≥ 2`
 (blueprint Proposition `vdc-class`). -/
@@ -78,13 +75,11 @@ theorem isExponentPair_vanDerCorput (k : ℕ) (hk : 2 ≤ k) :
 
 /-- `(1/6, 2/3)` is an exponent pair (the `k = 3` case of blueprint Proposition `vdc-class`). -/
 theorem isExponentPair_vanDerCorput_three : IsExponentPair (1 / 6) (2 / 3) := by
-  have h := isExponentPair_vanDerCorput 3 (by decide)
-  convert h using 1 <;> norm_num
+  convert isExponentPair_vanDerCorput 3 (by decide) using 1 <;> norm_num
 
 /-- `(1/14, 11/14)` is an exponent pair (the `k = 4` case of blueprint Proposition `vdc-class`). -/
 theorem isExponentPair_vanDerCorput_four : IsExponentPair (1 / 14) (11 / 14) := by
-  have h := isExponentPair_vanDerCorput 4 (by decide)
-  convert h using 1 <;> norm_num
+  convert isExponentPair_vanDerCorput 4 (by decide) using 1 <;> norm_num
 
 /-! ## Additional exponent pairs -/
 
@@ -96,35 +91,35 @@ private theorem isExponentPair_convex_comb {k₁ l₁ k₂ l₂ t : ℝ}
     convex_exponentPairs hp₁ hp₂ ht0 (sub_nonneg.mpr ht1) (add_sub_cancel t 1)
   simpa [mem_exponentPairs, smul_eq_mul] using hmem
 
-/-- Additional exponent pairs obtained from `(1/6, 2/3)` via the van der Corput `A`- and
-`B`-processes and convexity (blueprint Corollary `add-exponential`). -/
-theorem isExponentPair_additional :
-    IsExponentPair (13 / 31) (16 / 31) ∧
-    IsExponentPair (4 / 11) (6 / 11) ∧
-    IsExponentPair (2 / 7) (4 / 7) ∧
-    IsExponentPair (5 / 24) (15 / 24) ∧
-    IsExponentPair (4 / 18) (11 / 18) := by
-  have h27 : IsExponentPair (2 / 7) (4 / 7) := by
-    have h := isExponentPair_vanDerCorput_three.vanDerCorputA.vanDerCorputB
-    dsimp [vanDerCorputA, vanDerCorputB] at h
-    convert h using 1 <;> norm_num
-  have h418 : IsExponentPair (4 / 18) (11 / 18) := by
-    have h := h27.vanDerCorputA.vanDerCorputB
-    dsimp [vanDerCorputA, vanDerCorputB] at h
-    convert h using 1 <;> norm_num
-  have h1331 : IsExponentPair (13 / 31) (16 / 31) := by
-    have h := isExponentPair_vanDerCorput_four.vanDerCorputA.vanDerCorputA.vanDerCorputB
-    dsimp [vanDerCorputA, vanDerCorputB] at h
-    convert h using 1 <;> norm_num
-  have h411 : IsExponentPair (4 / 11) (6 / 11) := by
-    have h := isExponentPair_convex_comb isExponentPair_half_half h27 (t := 4 / 11)
-      (by norm_num) (by norm_num)
-    convert h using 1 <;> norm_num
-  have h524 : IsExponentPair (5 / 24) (15 / 24) := by
-    have h := isExponentPair_convex_comb isExponentPair_vanDerCorput_three h418 (t := 1 / 4)
-      (by norm_num) (by norm_num)
-    convert h using 1 <;> norm_num
-  exact ⟨h1331, h411, h27, h524, h418⟩
+/-- `(2/7, 4/7)` is an exponent pair (blueprint Corollary `add-exponential`). -/
+theorem isExponentPair_2_div_7_4_div_7 : IsExponentPair (2 / 7) (4 / 7) := by
+  have h := isExponentPair_vanDerCorput_four.vanDerCorputB
+  dsimp [vanDerCorputB] at h
+  convert h using 1 <;> norm_num
+
+/-- `(4/18, 11/18)` is an exponent pair (blueprint Corollary `add-exponential`). -/
+theorem isExponentPair_4_div_18_11_div_18 : IsExponentPair (4 / 18) (11 / 18) := by
+  have h := isExponentPair_2_div_7_4_div_7.vanDerCorputA.vanDerCorputB
+  dsimp [vanDerCorputA, vanDerCorputB] at h
+  convert h using 1 <;> norm_num
+
+/-- `(13/31, 16/31)` is an exponent pair (blueprint Corollary `add-exponential`). -/
+theorem isExponentPair_13_div_31_16_div_31 : IsExponentPair (13 / 31) (16 / 31) := by
+  have h := (isExponentPair_vanDerCorput 6 (by decide)).vanDerCorputB
+  dsimp [vanDerCorputB] at h
+  convert h using 1 <;> norm_num
+
+/-- `(4/11, 6/11)` is an exponent pair (blueprint Corollary `add-exponential`). -/
+theorem isExponentPair_4_div_11_6_div_11 : IsExponentPair (4 / 11) (6 / 11) := by
+  have h := isExponentPair_convex_comb isExponentPair_half_half
+    isExponentPair_2_div_7_4_div_7 (t := 4 / 11) (by norm_num) (by norm_num)
+  convert h using 1 <;> norm_num
+
+/-- `(5/24, 15/24)` is an exponent pair (blueprint Corollary `add-exponential`). -/
+theorem isExponentPair_5_div_24_15_div_24 : IsExponentPair (5 / 24) (15 / 24) := by
+  have h := isExponentPair_convex_comb isExponentPair_vanDerCorput_three
+    isExponentPair_4_div_18_11_div_18 (t := 1 / 4) (by norm_num) (by norm_num)
+  convert h using 1 <;> norm_num
 
 end Expdb
 
