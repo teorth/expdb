@@ -37,3 +37,31 @@ def run_empty_zeta_range_regression():
 
 
 run_empty_zeta_range_regression()
+
+
+def run_trivial_estimate_year_regression():
+    # A* <= 3A is only known once the bound on A is known.
+    from reference import Reference
+    from zero_density_estimate import Zero_Density_Estimate
+    from hypotheses import Hypothesis
+    source = Hypothesis(
+        "Test zero density estimate",
+        "Zero density estimate",
+        Zero_Density_Estimate("30/13", Interval(frac(7, 10), frac(8, 10))),
+        "Test",
+        Reference.make("Test", 2024),
+    )
+    hypotheses = Hypothesis_Set([source])
+    ze.add_trivial_zero_density_energy_estimates(hypotheses)
+
+    kind = "Zero density energy estimate"
+    assert [h.data.expr for h in hypotheses.list_hypotheses(kind, 1950)] == ["3 / (1 - x)"]
+    late = [h for h in hypotheses.list_hypotheses(kind, 2024) if h.dependencies]
+    assert len(late) == 1
+    assert late[0].dependencies == {source}
+    assert late[0].proof_date() == 2024
+    # visualizations.py selects these by name
+    assert late[0].name == "Trivial zero density energy estimate"
+
+
+run_trivial_estimate_year_regression()
