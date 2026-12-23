@@ -184,16 +184,21 @@ def derived_zero_density_energy_estimate(
     return bound
 
 def trivial_zero_density_energy_estimate(
-        data: Zero_Density_Energy_Estimate
+        data: Zero_Density_Energy_Estimate,
+        source: Hypothesis = None
     ) -> Hypothesis:
     """
     Constructs a Hypothesis object representing a trivial zero density energy
-    estimate that does not contain any dependencies.
+    estimate, i.e. one that needs no energy input.
 
     Parameters
     ----------
     data : Zero_Density_Energy_Estimate
         An object representing the bound on A^*(\\sigma).
+    source : Hypothesis, optional
+        The zero density estimate that the bound was deduced from. The bound
+        depends on it and is dated by it. If None, the bound is unconditional
+        and has no dependencies.
 
     Returns
     -------
@@ -204,9 +209,12 @@ def trivial_zero_density_energy_estimate(
         "Trivial zero density energy estimate",
         "Zero density energy estimate",
         data,
-        "Trivial",
-        Reference.trivial(),
+        "Trivial" if source is None else f"Follows trivially from {source}",
+        Reference.trivial() if source is None
+            else Reference.derived(Reference.max_year((source.reference,))),
     )
+    if source is not None:
+        bound.dependencies = {source}
     return bound
 
 #############################################################################
@@ -235,7 +243,8 @@ def add_trivial_zero_density_energy_estimates(hypotheses: Hypothesis_Set):
     for zde in zdes:
         hypotheses.add_hypothesis(
             trivial_zero_density_energy_estimate(
-                Zero_Density_Energy_Estimate(f"3 * ({zde.data.expr})", zde.data.interval)
+                Zero_Density_Energy_Estimate(f"3 * ({zde.data.expr})", zde.data.interval),
+                source=zde
             )
         )
 
