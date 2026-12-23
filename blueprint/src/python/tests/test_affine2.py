@@ -47,3 +47,25 @@ def test_equal_affine_functions_with_optional_labels():
 
 
 test_equal_affine_functions_with_optional_labels()
+
+
+def test_minimum_on_unbounded_domains():
+    # (domain, sample points), where min(x, 1) changes branch at x = 1
+    half_line = Polytope([[-frac(1, 2), 1]])
+    cone = Polytope([[0, 1]])
+    for domain in (half_line, cone):
+        assert domain.intersects(Hyperplane([-1, 1]))
+        assert not domain.intersects(Hyperplane([1, 1]))
+        f = Piecewise(Affine2([0, 1], domain).min_with([Affine2([1, 0], domain)]))
+        for x in (frac(1, 2), 1, 2, 100):
+            assert f.at([x]) == min(x, 1)
+
+    # A strip along y: the plane y = 5 is crossed only by the line direction
+    strip = Polytope([[0, 1, 0], [1, -1, 0]])
+    assert strip.intersects(Hyperplane([-5, 0, 1]))
+    assert not strip.intersects(Hyperplane([-2, 1, 0]))
+    # touching the boundary is still not an intersection
+    assert not strip.intersects(Hyperplane([0, 1, 0]))
+
+
+test_minimum_on_unbounded_domains()
