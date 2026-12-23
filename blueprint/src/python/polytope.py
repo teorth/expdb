@@ -593,15 +593,20 @@ class Polytope:
         if not isinstance(other, Polytope):
             raise ValueError("Parameter other must be of type Polytope")
 
+        B = other.mat
+        # If B satisfies an equality then it lies in a hyperplane, and removing it
+        # changes A only by boundary points (see above for rationale).
+        if len(B.lin_set) > 0:
+            if simplify and self.is_empty(include_boundary=False):
+                return []
+            return [copy.copy(self)]
+
         # Iterate through the constraints of B. For each constraint, take its
         # complement, then add the original constraint to the set of constraints
-        # for the new region. All linear constraints are ignored (see above for
-        # rationale)
+        # for the new region.
         A = self.mat.copy()
-        B = other.mat
         polys = []
         for i in range(B.row_size):
-            if i in B.lin_set: continue
             c = B[i]
             # Invert the constraint c then compute A \intersect c'
             c_comp = [-x for x in c]
