@@ -459,7 +459,7 @@ def compute_best_energy_bound(hypotheses: Hypothesis_Set) -> list:
             )
         else:
             h = hs[ref]
-            best_bound.append(
-                Hypothesis(h.name, h.hypothesis_type, zde, h.proof, h.reference)
-            )
+            best = Hypothesis(h.name, h.hypothesis_type, zde, h.proof, h.reference)
+            best.dependencies = set(h.dependencies)
+            best_bound.append(best)
     return best_bound

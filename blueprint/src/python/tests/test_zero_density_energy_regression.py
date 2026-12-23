@@ -7,6 +7,28 @@ from hypotheses import Hypothesis_Set
 from literature import literature
 
 
+def run_best_bound_dependencies_regression():
+    # Restricting a bound to the range where it is best does not change what
+    # it depends on.
+    import zero_density_estimate as zd
+    from hypotheses import Hypothesis
+    from reference import Reference
+    source = Hypothesis("Source", "Test", None, "Test", Reference.make("Test", 2000))
+    interval = Interval(frac(1, 2), 1)
+    energy = ze.derived_zero_density_energy_estimate(
+        ze.Zero_Density_Energy_Estimate("6", interval), "Test", {source})
+    density = zd.derived_zero_density_estimate(
+        zd.Zero_Density_Estimate("2", interval), "Test", {source})
+    for best in (ze.compute_best_energy_bound(Hypothesis_Set([energy])),
+                 zd.best_zero_density_estimate(Hypothesis_Set([density]))):
+        assert len(best) == 1
+        assert best[0].dependencies == {source}
+        assert best[0].proof_depth() == 2
+
+
+run_best_bound_dependencies_regression()
+
+
 def run_empty_zeta_range_regression():
     # With tau0 = 2, the zeta supremum in Corollary zeroe-large-cor-0 is over the
     # empty range 2 <= tau < 2. lver_to_energy_bound used to raise
