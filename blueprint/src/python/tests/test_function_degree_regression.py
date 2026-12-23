@@ -28,6 +28,13 @@ def test_nonconstant_denominator_is_not_affine():
     assert not reciprocal.is_affine()
 
 
+def test_zero_coefficients_are_not_printed():
+    assert str(function((1, 0, -1))) == "x^2 - 1 on [0,1)"
+    assert str(function((0, 1, 2))) == "x + 2 on [0,1)"
+    assert str(function((1, 0, 0), (1, 0, 1))) == "x^2/(x^2 + 1) on [0,1)"
+
+
 test_monomials_have_their_actual_degree()
 test_leading_zeros_do_not_raise_degree()
 test_nonconstant_denominator_is_not_affine()
+test_zero_coefficients_are_not_printed()
