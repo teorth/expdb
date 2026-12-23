@@ -413,16 +413,15 @@ def find_best_proof(
     # Generate a proof of the exponent pair (k, l) by minimising the date of the
     # last dependency
     if method == Proof_Optimization_Method.DATE:
-        from_year = min(
+        # A conjecture is stored at year +inf. It is never available as of any
+        # finite year, so it does not extend the range that is searched.
+        years = [
             h.reference.year()
             for h in hypotheses
-            if h.reference.year() != "Unknown date"
-        )
-        to_year = max(
-            h.reference.year()
-            for h in hypotheses
-            if h.reference.year() != "Unknown date"
-        )
+            if h.reference.year() != "Unknown date" and not h.reference.is_conjectured()
+        ]
+        from_year = min(years, default=-1)
+        to_year = max(years, default=-1)
 
         num_hypotheses = 0
         for year in range(from_year, to_year + 1):
