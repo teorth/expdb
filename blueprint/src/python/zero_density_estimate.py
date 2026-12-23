@@ -973,9 +973,9 @@ def best_zero_density_estimate(hypotheses, verbose=False):
             )
         else:
             h = hs[ref]
-            best_bound.append(
-                Hypothesis(h.name, h.hypothesis_type, zde, h.proof, h.reference)
-            )
+            best = Hypothesis(h.name, h.hypothesis_type, zde, h.proof, h.reference)
+            best.dependencies = set(h.dependencies)
+            best_bound.append(best)
 
     if verbose:
         for b in best_bound:
