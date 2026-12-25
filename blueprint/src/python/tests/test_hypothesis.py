@@ -13,6 +13,24 @@ def _hyp(name="leaf"):
     return Hypothesis(name, "Upper bound on mu", type("D", (), {"__repr__": lambda self: "d"})(), "leaf", Reference.classical())
 
 
+def test_dependency_closure_of_deep_and_shared_proofs():
+    chain = [_hyp(str(i)) for i in range(sys.getrecursionlimit() + 1)]
+    for parent, child in zip(chain, chain[1:]):
+        parent.add_dependency(child)
+    root = _hyp("root")
+    root.add_dependency(chain[0])
+    root.add_dependency(chain[1])
+    out = Hypothesis_Set([chain[0]])
+    root.add_recursive_dependencies(out)
+    assert set(out) == set(chain)
+
+    chain[-1].add_dependency(root)
+    assert set(root.recursive_dependencies()) == set(chain)
+
+
+test_dependency_closure_of_deep_and_shared_proofs()
+
+
 def test_proof_depth_on_a_leaf():
     # max() of an empty generator used to raise here.
     h = _hyp()
