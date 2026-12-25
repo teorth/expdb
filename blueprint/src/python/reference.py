@@ -150,10 +150,13 @@ class Reference_Manager:
         split = []  # contains all words
         chs = []  # current word
         l = 0
+        quoted = False
         for c in item:
+            if c == '"' and l == 0:
+                quoted = not quoted
             if c == close_brace:
                 l -= 1
-            if l == level and c == delim:
+            if not quoted and l == level and c == delim:
                 if len(chs) > 0:
                     split.append("".join(chs))
                     chs.clear()
@@ -167,17 +170,16 @@ class Reference_Manager:
         return split
 
     def _field_value(self, raw):
-        """BibTeX field body. Braces win, then quotes, then a bare token.
+        """Strip the outer BibTeX delimiter, retaining protected text inside.
 
         ``year = 2016`` and ``year = "2019"`` are both legal. The brace
         extractor returns nothing for those, which used to drop the field.
         """
         raw = raw.strip()
-        braced = self._extract(raw, "{", "}")
-        if braced:
-            return braced
         if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
             return raw[1:-1]
+        if raw.startswith("{") and raw.endswith("}"):
+            return self._extract(raw, "{", "}")
         return raw
 
     def _parse_year(self, s):

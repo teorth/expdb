@@ -75,6 +75,21 @@ def test_bare_and_quoted_bibtex_fields_are_kept():
     assert "Quoted year" in mgr.get("quoteyear").entries["title"]
 
 
+def test_quoted_fields_keep_embedded_delimiters_and_braces():
+    mgr = Reference_Manager("/dev/null")
+    ref = mgr._parse(
+        'article{example, author = "Doe, A. and Roe, B.", '
+        'title = "On {Z}eta, x = y", note = {Part I, a = b}, year = "2024"}'
+    )
+    assert ref.author() == "Doe--Roe"
+    assert ref.entries["title"] == "On {Z}eta, x = y"
+    assert ref.entries["note"] == "Part I, a = b"
+    assert ref.year() == 2024
+
+
+test_quoted_fields_keep_embedded_delimiters_and_braces()
+
+
 def test_repository_bib_keeps_the_dodos_year():
     path = os.path.join(
         os.path.dirname(__file__), "..", "..", "references.bib"
