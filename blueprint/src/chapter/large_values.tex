@@ -2,7 +2,10 @@
 
 The theory of zero density estimates for the Riemann zeta function (and other $L$-functions) rests on the study of what will be called \emph{large value patterns} in this blueprint.
 
-\begin{definition}[Large value pattern]\label{large-pattern-def} A \emph{large value pattern} is a tuple $(N, T, V, (a_n)_{n \in [N,2N]}, J, W)$, where $N > 1$ and $T, V > 0$ are real numbers, $a_n$ is a $1$-bounded sequence on $[N,2N]$, $J$ is an interval of length $T$, and $W$ is a $1$-separated subset of $J$ such that
+\begin{definition}[Large value pattern]\label{large-pattern-def}
+\lean{Expdb.LargeValuePattern, Expdb.IsZetaLargeValuePattern, Expdb.dirichletPolySum}
+\leanok
+A \emph{large value pattern} is a tuple $(N, T, V, (a_n)_{n \in [N,2N]}, J, W)$, where $N > 1$ and $T, V > 0$ are real numbers, $a_n$ is a $1$-bounded sequence on $[N,2N]$, $J$ is an interval of length $T$, and $W$ is a $1$-separated subset of $J$ such that
 \begin{equation}\label{V-large}
         \left|\sum_{n \in [N,2N]} a_n n^{-it} \right| \geq V
 \end{equation}
@@ -15,7 +18,10 @@ The choice of interval $J$ is not too important for a large value pattern, since
 
 It is common in the literature to relax the $1$-boundedness hypothesis on $a_n$ slightly, for instance to $a_n \ll T^{o(1)}$, but this does not significantly affect the analysis here.  Similarly, the $1$-separation hypothesis is sometimes strengthened slightly to a $\lambda$-separation hypothesis for some $\lambda = T^{o(1)}$, but again this does not make much difference.  For some estimates, the uniform bound on $a_n$ can be relaxed to an $\ell^2$ hypothesis $\sum_{n \in [N,2N]} |a_n|^2 \ll N$ (and this second moment is traditionally called $G$ in the literature), but we will not study such relaxations systematically here, as they are less relevant for the theory of zero density estimates.
 
-\begin{definition}[Large value exponent]\label{lv-def}\uses{large-pattern-def} Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. We define $\LV(\sigma,\tau)$ to be the least fixed quantity for which the following claim is true: whenever $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a large value pattern with $N>1$ unbounded, $T = N^{\tau+o(1)}$, and $V = N^{\sigma+o(1)}$, then
+\begin{definition}[Large value exponent]\label{lv-def}\uses{large-pattern-def}
+\lean{Expdb.largeValueExponent, Expdb.IsLargeValueBound, Expdb.largeValueBounds, Expdb.isLeast_largeValueExponent}
+\leanok
+Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. We define $\LV(\sigma,\tau)$ to be the least fixed quantity for which the following claim is true: whenever $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a large value pattern with $N>1$ unbounded, $T = N^{\tau+o(1)}$, and $V = N^{\sigma+o(1)}$, then
 $$ |W| \ll N^{\LV(\sigma,\tau)+o(1)}.$$
 \end{definition}
 
@@ -24,7 +30,10 @@ $$ |W| \ll N^{\LV(\sigma,\tau)+o(1)}.$$
 
 One can check that the set of possible candidates for $\LV(\sigma,\tau)$ is closed (by underspill), non-empty, and bounded from below, so $\LV(\sigma,\tau)$ is well-defined as a real number.  As usual, we have an equivalent non-asymptotic definition:
 
-\begin{lemma}[Asymptotic form of large value exponent]\label{lv-asymp}\uses{lv-def} Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and $\rho \geq 0$ be fixed.  Then the following are equivalent:
+\begin{lemma}[Asymptotic form of large value exponent]\label{lv-asymp}\uses{lv-def}
+\lean{Expdb.largeValueExponent_le_iff_nonAsymptotic, Expdb.IsLargeValueBoundNonAsymptotic}
+\leanok
+Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and $\rho \geq 0$ be fixed.  Then the following are equivalent:
     \begin{itemize}
     \item[(i)] $\LV(\sigma,\tau) \leq \rho$.
     \item[(ii)] For every (fixed)  $\eps>0$ there exists $C, \delta>0$ such that if $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a large value pattern with $N \geq C$ and $N^{\tau-\delta} \leq T \leq N^{\tau+\delta}$, $N^{\sigma-\delta} \leq V \leq N^{\sigma+\delta}$, then one has
@@ -32,10 +41,14 @@ One can check that the set of possible candidates for $\LV(\sigma,\tau)$ is clos
     \end{itemize}
 \end{lemma}
 
+\begin{proof}\uses{auto}\leanok
 The proof of Lemma \ref{lv-asymp} is similar to that of Lemma \ref{beta-asymp}, and is left to the reader.
+\end{proof}
 
 
 \begin{lemma}[Basic properties]\label{lv-basic}\uses{lv-def}
+\lean{Expdb.antitoneOn_largeValueExponent_sigma, Expdb.upperSemicontinuousOn_largeValueExponent_sigma, Expdb.largeValueExponent_mono_tau, Expdb.largeValueExponent_le_add_sub, Expdb.lipschitzOnWith_largeValueExponent_tau, Expdb.largeValueExponent_zero_right, Expdb.largeValueExponent_mem_Icc}
+\leanok
     \begin{itemize}
         \item[(i)] (Monotonicity in $\sigma$) For any $\tau \geq 0$, $\sigma \mapsto \LV(\sigma,\tau)$ is upper semicontinuous and monotone non-increasing.
         \item[(ii)] (Huxley subdivision) For any $1/2 \leq \sigma \leq 1$ and $\tau' \geq \tau$ one has
@@ -48,7 +61,7 @@ In particular, $\tau \mapsto \LV(\sigma,\tau)$ is Lipschitz continuous.
 \python{large_values}
 \code{Large_Value_Estimate}
 
-\begin{proof}\uses{auto}
+\begin{proof}\uses{auto}\leanok
 All claims are clear except perhaps for the upper bound
 $$ \LV(\sigma,\tau') \leq \LV(\sigma,\tau) + \tau'-\tau,$$
 but this follows because any interval of length $N^{\tau'+o(1)}$ may be subdivided into $N^{\tau'-\tau+o(1)}$ intervals of length $N^{\tau+o(1)}$, so on applying Definition \ref{lv-def} to each subinterval and summing (using Lemma \ref{auto} to ensure uniformity), one obtains the claim.
@@ -68,7 +81,9 @@ Finally, let $\sigma=1/2$.  In this case we just take each $a_n$ to be a random 
 
 We conjecturally have a complete description of the function $\LV$:
 
-\begin{conjecture}[Montgomery conjecture]\label{montgomery-conj}\uses{lv-def}  One has
+\begin{conjecture}[Montgomery conjecture]\label{montgomery-conj}\uses{lv-def}
+\lean{Expdb.MontgomeryLargeValuesConjecture}
+One has
     \begin{equation}\label{mont-conj}
         \LV(\sigma, \tau) \leq 2 - 2 \sigma
     \end{equation}
@@ -82,28 +97,34 @@ We refer to \cite{bourgain_montgomery_1991} for further discussion of this conje
 
 The following application of subdivision is useful:
 
-\begin{lemma}[Subdivision and the Montgomery conjecture]\label{montgomery-subdivide}\uses{montgomery-conj}  If $\sigma$ is fixed, and the Montgomery conjecture holds for all fixed $\tau < \tau_0$, then
+\begin{lemma}[Subdivision and the Montgomery conjecture]\label{montgomery-subdivide}\uses{montgomery-conj}
+\lean{Expdb.largeValueExponent_le_max_of_lt}
+\leanok
+If $\sigma$ is fixed, and the Montgomery conjecture holds for all fixed $\tau < \tau_0$, then
 \begin{equation}\label{lvt-opt}
     \LV(\sigma, \tau) \leq \max( 2 - 2 \sigma, \tau - \tau_0 + 2 - 2\sigma)
 \end{equation}
 for all fixed $\tau \geq 0$.
 \end{lemma}
 
-\begin{proof}\uses{lv-basic}
+\begin{proof}\uses{lv-basic}\leanok
 Clear from Lemma \ref{lv-basic}(ii).
 \end{proof}
 
 
 The following basic property of $\LV(\sigma,\tau)$ is extremely useful in applications:
 
-\begin{lemma}[Raising to a power]\label{power-lemma}\uses{lv-def}  For any $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and natural number $k$, one has
+\begin{lemma}[Raising to a power]\label{power-lemma}\uses{lv-def}
+\lean{Expdb.largeValueExponent_mul_nat_le}
+\leanok
+For any $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and natural number $k$, one has
     $$ \LV(\sigma, k\tau) \leq k \LV(\sigma, \tau).$$
 \end{lemma}
 
 \python{large_values}
 \code{raise_to_power_hypothesis()}
 
-\begin{proof} Let  $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ be a large value pattern with $T = N^{k\tau+o(1)}$ and $V = N^{\sigma+o(1)}$, Raising \eqref{V-large} the $k^{\mathrm{th}}$ power, we conclude that
+\begin{proof}\leanok Let  $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ be a large value pattern with $T = N^{k\tau+o(1)}$ and $V = N^{\sigma+o(1)}$, Raising \eqref{V-large} the $k^{\mathrm{th}}$ power, we conclude that
 $$ \left|\sum_{n \in [N^k,2^kN^k]} b_n n^{-it} \right| \geq V^k$$
 for all $t \in W$, where $b_n$ is the Dirichlet convolution of $k$ copies of $a_n$, and thus is bounded by $N^{o(1)}$ thanks to divisor bounds.  Subdividing $[N^k, 2^k N^k]$ into $k$ intervals of the form $[N',2N']$ for $N' \asymp N^k$ and applying Definition \ref{lv-def} (with $N, T, V$ replaced by $N', T, V^k$) we conclude that
 $$ |W| \ll N^{k \LV(\sigma,\tau) + o(1)}$$
@@ -116,7 +137,10 @@ Similarly to upper bounds on $\beta(\alpha)$, upper bounds on $\LV(\sigma,\tau)$
 
 Listed below are some examples of such bounds.
 
-\begin{theorem}[$L^2$ mean value theorem]\label{l2-mvt}\uses{lv-def} For any fixed $1/2 \leq \sigma \leq 1$ and $\tau\geq 0$ one has
+\begin{theorem}[$L^2$ mean value theorem]\label{l2-mvt}\uses{lv-def}
+\lean{Expdb.largeValueExponent_le_l2, Expdb.largeValueExponent_le_two_sub_two_mul_of_le_one}
+\leanok
+For any fixed $1/2 \leq \sigma \leq 1$ and $\tau\geq 0$ one has
     $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, 1 + \tau - 2 \sigma).$$
 In particular, the Montgomery conjecture \eqref{mont-conj} holds for $\tau \leq 1$.
 \end{theorem}
@@ -124,7 +148,7 @@ In particular, the Montgomery conjecture \eqref{mont-conj} holds for $\tau \leq 
 \python{large_values}
 \code{large_value_estimate_L2}
 
-\begin{proof}
+\begin{proof}\uses{l2-int}\leanok
 Let $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ be a large value pattern with $T = N^{\tau + o(1)}$, $V = N^{\sigma + o(1)}$. Applying \cite[Theorem~9.4]{ik} (with $N$, $T$ replaced with $2N$, $2T$ respectively and taking $a_n = 0$ for $n < N$) one has
 \[
 |W|V^2 \le \sum_{t \in W} \left|\sum_{N \le n \le 2N} a_n n^{-it}\right|^2 \ll N^{1 + o(1)}(T + N)
@@ -132,7 +156,10 @@ Let $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ be a large value pattern with $T = N^{\ta
 from which the result follows.
 \end{proof}
 
-\begin{theorem}[Montgomery large values theorem]\label{montgomery-lv}\uses{beta-def, lv-def} If $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ is such that
+\begin{theorem}[Montgomery large values theorem]\label{montgomery-lv}\uses{beta-def, lv-def}
+\lean{Expdb.largeValueExponent_le_two_sub_two_mul_of_sSup_beta_lt, Expdb.largeValueExponent_le_two_sub_two_mul_of_forall_beta_lt}
+\leanok
+If $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ is such that
 \begin{equation}\label{tab}
 \sup_{1 \leq \tau' \leq \tau} \beta(1/\tau') \tau' < 2\sigma - 1
 \end{equation}
@@ -141,7 +168,7 @@ from which the result follows.
 
 For a stronger version of this inequality, see Lemma \ref{hl-improv}.
 
-\begin{proof}\uses{beta-triv}  Set $\rho := \LV(\sigma,\tau)$; we may assume without loss of generality that $\rho \geq 0$.  Then by Definition \ref{lv-def}, we can find a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$  with $N > 1$ unbounded, $T = N^{\tau + o(1)}$, $V = N^{\sigma + o(1)}$, and $|W| = N^{\rho+o(1)}$.  From \eqref{V-large} we have
+\begin{proof}\uses{beta-triv}\leanok  Set $\rho := \LV(\sigma,\tau)$; we may assume without loss of generality that $\rho \geq 0$.  Then by Definition \ref{lv-def}, we can find a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$  with $N > 1$ unbounded, $T = N^{\tau + o(1)}$, $V = N^{\sigma + o(1)}$, and $|W| = N^{\rho+o(1)}$.  From \eqref{V-large} we have
 $$ \sum_{t \in W} \left|\sum_{n \in [N,2N]} a_n n^{it} \right| \geq |W|V$$
 hence for some $1$-bounded coefficients $c_t$
 $$ \left|\sum_{t \in W} c_t \sum_{n \in [N,2N]} a_n n^{it} \right| \geq |W|V$$
@@ -159,21 +186,27 @@ $$ N^{2\rho} \ll N^{2-2\sigma+\rho+o(1)} + N^{2\rho + 1-2\sigma+\sup_{1 \leq \ta
 By hypothesis, the second term on the right-hand side is asymptotically smaller than the left-hand side, and so we obtain $\rho \leq 2-2\sigma$ as required.
 \end{proof}
 
-\begin{corollary}[Converting an exponent pair to a large values theorem]\label{exp-lv}\uses{exp-pair-def, lv-def}  If $(k,\ell)$ is an exponent pair, and $1/2 \leq \sigma \leq 1$, and $\tau \geq 0$ are fixed, then
+\begin{corollary}[Converting an exponent pair to a large values theorem]\label{exp-lv}\uses{exp-pair-def, lv-def}
+\lean{Expdb.IsExponentPair.largeValueExponent_le, Expdb.IsExponentPair.largeValueExponent_le_two_sub_two_mul}
+\leanok
+If $(k,\ell)$ is an exponent pair, and $1/2 \leq \sigma \leq 1$, and $\tau \geq 0$ are fixed, then
 $$\LV(\sigma,\tau) \leq \max\left( 2-2\sigma, 2 - 2\sigma + \tau - \frac{2\sigma+k-\ell-1}{k} \right).$$
 In particular, the Montgomery conjecture holds for $\tau \leq \frac{2\sigma+k-\ell-1}{k}$.
 \end{corollary}
 
 One can also obtain a similar implication starting from a bound on $\mu$: see Lemma \ref{mu-lv}.
 
-\begin{proof}\uses{beta-duality, montgomery-lv, montgomery-subdivide}  By Lemma \ref{montgomery-subdivide} it suffices to prove the latter claim.  From Lemma \ref{beta-duality} one has
+\begin{proof}\uses{beta-duality, montgomery-lv, montgomery-subdivide}\leanok  By Lemma \ref{montgomery-subdivide} it suffices to prove the latter claim.  From Lemma \ref{beta-duality} one has
     $\beta(1/\tau') \tau' \leq k \tau' + (\ell-k)$
 and so the condition \eqref{tab} holds whenever
 $$ \tau < \frac{2\sigma+k-\ell-1}{k}.$$
 The claim follows.
 \end{proof}
 
-\begin{theorem}[Huxley large values theorem]\label{huxley-lv}\cite[Equation~(2.9)]{Huxley}\uses{lv-def} Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed.  Then one has
+\begin{theorem}[Huxley large values theorem]\label{huxley-lv}\cite[Equation~(2.9)]{Huxley}\uses{lv-def}
+\lean{Expdb.largeValueExponent_le_huxley, Expdb.largeValueExponent_le_two_sub_two_mul_of_huxley}
+\leanok
+Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed.  Then one has
     $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, 4 + \tau - 6 \sigma).$$
     In particular, one has the Montgomery conjecture for $\tau \leq 4 \sigma - 2$.
 \end{theorem}
@@ -181,7 +214,7 @@ The claim follows.
 \literature
 \code{add_huxley_large_values_estimate()}
 
-\begin{proof}\uses{exp-lv, vdc-class}  Apply Corollary \ref{exp-lv} with the pair $(k,\ell) = (1/2,1/2)$ from Lemma \ref{vdc-class}.
+\begin{proof}\uses{exp-lv, vdc-class}\leanok  Apply Corollary \ref{exp-lv} with the pair $(k,\ell) = (1/2,1/2)$ from Lemma \ref{vdc-class}.
 \end{proof}
 
 
