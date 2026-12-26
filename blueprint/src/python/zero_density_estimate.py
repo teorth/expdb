@@ -733,23 +733,39 @@ def bourgain_ep_to_zd(hypotheses=None, exp_pairs=None):
     if not bounds:
         return []
 
+    # Every bound is 4k / (2(1 + k) sigma - 1 - l), so the crossing points and the
+    # values below come from exact arithmetic on (k, l); building and substituting
+    # into sympy expressions for each of them dominates the running time otherwise.
+    def denominator(h, s):
+        return 2 * (1 + h.data.k) * s - 1 - h.data.l
+
     # --- Collect critical sigma values (intersections and boundaries) ---
     crits = set()
     crits.add(frac(1, 2))
     for i in range(len(bounds)):
-        func_i, int_i, _ = bounds[i]
+        _, int_i, h_i = bounds[i]
         crits.add(int_i.x0)
         crits.add(int_i.x1)
+        k_i, l_i = h_i.data.k, h_i.data.l
 
         for j in range(i + 1, len(bounds)):
-            func_j, int_j, _ = bounds[j]
+            _, int_j, h_j = bounds[j]
             common = Interval(
                 max(int_i.x0, int_j.x0),
                 min(int_i.x1, int_j.x1)
             )
             if common.x0 < common.x1:
-                # Correctly invoke the project's native API for intersection over an interval
-                crits.update(func_i.intersections(func_j, common))
+                k_j, l_j = h_j.data.k, h_j.data.l
+                # Parallel (or identical) bounds have no crossing point
+                slope = k_i * (1 + k_j) - k_j * (1 + k_i)
+                if slope == 0:
+                    continue
+                s = (k_i * (1 + l_j) - k_j * (1 + l_i)) / (2 * slope)
+                # A pole is not a crossing point
+                if (common.contains(s)
+                        and denominator(h_i, s) != 0
+                        and denominator(h_j, s) != 0):
+                    crits.add(s)
 
     crits = sorted(crits)
 
@@ -769,7 +785,7 @@ def bourgain_ep_to_zd(hypotheses=None, exp_pairs=None):
 
         for func, intv, h in bounds:
             if intv.contains(test_sigma):
-                val = func.at(test_sigma)
+                val = 4 * h.data.k / denominator(h, test_sigma)
                 if best_value is None or val < best_value:
                     best_value = val
                     best_func = func
