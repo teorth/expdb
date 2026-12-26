@@ -35,3 +35,22 @@ def test_mu_convexity_rejects_theta_outside_the_segment():
 
 
 test_mu_convexity_rejects_theta_outside_the_segment()
+
+
+def test_mu_bounds_from_beta_bounds_keep_their_sources():
+    from bound_beta import derived_bound_beta
+    from bound_mu import beta_bounds_to_mu_bounds
+    from exponent_pair import literature_exp_pair
+    from reference import Reference
+    pair = literature_exp_pair(F(1, 6), F(2, 3), Reference.make("Test", 2000))
+    domains = [Interval(0, F(1, 4), True, True), Interval(F(1, 4), F(1, 2), True, True)]
+    betas = [derived_bound_beta(Affine(F(1, 2), F(1, 6), d), "Test", {pair}) for d in domains]
+    bounds = beta_bounds_to_mu_bounds(betas)
+    assert bounds
+    for b in bounds:
+        assert b.dependencies == set(betas)
+        assert b.reference.year() == 2000
+    assert Hypothesis_Set(bounds).list_hypotheses("Upper bound on mu", 1950) == []
+
+
+test_mu_bounds_from_beta_bounds_keep_their_sources()
