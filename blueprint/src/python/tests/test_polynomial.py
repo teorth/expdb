@@ -11,6 +11,8 @@ def test_repr():
     assert str(P((0, 1))) == "x"
     assert str(P((1, -1, -1))) == "1 - x - x^2"
     assert str(P((0, 0, 1, 2))) == "x^2 + 2x^3"
+    assert str(P((1, 0, 2))) == "1 + 2x^2"
+    assert str(P((1, 0, 0, -2))) == "1 - 2x^3"
 
 def test_addition():
     assert P((1, 1)) + P((0, 1)) == P((1, 2))

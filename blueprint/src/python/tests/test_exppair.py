@@ -92,3 +92,27 @@ def test_none_proof_uses_pairs_produced_by_transforms():
 
 
 test_none_proof_uses_pairs_produced_by_transforms()
+
+
+def test_date_proof_ignores_conjectures():
+    pairs = [
+        trivial_exp_pair,
+        literature_exp_pair(frac(1, 6), frac(2, 3), Reference.make("Test", 1920)),
+        literature_exp_pair(frac(1, 2), frac(1, 2), Reference.make("Test", 1922)),
+    ]
+    k, l = frac(1, 12), frac(5, 6)
+    expected = find_best_proof(k, l, Hypothesis_Set(pairs), Proof_Optimization_Method.DATE)
+    assert expected.proof_date() == 1920
+
+    # The conjecture has year +inf, which range() cannot count up to.
+    with_conjecture = Hypothesis_Set(pairs + [exponent_pair_conjecture])
+    found = find_best_proof(k, l, with_conjecture, Proof_Optimization_Method.DATE)
+    assert found.proof_date() == 1920
+    assert exponent_pair_conjecture not in found.recursive_dependencies()
+
+    # A conjecture is not a proof, even when it is the only way to reach the pair.
+    only_conjecture = Hypothesis_Set([exponent_pair_conjecture])
+    assert find_best_proof(0, 0, only_conjecture, Proof_Optimization_Method.DATE) is None
+
+
+test_date_proof_ignores_conjectures()

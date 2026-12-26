@@ -445,6 +445,15 @@ def run_setminus_test():
     assert not any(p.contains((1.5, 1.5)) for p in A_minus_B)
     assert any(p.contains((3, 3)) for p in A_minus_B)
 
+    # Removing a set that lies in a line leaves the whole square
+    line = Polytope([[-1, 0, 1]], linear=True)
+    segment = Polytope.rect((1, 2), (0, 5)).intersect(line)
+    for B in (line, segment):
+        assert A.set_minus(B) == [A]
+        assert A.set_minus(B, simplify=False) == [A]
+    # and a set with no interior still has nothing left, up to boundary
+    assert segment.set_minus(line) == []
+
 def run_containment_test():
     import test_subset_regression
 

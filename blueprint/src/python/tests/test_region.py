@@ -122,3 +122,19 @@ def test_scale_all_preserves_complement():
 test_scale_all_preserves_complement()
 
 import test_region_projection_regression
+
+
+def test_disjoint_union_keeps_a_region_listed_after_its_face():
+    square = Polytope.rect((0, 1), (0, 1))
+    face = square.intersect(Polytope([[0, 0, 1]], linear=True))
+    for track in (False, True):
+        for polys in ([face, square], [square, face]):
+            U = Region.union([Region.from_polytope(p) for p in polys])
+            U.set_label("test")
+            D = U.as_disjoint_union(track_dependencies=track)
+            for x in ((0.5, 0), (0.5, 0.5), (1, 1)):
+                assert D.contains(x), (x, polys)
+            assert not D.contains((0.5, 2))
+
+
+test_disjoint_union_keeps_a_region_listed_after_its_face()

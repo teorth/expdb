@@ -707,6 +707,9 @@ class RationalFunction2:
         s = []
         front = True
         for c in coeffs:
+            if c == 0:
+                deg -= 1
+                continue
             if front:
                 if c < 0: s.append("-")
             else:

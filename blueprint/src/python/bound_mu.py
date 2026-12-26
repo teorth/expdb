@@ -238,6 +238,7 @@ def exponent_pair_to_mu_bound(exp_pair: Hypothesis) -> Hypothesis:
 # Lemma 6.7 (Connection with dual exponent pairs)
 # If bounds are the current best known upper bounds for \beta then the best known bounds for \mu are returned
 # (As of this commit)
+# Lemma 6.7 takes a supremum over the whole range of alpha, so each bound on mu depends on all of `bounds`.
 # TODO work out how to keep track of which pieces of the beta bounds contribute to which bounds on mu
 def beta_bounds_to_mu_bounds(bounds):
     MyAffs = []
@@ -269,9 +270,9 @@ def beta_bounds_to_mu_bounds(bounds):
             MyAffs = Affine( -V1, M*V1 + C, Interval( frac(1,2), M , True, True) ).max_with( MyAffs, Interval( frac(1,2), 1, True, True )  )
             MyAffs = Affine( -V0, M*V0 + C, Interval( M, 1, True, True ) ).max_with( MyAffs, Interval( frac(1,2), 1, True, True )  )
 
-    new_mbs = [ derived_bound_mu( Aff.domain.x0, Aff.at(Aff.domain.x0, True), "Using beta bounds and Lemma 6.7", set(),)  for Aff in  MyAffs]
+    new_mbs = [ derived_bound_mu( Aff.domain.x0, Aff.at(Aff.domain.x0, True), "Using beta bounds and Lemma 6.7", set(bounds),)  for Aff in  MyAffs]
     Aff = MyAffs[-1]
-    new_mbs.append( derived_bound_mu( Aff.domain.x1, Aff.at(Aff.domain.x1, True), "Using beta bounds and Lemma 6.7", set(),)  )
+    new_mbs.append( derived_bound_mu( Aff.domain.x1, Aff.at(Aff.domain.x1, True), "Using beta bounds and Lemma 6.7", set(bounds),)  )
     return new_mbs
 
 
