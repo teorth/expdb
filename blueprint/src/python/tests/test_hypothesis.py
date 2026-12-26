@@ -130,3 +130,18 @@ def test_proof_date_of_a_conjecture_is_unknown():
 test_derived_hypothesis_respects_the_requested_year()
 test_find_hypothesis_matches_year_as_text_or_int()
 test_proof_date_of_a_conjecture_is_unknown()
+
+
+def test_exact_year_lookup_skips_conjectures():
+    conjecture = Hypothesis("guess", "Upper bound on mu", 0, "p", Reference.conjectured())
+    facts = Hypothesis_Set([conjecture])
+    assert facts.find_hypothesis(year=2024) is None
+    assert facts.find_hypothesis(year="2024") is None
+    assert facts.find_hypothesis() is conjecture
+
+    published = Hypothesis("bound", "Upper bound on mu", 1, "p", Reference.make("A", 2024))
+    facts.add_hypothesis(published)
+    assert facts.find_hypothesis(year="2024") is published
+
+
+test_exact_year_lookup_skips_conjectures()

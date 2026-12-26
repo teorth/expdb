@@ -7,7 +7,7 @@ def _year_matches(stored, wanted):
         return True
     try:
         return int(stored) == int(wanted)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return False
 
 
