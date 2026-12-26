@@ -6,6 +6,7 @@ import numbers
 import matplotlib.pyplot as plt
 from polytope import *
 import sympy
+from bisect import bisect_right
 
 
 # Represents an interval on the real line. Occasionally we need to distinguish
@@ -201,11 +202,7 @@ class Affine:
     # comparator: if comparator(self, f2) > 0 then self is more favourable than f2
     # where f2 is a list of Affine objects
     # returns a list of Affine objects representing the piecewise minimum
-    #
-    # TODO: we could make this function more efficient if we can assume
-    # that f2 is already a piecewise-defined function, i.e. no two Affine objects
-    # in f2 overlap in domain. Maybe a future optimisation to do?
-    def compare_with(self, f2, domain, comparator):
+    def compare_with_old(self, f2, domain, comparator):
 
         def compare_f(p, q, domain):
             if p is None and q is None:
@@ -298,6 +295,105 @@ class Affine:
             else:
                 j += 1
 
+        return pieces
+
+    def compare_with(self, f2, domain, comparator, assume_disjoint=None):
+        # comparator(a, b) returns True when a is strictly better than b.
+
+        def compare_f(p, q, domain):
+            if p is None and q is None:
+                return None
+            if q is None:
+                f = p
+            elif p is None:
+                f = q
+            else:
+                x = domain.midpoint()
+                f = p if comparator(p.at(x), q.at(x)) else q
+            return Affine(f.m, f.c, f.domain.intersect(domain), f.label)
+
+        # Sort f2 once and detect whether its domains are pairwise disjoint.
+        f2s = sorted(f2, key=lambda f: (f.domain.x0, f.domain.x1))
+        if assume_disjoint is None:
+            assume_disjoint = all(
+                f2s[i].domain.intersect(f2s[i + 1].domain).is_empty()
+                for i in range(len(f2s) - 1)
+            )
+        starts = [f.domain.x0 for f in f2s]
+
+        # Binary search for the unique piece of f2 containing x (disjoint case).
+        def lookup(x):
+            i = bisect_right(starts, x) - 1
+            while i >= 0:
+                f = f2s[i]
+                if f.domain.contains(x):
+                    return f
+                if f.domain.x1 < x:
+                    return None
+                i -= 1
+            return None
+
+        def active(x):
+            if assume_disjoint:
+                f = lookup(x)
+                return [] if f is None else [f]
+            return [f for f in f2 if f.domain.contains(x)]
+
+        # Critical points.
+        crits = {self.domain.x0, self.domain.x1}
+        crits.update(p.domain.x0 for p in f2)
+        crits.update(p.domain.x1 for p in f2)
+
+        for p in f2:
+            inter = self.intersection(p)
+            if inter is not None:
+                crits.add(inter)
+
+        if not assume_disjoint:
+            for i in range(len(f2)):
+                for j in range(i):
+                    inter = f2[i].intersection(f2[j])
+                    if inter is not None:
+                        crits.add(inter)
+
+        if domain is not None:
+            crits = set(b for b in crits if domain.contains(b))
+            crits.update([domain.x0, domain.x1])
+        crits = sorted(crits)
+
+        # Build pieces: singletons {x} and open cells (x, x_next).
+        pieces = []
+
+        def process(interval, x):
+            p = compare_f(self, None, interval) if self.domain.contains(x) else None
+            for f in active(x):
+                p = compare_f(p, f, interval)
+            if p is not None:
+                pieces.append(p)
+
+        for i, x in enumerate(crits):
+            if domain is None or domain.contains(x):
+                process(Interval(x, x, True, True), x)
+            if i + 1 < len(crits):
+                cell = Interval(x, crits[i + 1], False, False)
+                process(cell, cell.midpoint())
+
+        # Merge adjacent identical pieces.
+        j = 0
+        while j < len(pieces) - 1:
+            p1, p2 = pieces[j], pieces[j + 1]
+            match = (
+                p1.domain.x1 == p2.domain.x0
+                and (p1.domain.include_upper or p2.domain.include_lower)
+                and p1.label == p2.label
+                and p1.function_equals(p2)
+            )
+            if match:
+                pieces.pop(j + 1)
+                p1.domain.x1 = p2.domain.x1
+                p1.domain.include_upper = p2.domain.include_upper
+            else:
+                j += 1
         return pieces
 
     # Returns a list of Affine objects representing the minimum between this
