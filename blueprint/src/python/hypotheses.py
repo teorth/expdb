@@ -71,9 +71,18 @@ class Hypothesis:
 
     # internal method to add all dependencies of a hypothesis to a Hypothesis_Set
     def add_recursive_dependencies(self, dependency_set):
-        dependency_set.add_hypotheses(self.dependencies)
-        for subhypothesis in list(self.dependencies):
-            subhypothesis.add_recursive_dependencies(dependency_set)
+        # The output may already contain a hypothesis but not its dependencies.
+        # Track this traversal separately and expand each shared proof just once.
+        seen = {self}
+        pending = list(self.dependencies)
+        while pending:
+            fact = pending.pop()
+            if fact in seen:
+                continue
+            seen.add(fact)
+            pending.extend(fact.dependencies)
+        seen.remove(self)
+        dependency_set.add_hypotheses(seen)
 
     # Returns the set of all hypotheses that the current hypothesis depends on, recursively.
     def recursive_dependencies(self):
