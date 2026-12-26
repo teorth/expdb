@@ -565,12 +565,31 @@ class Polytope:
         if not isinstance(plane, Hyperplane):
             raise ValueError("Parameter plane must be of type Hyperplane")
 
-        if self.vertices is None:
+        if self.vertices is None or self.rays is None:
             self.compute_V_rep()
+
+        a = plane.constraint.coefficients
+
+        # An unbounded polytope can cross the hyperplane along a ray even when all
+        # of its vertices are on one side. Moving along a ray r changes the value
+        # by a[1:].r, so the ray counts towards the side it eventually reaches.
+        if self.rays or not self.vertices:
+            if self.is_empty(include_boundary=True):
+                return False
+            generators = self.polyhedron.get_generators()
+            values = []
+            for i, g in enumerate(generators):
+                value = sum(a[j] * g[j] for j in range(len(g)))
+                values.append(value)
+                if i in generators.lin_set:
+                    values.append(-value)
+            # cdd omits the origin from homogeneous cones.
+            if not self.vertices:
+                values.append(a[0])
+            return min(values) < 0 < max(values)
 
         # Check if all vertices are on the same side of the hyperplane
         sign = 0
-        a = plane.constraint.coefficients
         for vert in self.vertices:
             new_sign = a[0] + sum(a[i + 1] * vert[i] for i in range(len(vert)))
             if sign * new_sign < 0:
