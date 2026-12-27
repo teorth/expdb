@@ -41,6 +41,13 @@ def exponentSumGrowthExponentReal (α : ℝ) : ℝ :=
   rw [Real.coe_toNNReal _ hα]
   rfl
 
+/-- The real extension `β` of the exponential sum growth exponent is continuous on `(-∞, 1]`. -/
+theorem continuousOn_exponentSumGrowthExponentReal :
+    ContinuousOn exponentSumGrowthExponentReal (Set.Iic 1) := by
+  refine continuousOn_exponentSumGrowthExponent.comp
+    continuous_real_toNNReal.continuousOn fun α hα ↦ ⟨zero_le, ?_⟩
+  exact Subtype.mk_le_mk.mpr (max_le hα zero_le_one)
+
 /-! ## Classical transformations -/
 
 /-- The van der Corput `A`-process for `β` (blueprint Lemma `vdca-beta`). -/
