@@ -46,15 +46,16 @@ class Polynomial:
         s = []
         front = True
         for c in self.coefficients:
+            if c == 0:
+                deg += 1
+                continue
             if front:
                 if c < 0: s.append("-")
             else:
                 s.append("-" if c < 0 else "+")
 
-            mon = Polynomial._monomial_str(c, var, deg)
-            if len(mon) > 0:
-                front = False
-                s.append(mon)
+            s.append(Polynomial._monomial_str(c, var, deg))
+            front = False
             deg += 1
 
         if len(s) == 0: return "0"

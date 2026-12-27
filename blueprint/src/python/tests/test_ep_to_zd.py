@@ -132,3 +132,25 @@ def run_density_normalization_regression_tests():
 run_density_normalization_regression_tests()
 print("All zero-density normalization regression test cases passed.")
 run_ep_to_zd_regression_tests()
+
+
+def run_bourgain_envelope_regression_tests():
+    """Each Bourgain piece is the smallest applicable 4k / (2(1+k)s - 1 - l)."""
+    pairs = zd.BOURGAIN_OPTIMAL_EXP_PAIRS
+    out = zd.bourgain_ep_to_zd(exp_pairs=pairs)
+    assert out
+    for h in out:
+        piece = h.data.interval
+        for t in (frac(1, 7), frac(1, 2), frac(6, 7)):
+            s = piece.x0 + t * (piece.x1 - piece.x0)
+            values = [
+                frac(4) * k / (2 * (1 + k) * s - 1 - l)
+                for k, l in pairs
+                # Bourgain's range of sigma for this pair
+                if s > (l + 1) / (2 * (k + 1))
+                and (k <= frac(11, 85) or s > frac(144 * k - 11 * l - 11, 170 * k - 22))
+            ]
+            assert h.data.at(s) == min(values)
+
+
+run_bourgain_envelope_regression_tests()

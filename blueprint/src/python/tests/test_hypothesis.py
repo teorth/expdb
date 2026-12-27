@@ -13,6 +13,24 @@ def _hyp(name="leaf"):
     return Hypothesis(name, "Upper bound on mu", type("D", (), {"__repr__": lambda self: "d"})(), "leaf", Reference.classical())
 
 
+def test_dependency_closure_of_deep_and_shared_proofs():
+    chain = [_hyp(str(i)) for i in range(sys.getrecursionlimit() + 1)]
+    for parent, child in zip(chain, chain[1:]):
+        parent.add_dependency(child)
+    root = _hyp("root")
+    root.add_dependency(chain[0])
+    root.add_dependency(chain[1])
+    out = Hypothesis_Set([chain[0]])
+    root.add_recursive_dependencies(out)
+    assert set(out) == set(chain)
+
+    chain[-1].add_dependency(root)
+    assert set(root.recursive_dependencies()) == set(chain)
+
+
+test_dependency_closure_of_deep_and_shared_proofs()
+
+
 def test_proof_depth_on_a_leaf():
     # max() of an empty generator used to raise here.
     h = _hyp()
@@ -130,3 +148,18 @@ def test_proof_date_of_a_conjecture_is_unknown():
 test_derived_hypothesis_respects_the_requested_year()
 test_find_hypothesis_matches_year_as_text_or_int()
 test_proof_date_of_a_conjecture_is_unknown()
+
+
+def test_exact_year_lookup_skips_conjectures():
+    conjecture = Hypothesis("guess", "Upper bound on mu", 0, "p", Reference.conjectured())
+    facts = Hypothesis_Set([conjecture])
+    assert facts.find_hypothesis(year=2024) is None
+    assert facts.find_hypothesis(year="2024") is None
+    assert facts.find_hypothesis() is conjecture
+
+    published = Hypothesis("bound", "Upper bound on mu", 1, "p", Reference.make("A", 2024))
+    facts.add_hypothesis(published)
+    assert facts.find_hypothesis(year="2024") is published
+
+
+test_exact_year_lookup_skips_conjectures()

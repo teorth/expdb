@@ -154,19 +154,19 @@ def add_beta_bound_huxley_1996_2():
     bbeta.add_beta_bound(
         literature,
         [
-            Affine(frac(103, 128), frac(4, 128), Interval("[12/31, 68682/171139)")),
+            Affine(frac(103, 128), frac(4, 128), Interval("[12/31, 68652/171139)")),
             Affine(
-                frac(2484, 6410), frac(1273, 6410), Interval("[68682/171139, 307/761)")
+                frac(2484, 6410), frac(1273, 6410), Interval("[68652/171139, 307/761)")
             ),
             Affine(frac(1053, 2800), frac(569, 2800), Interval("[307/761, 143/349)")),
             Affine(frac(3624, 5530), frac(491, 5530), Interval("[143/349, 263/638)")),
             Affine(
-                frac(897, 1345), frac(113, 1345), Interval("[263/638, 156527/370694)")
+                frac(897, 1345), frac(113, 1345), Interval("[263/638, 156525/370694)")
             ),
             Affine(
                 frac(88442, 134680),
                 frac(11897, 134680),
-                Interval("[156527/370694, 699371/1647930)"),
+                Interval("[156525/370694, 699371/1647930)"),
             ),
             Affine(
                 frac(19177, 29855),
