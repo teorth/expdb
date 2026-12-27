@@ -5,9 +5,12 @@ Authors: Expdb contributors
 -/
 module
 
+public import Expdb.LargeValues.LargeValueExponentProperties
 public import Expdb.LargeValues.MeanValue
 public import Expdb.ExponentialSums.ExponentPairs
+public import Expdb.ExponentialSums.OscillatoryBounds
 import Expdb.ExponentialSums.ExponentSumGrowthNonAsymptotic
+import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -34,34 +37,6 @@ noncomputable section
 namespace Expdb
 
 /-! ## Elementary Cauchy–Schwarz and Halász duality -/
-
-private theorem sq_finset_sum_le_card_mul_sum_sq {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
-    (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, f i ^ 2 := by
-  have hnonneg : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (f i - f j) ^ 2 :=
-    Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg _
-  have hexpand :
-      ∑ i ∈ s, ∑ j ∈ s, (f i - f j) ^ 2 =
-        2 * (s.card : ℝ) * (∑ i ∈ s, f i ^ 2) - 2 * (∑ i ∈ s, f i) ^ 2 := by
-    have hinner (i : ι) :
-        ∑ j ∈ s, (f i - f j) ^ 2 =
-          (s.card : ℝ) * f i ^ 2 - 2 * f i * (∑ j ∈ s, f j) + ∑ j ∈ s, f j ^ 2 := by
-      have hfun : (fun j ↦ (f i - f j) ^ 2) =
-          fun j ↦ (f i ^ 2 - 2 * f i * f j) + f j ^ 2 := by
-        funext j; ring
-      simp_rw [hfun]
-      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul,
-        ← Finset.mul_sum]
-    simp_rw [hinner]
-    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
-      nsmul_eq_mul]
-    have hmid : ∑ x ∈ s, 2 * f x * ∑ j ∈ s, f j = 2 * (∑ i ∈ s, f i) ^ 2 := by
-      rw [← Finset.sum_mul]
-      have h2 : ∑ x ∈ s, 2 * f x = 2 * ∑ x ∈ s, f x := by rw [← Finset.mul_sum]
-      rw [h2]
-      ring
-    rw [hmid]
-    ring
-  linarith
 
 private theorem cpow_sub_eq_mul_conj {n : ℕ} (hn : 0 < n) (t t' : ℝ) :
     (n : ℂ) ^ (-((t : ℂ) * Complex.I)) *
@@ -110,13 +85,9 @@ theorem halasz_card_sq_mul_sq_le (P : LargeValuePattern) :
     simp_rw [Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun n _ ↦ Finset.sum_congr rfl fun t _ ↦ by ring
-  have hcardS : (S.card : ℝ) ≤ 3 * P.N := by
-    have h1 : (S.card : ℝ) ≤ (⌊2 * P.N⌋₊ : ℝ) + 1 := by
-      dsimp [S]
-      rw [Nat.card_Icc]
-      exact_mod_cast Nat.sub_le _ _
-    have h2 : (⌊2 * P.N⌋₊ : ℝ) ≤ 2 * P.N := Nat.floor_le (by linarith [P.one_le_N])
-    linarith [P.one_le_N]
+  have hcardS : (S.card : ℝ) ≤ 3 * P.N :=
+    IsDyadicSubinterval.card_le_three_mul
+      ⟨Nat.le_ceil P.N, Nat.floor_le (by linarith [P.one_le_N])⟩ P.one_le_N
   have hCS : ‖∑ t ∈ P.W, c t * D t‖ ^ 2 ≤ (3 * P.N) * ∑ n ∈ S, ‖B n‖ ^ 2 := by
     have h1 : ‖∑ t ∈ P.W, c t * D t‖ ≤ ∑ n ∈ S, ‖B n‖ := by
       rw [hswap]
@@ -126,7 +97,7 @@ theorem halasz_card_sq_mul_sq_le (P : LargeValuePattern) :
       nlinarith [norm_nonneg (B n)]
     have h2 : ‖∑ t ∈ P.W, c t * D t‖ ^ 2 ≤ (∑ n ∈ S, ‖B n‖) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) h1 2
-    exact h2.trans ((sq_finset_sum_le_card_mul_sum_sq S (fun n ↦ ‖B n‖)).trans
+    exact h2.trans (((sq_sum_le_card_mul_sum_sq (s := S) (f := fun n ↦ ‖B n‖))).trans
       (mul_le_mul_of_nonneg_right hcardS (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)))
   have hexpand_B :
       ∑ n ∈ S, ‖B n‖ ^ 2 ≤
@@ -578,26 +549,11 @@ theorem largeValueExponent_le_two_sub_two_mul_of_forall_beta_lt {σ τ : ℝ} (h
   · exact largeValueExponent_le_two_sub_two_mul_of_le_one hσ hτ1
   have hcont : ContinuousOn
       (fun τ' : ℝ ↦ exponentSumGrowthExponentReal (1 / τ') * τ') (Set.Icc 1 τ) := by
-    let mkNN : ℝ → ℝ≥0 := fun x ↦ ⟨max 0 x, le_max_left _ _⟩
-    have hmk_cont : Continuous mkNN :=
-      Continuous.subtype_mk (continuous_const.max continuous_id) (fun _ ↦ le_max_left _ _)
-    let g : ℝ → ℝ≥0 := fun τ' ↦ mkNN (1 / τ')
-    have hg_cont : ContinuousOn g (Set.Icc 1 τ) :=
-      hmk_cont.comp_continuousOn
-        (continuousOn_const.div continuousOn_id fun τ' hτ' ↦ (zero_lt_one.trans_le hτ'.1).ne')
-    have hg_maps : Set.MapsTo g (Set.Icc 1 τ) (Set.Icc 0 1) := fun τ' hτ' ↦ by
-      refine ⟨zero_le, ?_⟩
-      have hpos : 0 < τ' := zero_lt_one.trans_le hτ'.1
-      exact Subtype.mk_le_mk.mpr (max_le zero_le_one ((div_le_one hpos).mpr hτ'.1))
-    have hcomp : ContinuousOn (fun τ' : ℝ ↦ exponentSumGrowthExponent (g τ') * τ')
-        (Set.Icc 1 τ) :=
-      (continuousOn_exponentSumGrowthExponent.comp hg_cont hg_maps).mul continuousOn_id
-    refine hcomp.congr fun τ' hτ' ↦ ?_
-    have hnn : 0 ≤ 1 / τ' := div_nonneg zero_le_one (zero_le_one.trans hτ'.1)
-    rw [exponentSumGrowthExponentReal_of_nonneg hnn]
-    congr 2
-    ext
-    exact (max_eq_right hnn).symm
+    have hinv : ContinuousOn (fun τ' : ℝ ↦ 1 / τ') (Set.Icc 1 τ) :=
+      continuousOn_const.div continuousOn_id fun _ hτ' ↦ (zero_lt_one.trans_le hτ'.1).ne'
+    have hmaps : Set.MapsTo (fun τ' : ℝ ↦ 1 / τ') (Set.Icc 1 τ) (Set.Iic 1) :=
+      fun _ hτ' ↦ (div_le_one (zero_lt_one.trans_le hτ'.1)).mpr hτ'.1
+    exact (continuousOn_exponentSumGrowthExponentReal.comp hinv hmaps).mul continuousOn_id
   obtain ⟨τ_max, hτ_max_mem, hτ_max⟩ :=
     isCompact_Icc.exists_isMaxOn ⟨1, le_rfl, hτ1.le⟩ hcont
   let M : ℝ := exponentSumGrowthExponentReal (1 / τ_max) * τ_max
@@ -635,14 +591,8 @@ theorem largeValueExponent_le_two_sub_two_mul_of_forall_beta_lt {σ τ : ℝ} (h
     convert (isPowerAsymptotic_self N).mul (isPowerAsymptotic_self N) hN1 using 1
     norm_num
   have hVinv_asym : IsPowerAsymptotic (fun i ↦ ((P i).V ^ 2)⁻¹) N (-2 * σ) := by
-    obtain ⟨e, he, hVeq⟩ := hVasym
-    refine ⟨fun i ↦ -2 * e i, ?_, ?_⟩
-    · convert he.const_smul (-2 : ℝ) using 1
-    · filter_upwards [hVeq] with i hi
-      rw [hi, ← Real.rpow_natCast, ← Real.rpow_mul (hNpos i).le, ← Real.rpow_neg (hNpos i).le]
-      congr 1
-      push_cast
-      ring
+    convert (hVasym.pow hN1 2).inv hN1 using 1
+    ring
   have hrhs_pb :
       IsPowerBounded
         (fun i ↦ (48 * C_small) * ((N i * N i) * (1 + Real.log (10 * N i)) * ((P i).V ^ 2)⁻¹))
@@ -832,58 +782,52 @@ theorem largeValueExponent_le_two_sub_two_mul_of_sSup_beta_lt {σ τ : ℝ} (hσ
 /-! ## Converting exponent pairs to large value theorems -/
 
 /-- **Converting an exponent pair to a large values theorem** (blueprint Corollary `exp-lv`):
-for any exponent pair `(k, ℓ)`, `σ ≤ 1`, and `τ ≥ 0`,
+for any exponent pair `(k, ℓ)` with `0 < k`, `σ ≤ 1`, and `τ ≥ 0`,
 `LV(σ, τ) ≤ max (2 - 2σ) (2 - 2σ + τ - (2σ + k - ℓ - 1) / k)`. -/
-theorem IsExponentPair.largeValueExponent_le {k l : ℝ} (hp : IsExponentPair k l)
+theorem IsExponentPair.largeValueExponent_le {k l : ℝ} (hp : IsExponentPair k l) (hk : 0 < k)
     {σ τ : ℝ} (hσ : σ ≤ 1) (hτ : 0 ≤ τ) :
     largeValueExponent σ τ ≤
       max (2 - 2 * σ) (2 - 2 * σ + τ - (2 * σ + k - l - 1) / k) := by
-  rcases eq_or_lt_of_le hp.k_nonneg with hk0 | hkpos
-  · subst hk0
-    simp only [div_zero, sub_zero]
-    refine (largeValueExponent_le_tau hσ hτ).trans ?_
-    refine le_trans ?_ (le_max_right _ _)
+  let τ₀ : ℝ := (2 * σ + k - l - 1) / k
+  have hsub := largeValueExponent_le_max_of_lt (τ₀ := τ₀) hσ hτ (fun τ' _ hτ'lt ↦ ?_)
+  · convert hsub using 2
+    dsimp [τ₀]
+    ring
+  · apply largeValueExponent_le_two_sub_two_mul_of_forall_beta_lt hσ
+    intro u hu
+    have hu_pos : 0 < u := zero_lt_one.trans_le hu.1
+    have hu_inv_nn : 0 ≤ 1 / u := div_nonneg zero_le_one hu_pos.le
+    rw [exponentSumGrowthExponentReal_of_nonneg hu_inv_nn]
+    have hα_le : (⟨1 / u, hu_inv_nn⟩ : ℝ≥0) ≤ 1 :=
+      Subtype.mk_le_mk.mpr ((div_le_one hu_pos).mpr hu.1)
+    have hduality := hp.exponentSumGrowthExponent_le hα_le
+    change exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ ≤ k + (l - k) * (1 / u) at hduality
+    have hmul :
+        exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ * u ≤ k * u + (l - k) := by
+      calc
+        exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ * u ≤
+            (k + (l - k) * (1 / u)) * u :=
+          mul_le_mul_of_nonneg_right hduality hu_pos.le
+        _ = k * u + (l - k) := by
+          rw [add_mul, mul_assoc, one_div_mul_cancel hu_pos.ne', mul_one, mul_comm k u]
+    have hku_lt : k * u < 2 * σ + k - l - 1 := by
+      have hu_lt : u < τ₀ := hu.2.trans_lt hτ'lt
+      have := mul_lt_mul_of_pos_left hu_lt hk
+      rwa [show k * τ₀ = 2 * σ + k - l - 1 from mul_div_cancel₀ _ hk.ne'] at this
     linarith
-  · let τ₀ : ℝ := (2 * σ + k - l - 1) / k
-    have hsub := largeValueExponent_le_max_of_lt (τ₀ := τ₀) hσ hτ (fun τ' _ hτ'lt ↦ ?_)
-    · convert hsub using 2
-      dsimp [τ₀]
-      ring
-    · apply largeValueExponent_le_two_sub_two_mul_of_forall_beta_lt hσ
-      intro u hu
-      have hu_pos : 0 < u := zero_lt_one.trans_le hu.1
-      have hu_inv_nn : 0 ≤ 1 / u := div_nonneg zero_le_one hu_pos.le
-      rw [exponentSumGrowthExponentReal_of_nonneg hu_inv_nn]
-      have hα_le : (⟨1 / u, hu_inv_nn⟩ : ℝ≥0) ≤ 1 :=
-        Subtype.mk_le_mk.mpr ((div_le_one hu_pos).mpr hu.1)
-      have hduality := hp.exponentSumGrowthExponent_le hα_le
-      change exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ ≤ k + (l - k) * (1 / u) at hduality
-      have hmul :
-          exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ * u ≤ k * u + (l - k) := by
-        calc
-          exponentSumGrowthExponent ⟨1 / u, hu_inv_nn⟩ * u ≤
-              (k + (l - k) * (1 / u)) * u :=
-            mul_le_mul_of_nonneg_right hduality hu_pos.le
-          _ = k * u + (l - k) := by
-            rw [add_mul, mul_assoc, one_div_mul_cancel hu_pos.ne', mul_one, mul_comm k u]
-      have hku_lt : k * u < 2 * σ + k - l - 1 := by
-        have hu_lt : u < τ₀ := hu.2.trans_lt hτ'lt
-        have := mul_lt_mul_of_pos_left hu_lt hkpos
-        rwa [show k * τ₀ = 2 * σ + k - l - 1 from mul_div_cancel₀ _ hkpos.ne'] at this
-      linarith
 
-/-- Second part of blueprint Corollary `exp-lv`: for any exponent pair `(k, ℓ)`, `σ ≤ 1`, and
-`0 ≤ τ ≤ (2σ + k - ℓ - 1) / k`, the Montgomery bound `LV(σ, τ) ≤ 2 - 2σ` holds. -/
+/-- Second part of blueprint Corollary `exp-lv`: for any exponent pair `(k, ℓ)` with `0 < k`,
+`σ ≤ 1`, and `0 ≤ τ ≤ (2σ + k - ℓ - 1) / k`, the Montgomery bound `LV(σ, τ) ≤ 2 - 2σ` holds. -/
 theorem IsExponentPair.largeValueExponent_le_two_sub_two_mul {k l : ℝ} (hp : IsExponentPair k l)
-    {σ τ : ℝ} (hσ : σ ≤ 1) (hτ0 : 0 ≤ τ) (hτ : τ ≤ (2 * σ + k - l - 1) / k) :
+    (hk : 0 < k) {σ τ : ℝ} (hσ : σ ≤ 1) (hτ0 : 0 ≤ τ) (hτ : τ ≤ (2 * σ + k - l - 1) / k) :
     largeValueExponent σ τ ≤ 2 - 2 * σ :=
-  (hp.largeValueExponent_le hσ hτ0).trans (max_le le_rfl (by linarith))
+  (hp.largeValueExponent_le hk hσ hτ0).trans (max_le le_rfl (by linarith))
 
 /-- **Huxley large values theorem** (blueprint Theorem `huxley-lv`):
 for `σ ≤ 1` and `τ ≥ 0`, `LV(σ, τ) ≤ max (2 - 2σ) (4 + τ - 6σ)`. -/
 theorem largeValueExponent_le_huxley {σ τ : ℝ} (hσ : σ ≤ 1) (hτ : 0 ≤ τ) :
     largeValueExponent σ τ ≤ max (2 - 2 * σ) (4 + τ - 6 * σ) := by
-  have h := isExponentPair_half_half.largeValueExponent_le hσ hτ
+  have h := isExponentPair_half_half.largeValueExponent_le (by norm_num) hσ hτ
   convert h using 2
   ring
 

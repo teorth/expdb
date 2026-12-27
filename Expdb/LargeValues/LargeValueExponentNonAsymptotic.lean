@@ -5,7 +5,7 @@ Authors: Expdb contributors
 -/
 module
 
-public import Expdb.LargeValues.Basic
+public import Expdb.LargeValues.LargeValueExponent
 
 /-!
 # Non-asymptotic characterization of the large value exponent

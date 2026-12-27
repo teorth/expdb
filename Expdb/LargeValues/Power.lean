@@ -5,7 +5,7 @@ Authors: Expdb contributors
 -/
 module
 
-public import Expdb.LargeValues.Properties
+public import Expdb.LargeValues.LargeValueExponentProperties
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
@@ -32,18 +32,6 @@ namespace Expdb
 
 /-! ## Elementary `O(m ^ ε)` divisor bound -/
 
-private theorem finset_prod_rpow {ι : Type*} (s : Finset ι) (f : ι → ℝ)
-    (hf : ∀ x ∈ s, 0 ≤ f x) (ε : ℝ) :
-    (∏ x ∈ s, f x) ^ ε = ∏ x ∈ s, f x ^ ε := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha,
-      Real.mul_rpow (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_nonneg fun x hx ↦ hf x (Finset.mem_insert_of_mem hx)),
-      ih (fun x hx ↦ hf x (Finset.mem_insert_of_mem hx))]
-
 /-- For every `ε > 0`, there exists `C ≥ 1` such that `#m.divisors ≤ C * m ^ ε` for all `m ≥ 1`. -/
 theorem exists_card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ m : ℕ, 1 ≤ m → (m.divisors.card : ℝ) ≤ C * (m : ℝ) ^ ε := by
@@ -69,7 +57,7 @@ theorem exists_card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
       ∏ p ∈ m.primeFactors, ((p : ℝ) ^ ε) ^ m.factorization p := by
     have hmcast : (m : ℝ) = ∏ p ∈ m.primeFactors, ((p : ℝ) ^ m.factorization p) := by
       simpa using (congrArg (Nat.cast : ℕ → ℝ) hfacNat).symm
-    rw [hmcast, finset_prod_rpow _ _ (fun p _ ↦ pow_nonneg (Nat.cast_nonneg p) _) ε]
+    rw [hmcast, ← Real.finsetProd_rpow _ _ (fun p _ ↦ pow_nonneg (Nat.cast_nonneg p) _)]
     refine Finset.prod_congr rfl fun p _ ↦ ?_
     rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg p), mul_comm,
       Real.rpow_mul (Nat.cast_nonneg p), Real.rpow_natCast]
@@ -141,22 +129,57 @@ theorem exists_card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
   exact hprod_bound.trans
     (mul_le_mul_of_nonneg_right hprod_A (Real.rpow_nonneg (Nat.cast_nonneg m) ε))
 
-/-! ## `k`-fold Dirichlet convolution -/
+/-! ## `k`-fold Dirichlet convolution via `ArithmeticFunction ℂ` -/
 
-private def dirichletConvPow (S : Finset ℕ) (a : ℕ → ℂ) : ℕ → ℕ → ℂ
-  | 0, m => if m = 1 then 1 else 0
-  | k + 1, m => ∑ n ∈ S, if n ∣ m then a n * dirichletConvPow S a k (m / n) else 0
+/-- Restrict `a : ℕ → ℂ` to `S ∖ {0}` as an `ArithmeticFunction ℂ`. -/
+private def supportedArithmeticFunction (S : Finset ℕ) (a : ℕ → ℂ) : ArithmeticFunction ℂ :=
+  ⟨fun n ↦ if n ≠ 0 ∧ n ∈ S then a n else 0, by simp⟩
+
+/-- The `k`-fold Dirichlet convolution power of `a` restricted to `S`, expressed via the monoid
+power on `ArithmeticFunction ℂ`. -/
+private abbrev dirichletConvPow (S : Finset ℕ) (a : ℕ → ℂ) (k : ℕ) : ArithmeticFunction ℂ :=
+  supportedArithmeticFunction S a ^ k
+
+private theorem dirichletConvPow_zero_apply (S : Finset ℕ) (a : ℕ → ℂ) (m : ℕ) :
+    dirichletConvPow S a 0 m = if m = 1 then 1 else 0 := by
+  rw [dirichletConvPow, pow_zero, ArithmeticFunction.one_apply]
+
+private theorem dirichletConvPow_succ_apply (S : Finset ℕ) (a : ℕ → ℂ) (k m : ℕ) :
+    dirichletConvPow S a (k + 1) m =
+      if m = 0 then 0
+      else ∑ n ∈ S, if n ∣ m then a n * dirichletConvPow S a k (m / n) else 0 := by
+  by_cases hm : m = 0
+  · subst hm
+    simp
+  rw [ite_eq_right hm, dirichletConvPow, pow_succ', ArithmeticFunction.mul_apply,
+    Nat.sum_divisorsAntidiagonal (f := fun x y ↦
+    supportedArithmeticFunction S a x * (supportedArithmeticFunction S a ^ k) y)]
+  have h1 :
+      ∑ n ∈ m.divisors,
+          supportedArithmeticFunction S a n * (supportedArithmeticFunction S a ^ k) (m / n) =
+        ∑ n ∈ m.divisors,
+          if n ∈ S then a n * (supportedArithmeticFunction S a ^ k) (m / n) else 0 := by
+    refine Finset.sum_congr rfl fun n hn ↦ ?_
+    have hn0 : n ≠ 0 := fun h0 ↦ hm (zero_dvd_iff.mp (h0 ▸ Nat.dvd_of_mem_divisors hn))
+    simp [supportedArithmeticFunction, hn0]
+  rw [h1, ← Finset.sum_filter]
+  symm
+  rw [← Finset.sum_filter]
+  refine Finset.sum_congr ?_ fun _ _ ↦ rfl
+  ext n
+  simp [Nat.mem_divisors, hm, and_comm]
 
 private theorem dirichletConvPow_support_nat {A B : ℕ} (a : ℕ → ℂ) :
     ∀ {k m : ℕ}, dirichletConvPow (Finset.Icc A B) a k m ≠ 0 →
       A ^ k ≤ m ∧ m ≤ B ^ k
   | 0, m, h => by
-    simp only [dirichletConvPow] at h
+    rw [dirichletConvPow_zero_apply] at h
     split_ifs at h with hm
     · subst hm; simp
     · exact (h rfl).elim
   | k + 1, m, h => by
-    simp only [dirichletConvPow] at h
+    have hm0 : m ≠ 0 := fun hm ↦ h (by simp [hm])
+    rw [dirichletConvPow_succ_apply, ite_eq_right hm0] at h
     obtain ⟨n, hnS, hterm⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
     split_ifs at hterm with hdvd
     · have hbk : dirichletConvPow (Finset.Icc A B) a k (m / n) ≠ 0 :=
@@ -190,16 +213,11 @@ private theorem dirichletConvPow_support_real {N : ℝ} (hN : 0 < N) (a : ℕ �
       _ ≤ (2 * N) ^ k :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.floor_le (by positivity)) k
 
-private theorem mul_natCast_cpow_neg_mul_I {q n : ℕ} (hq : 0 < q) (hn : 0 < n) (t : ℝ) :
+private theorem mul_natCast_cpow_neg_mul_I {q n : ℕ} (_hq : 0 < q) (_hn : 0 < n) (t : ℝ) :
     ((q * n : ℕ) : ℂ) ^ (-((t : ℂ) * Complex.I)) =
       (q : ℂ) ^ (-((t : ℂ) * Complex.I)) * (n : ℂ) ^ (-((t : ℂ) * Complex.I)) := by
-  rw [natCast_cpow_neg_mul_I (Nat.mul_pos hq hn) t,
-    natCast_cpow_neg_mul_I hq t, natCast_cpow_neg_mul_I hn t,
-    Nat.cast_mul, Real.log_mul (by exact_mod_cast hq.ne') (by exact_mod_cast hn.ne')]
-  have hadd : -((Real.log (q : ℝ) + Real.log (n : ℝ)) / (2 * Real.pi)) * t =
-      -(Real.log (q : ℝ) / (2 * Real.pi)) * t + -(Real.log (n : ℝ) / (2 * Real.pi)) * t := by
-    ring
-  rw [hadd, AddChar.map_add_eq_mul, Circle.coe_mul]
+  simpa only [Nat.cast_mul] using
+    Complex.natCast_mul_natCast_cpow q n (-((t : ℂ) * Complex.I))
 
 private theorem dirichletConvPow_sum_eq_pow {N : ℝ} (hN : 1 < N) (a : ℕ → ℂ) (k : ℕ) (t : ℝ) :
     ∑ m ∈ Finset.Icc 1 (⌊2 * N⌋₊ ^ k),
@@ -211,11 +229,23 @@ private theorem dirichletConvPow_sum_eq_pow {N : ℝ} (hN : 1 < N) (a : ℕ → 
     exact_mod_cast this.le
   induction k with
   | zero =>
-    simp [dirichletConvPow]
+    simp
   | succ k ih =>
     let A := ⌈N⌉₊
     let B := ⌊2 * N⌋₊
     rw [pow_succ (dirichletPolySum N a t) k, ← ih, dirichletPolySum]
+    have hlhs :
+        ∑ m ∈ Finset.Icc 1 (B ^ (k + 1)),
+            dirichletConvPow (Finset.Icc A B) a (k + 1) m *
+              (m : ℂ) ^ (-((t : ℂ) * Complex.I)) =
+          ∑ m ∈ Finset.Icc 1 (B ^ (k + 1)),
+            (∑ n ∈ Finset.Icc A B,
+              if n ∣ m then a n * dirichletConvPow (Finset.Icc A B) a k (m / n) else 0) *
+              (m : ℂ) ^ (-((t : ℂ) * Complex.I)) := by
+      refine Finset.sum_congr rfl fun m hm ↦ ?_
+      have hm0 : m ≠ 0 := by have := (Finset.mem_Icc.mp hm).1; omega
+      rw [dirichletConvPow_succ_apply, ite_eq_right hm0]
+    rw [hlhs]
     change ∑ m ∈ Finset.Icc 1 (B ^ (k + 1)),
         (∑ n ∈ Finset.Icc A B,
           if n ∣ m then a n * dirichletConvPow (Finset.Icc A B) a k (m / n) else 0) *
@@ -263,16 +293,18 @@ private theorem norm_dirichletConvPow_le {S : Finset ℕ} {a : ℕ → ℂ}
     (hdiv : ∀ m : ℕ, 1 ≤ m → (m.divisors.card : ℝ) ≤ C * (m : ℝ) ^ η) :
     ∀ (k : ℕ) {m : ℕ}, 1 ≤ m → ‖dirichletConvPow S a k m‖ ≤ (C * (m : ℝ) ^ η) ^ k
   | 0, m, _ => by
-    simp only [dirichletConvPow, pow_zero]
+    rw [dirichletConvPow_zero_apply, pow_zero]
     split_ifs <;> norm_num
   | k + 1, m, hm => by
+    have hm0 : m ≠ 0 := by omega
     have hCpos : 0 ≤ C := zero_le_one.trans hC
     have hMnonneg : 0 ≤ (C * (m : ℝ) ^ η) ^ k :=
       pow_nonneg (mul_nonneg hCpos (Real.rpow_nonneg (Nat.cast_nonneg m) η)) k
     calc
       ‖dirichletConvPow S a (k + 1) m‖ ≤
-          ∑ n ∈ S, ‖if n ∣ m then a n * dirichletConvPow S a k (m / n) else 0‖ :=
-        norm_sum_le _ _
+          ∑ n ∈ S, ‖if n ∣ m then a n * dirichletConvPow S a k (m / n) else 0‖ := by
+        rw [dirichletConvPow_succ_apply, ite_eq_right hm0]
+        exact norm_sum_le _ _
       _ ≤ ∑ n ∈ S, if n ∣ m then (C * (m : ℝ) ^ η) ^ k else 0 := by
         refine Finset.sum_le_sum fun n hn ↦ ?_
         split_ifs with hdvd
@@ -437,15 +469,6 @@ private theorem sum_dyadicBlock_dirichletPolySum {N : ℝ} (hN : 1 < N) (a : ℕ
 
 /-! ## Power-asymptotic helpers and the main power lemma -/
 
-private theorem IsPowerAsymptotic.pow_nat {X T : VariableObject ℝ} {α : ℝ}
-    (h : IsPowerAsymptotic X T α) (hT : ∀ i, 1 ≤ T i) (k : ℕ) :
-    IsPowerAsymptotic (fun i ↦ X i ^ k) T ((k : ℝ) * α) := by
-  obtain ⟨e, he, hXeq⟩ := h
-  refine ⟨fun i ↦ (k : ℝ) * e i, ?_, ?_⟩
-  · convert he.const_smul (k : ℝ) using 1
-  · filter_upwards [hXeq] with i hi
-    rw [hi, ← Real.rpow_natCast, ← Real.rpow_mul (zero_le_one.trans (hT i)), mul_comm]
-
 /-- **Raising to a power** (blueprint Lemma `power-lemma`): for `σ ≤ 1` and `k : ℕ`,
 `LV(σ, k * τ) ≤ k * LV(σ, τ)`. -/
 theorem largeValueExponent_mul_nat_le {σ τ : ℝ} (hσ : σ ≤ 1) (k : ℕ) :
@@ -520,7 +543,7 @@ theorem largeValueExponent_mul_nat_le {σ τ : ℝ} (hσ : σ ≤ 1) (k : ℕ) :
     rw [Pi.mul_apply, hMeq i, mul_assoc]
   let V' : VariableObject ℝ := fun i ↦ (P i).V ^ k / ((k : ℝ) * M i)
   have hV'asym : IsPowerAsymptotic V' N ((k : ℝ) * σ') := by
-    have hdiv := (hVasym.pow_nat hN1 k).div hMasym hN1
+    have hdiv := (hVasym.pow hN1 k).div hMasym hN1
     convert hdiv using 1
     dsimp [σ']
     ring
@@ -594,7 +617,7 @@ theorem largeValueExponent_mul_nat_le {σ τ : ℝ} (hσ : σ ≤ 1) (k : ℕ) :
       have hconst : IsPowerAsymptotic (fun _ : ℕ ↦ (2 : ℝ) ^ j) N 0 :=
         isPowerAsymptotic_zero_of_tendsto_pos (by positivity) tendsto_const_nhds hN1 hNunb
       have hpow : IsPowerAsymptotic (fun i ↦ N i ^ k) N (k : ℝ) := by
-        convert (isPowerAsymptotic_self N).pow_nat hN1 k using 1
+        convert (isPowerAsymptotic_self N).pow hN1 k using 1
         ring
       have hmul := hconst.mul hpow hN1
       rw [zero_add] at hmul

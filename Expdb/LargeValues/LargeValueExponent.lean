@@ -8,7 +8,6 @@ module
 public import Expdb.Basic.Definitions
 public import Expdb.Basic.PowerAsymptotics
 public import Expdb.ExponentialSums.FixedExponentialSum
-public import Expdb.Fourier.L2Integral
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.Order.Interval.Finset.Nat
 
@@ -64,20 +63,6 @@ theorem natCast_cpow_neg_mul_I {n : ℕ} (hn : 0 < n) (t : ℝ) :
 /-- The dyadic Dirichlet polynomial `∑ n ∈ [N, 2N], a_n n ^ (-i t)`. -/
 def dirichletPolySum (N : ℝ) (a : ℕ → ℂ) (t : ℝ) : ℂ :=
   ∑ n ∈ Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊, a n * (n : ℂ) ^ (-((t : ℂ) * Complex.I))
-
-/-- For `N > 0`, the dyadic Dirichlet polynomial is an exponential sum with frequencies
-`-log n / (2π)`. -/
-theorem dirichletPolySum_eq_expSum {N : ℝ} (hN : 0 < N) (a : ℕ → ℂ) (t : ℝ) :
-    dirichletPolySum N a t =
-      expSum (fun n : ↥(Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊) ↦ a n)
-        (fun n : ↥(Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊) ↦ -(Real.log (n : ℝ) / (2 * Real.pi))) t := by
-  rw [dirichletPolySum, expSum, ← Finset.sum_coe_sort (Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊)]
-  refine Finset.sum_congr rfl fun n _ ↦ ?_
-  have hn_mem := Finset.mem_Icc.mp n.property
-  have hnpos_real : 0 < ((n : ℕ) : ℝ) :=
-    hN.trans_le ((Nat.le_ceil N).trans (by exact_mod_cast hn_mem.1))
-  have hnpos : 0 < (n : ℕ) := by exact_mod_cast hnpos_real
-  rw [natCast_cpow_neg_mul_I hnpos t]
 
 /-- A fixed-parameter large value pattern `(N, T, V, a, t₀, W)` on the interval `[t₀, t₀ + T]` of
 length `T`, formalizing blueprint Definition `large-pattern-def`. -/

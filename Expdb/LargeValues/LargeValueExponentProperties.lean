@@ -5,7 +5,7 @@ Authors: Expdb contributors
 -/
 module
 
-public import Expdb.LargeValues.NonAsymptotic
+public import Expdb.LargeValues.LargeValueExponentNonAsymptotic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Semicontinuity.Basic
 

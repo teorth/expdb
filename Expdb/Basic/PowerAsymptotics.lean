@@ -770,4 +770,26 @@ theorem isPowerBounded_of_subsequences {E : Type*} [SeminormedAddCommGroup E]
     (Filter.Eventually.of_forall fun i ↦ by simpa using (hφbad (ψ i)).le)
   linarith
 
+/-- Raising a power-asymptotic quantity to a natural power multiplies its exponent. -/
+theorem IsPowerAsymptotic.pow {X T : VariableObject ℝ} {α : ℝ}
+    (h : IsPowerAsymptotic X T α) (hT : ∀ i, 1 ≤ T i) (k : ℕ) :
+    IsPowerAsymptotic (fun i ↦ X i ^ k) T ((k : ℝ) * α) := by
+  obtain ⟨e, he, hXeq⟩ := h
+  refine ⟨fun i ↦ (k : ℝ) * e i, ?_, ?_⟩
+  · convert he.const_smul (k : ℝ) using 1
+  · filter_upwards [hXeq] with i hi
+    rw [hi, ← Real.rpow_natCast, ← Real.rpow_mul (zero_le_one.trans (hT i)), mul_comm]
+
+/-- Taking the reciprocal of a power-asymptotic quantity negates its exponent. -/
+theorem IsPowerAsymptotic.inv {X T : VariableObject ℝ} {α : ℝ}
+    (h : IsPowerAsymptotic X T α) (hT : ∀ i, 1 ≤ T i) :
+    IsPowerAsymptotic (fun i ↦ (X i)⁻¹) T (-α) := by
+  obtain ⟨e, he, hXeq⟩ := h
+  refine ⟨fun i ↦ -e i, ?_, ?_⟩
+  · convert he.const_smul (-1 : ℝ) using 1
+    · ext i; simp
+    · ext i; simp [VariableObject.fixed]
+  · filter_upwards [hXeq] with i hi
+    rw [hi, ← Real.rpow_neg (zero_le_one.trans (hT i))]
+
 end Expdb

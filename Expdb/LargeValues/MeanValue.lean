@@ -5,9 +5,9 @@ Authors: Expdb contributors
 -/
 module
 
-public import Expdb.LargeValues.Properties
+public import Expdb.LargeValues.LargeValueExponent
 public import Expdb.ExponentialSums.LogPhase
-public import Expdb.ExponentialSums.OscillatoryBounds
+public import Expdb.Fourier.L2Integral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -122,6 +122,20 @@ private theorem norm_sq_le_integral_Ioc_two_norm_sq_add_deriv {F F' : ℝ → �
 
 /-! ## Derivative and frequency separation of Dirichlet exponential sums -/
 
+/-- For `N > 0`, the dyadic Dirichlet polynomial is an exponential sum with frequencies
+`-log n / (2π)`. -/
+theorem dirichletPolySum_eq_expSum {N : ℝ} (hN : 0 < N) (a : ℕ → ℂ) (t : ℝ) :
+    dirichletPolySum N a t =
+      expSum (fun n : ↥(Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊) ↦ a n)
+        (fun n : ↥(Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊) ↦ -(Real.log (n : ℝ) / (2 * Real.pi))) t := by
+  rw [dirichletPolySum, expSum, ← Finset.sum_coe_sort (Finset.Icc ⌈N⌉₊ ⌊2 * N⌋₊)]
+  refine Finset.sum_congr rfl fun n _ ↦ ?_
+  have hn_mem := Finset.mem_Icc.mp n.property
+  have hnpos_real : 0 < ((n : ℕ) : ℝ) :=
+    hN.trans_le ((Nat.le_ceil N).trans (by exact_mod_cast hn_mem.1))
+  have hnpos : 0 < (n : ℕ) := by exact_mod_cast hnpos_real
+  rw [natCast_cpow_neg_mul_I hnpos t]
+
 private theorem hasDerivAt_expSum {ι : Type*} [Fintype ι] (c : ι → ℂ) (ξ : ι → ℝ) (t : ℝ) :
     HasDerivAt (expSum c ξ)
       (expSum (fun r ↦ c r * (((2 * Real.pi * ξ r : ℝ) : ℂ) * Complex.I)) ξ t) t := by
@@ -129,8 +143,7 @@ private theorem hasDerivAt_expSum {ι : Type*} [Fintype ι] (c : ι → ℂ) (ξ
   refine HasDerivAt.fun_sum (u := Finset.univ) fun r _ ↦ ?_
   have hfc : HasDerivAt (𝐞 · : ℝ → ℂ)
       (((2 * Real.pi : ℂ) * Complex.I) * 𝐞 (ξ r * t)) (ξ r * t) := by
-    have hd := (contDiff_fourierChar.differentiable (by simp) (ξ r * t)).hasDerivAt
-    rwa [Real.deriv_fourierChar] at hd
+    simpa [mul_assoc] using Real.hasDerivAt_fourierChar (ξ r * t)
   have hlin : HasDerivAt (fun s : ℝ ↦ ξ r * s) (ξ r) t := by
     simpa using (hasDerivAt_id t).const_mul (ξ r)
   have hcomp := (hfc.scomp t hlin).const_mul (c r)
@@ -244,13 +257,9 @@ theorem exists_card_mul_sq_le_l2 :
   obtain ⟨θ₂, hθ₂, hint₂⟩ :=
     hest c' ξ (4 * Real.pi * P.N) hMsep_pos hsep left right (P.T + 2)
       (by dsimp [left, right]; ring) hlr
-  have hcardS : (S.card : ℝ) ≤ 3 * P.N := by
-    have h1 : (S.card : ℝ) ≤ (⌊2 * P.N⌋₊ : ℝ) + 1 := by
-      dsimp [S]
-      rw [Nat.card_Icc]
-      exact_mod_cast Nat.sub_le _ _
-    have h2 : (⌊2 * P.N⌋₊ : ℝ) ≤ 2 * P.N := Nat.floor_le (by positivity)
-    linarith
+  have hcardS : (S.card : ℝ) ≤ 3 * P.N :=
+    IsDyadicSubinterval.card_le_three_mul
+      ⟨Nat.le_ceil P.N, Nat.floor_le (by positivity)⟩ P.one_le_N
   have hsum_c : ∑ r : ↥S, ‖c r‖ ^ 2 ≤ 3 * P.N := by
     calc
       ∑ r : ↥S, ‖c r‖ ^ 2 ≤ ∑ _r : ↥S, (1 : ℝ) := by
@@ -366,15 +375,8 @@ theorem largeValueExponent_le_l2 {σ τ : ℝ} (hσ : σ ≤ 1) :
     have hadd := (isPowerBounded_const N 1).add hsq' hN1
     rwa [max_self] at hadd
   have hVinv_asym : IsPowerAsymptotic (fun i ↦ ((P i).V ^ 2)⁻¹) N (-2 * σ) := by
-    obtain ⟨e, he, hVeq⟩ := hVasym
-    refine ⟨fun i ↦ -2 * e i, ?_, ?_⟩
-    · convert he.const_smul (-2 : ℝ) using 1
-    · filter_upwards [hVeq] with i hi
-      have hNi_pos : 0 < N i := (P i).N_pos
-      rw [hi, ← Real.rpow_natCast, ← Real.rpow_mul hNi_pos.le, ← Real.rpow_neg hNi_pos.le]
-      congr 1
-      push_cast
-      ring
+    convert (hVasym.pow hN1 2).inv hN1 using 1
+    ring
   have hrhs_pb0 :
       IsPowerBounded
         (fun i ↦ C * (((P i).T + N i) * N i * (1 + Real.log (2 * N i) ^ 2) * ((P i).V ^ 2)⁻¹))

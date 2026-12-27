@@ -21,9 +21,9 @@ public import Expdb.ExponentialSums.TrivialBounds
 public import Expdb.ExponentialSums.UpperSemicontinuity
 public import Expdb.Fourier.Bump
 public import Expdb.Fourier.L2Integral
-public import Expdb.LargeValues.Basic
-public import Expdb.LargeValues.NonAsymptotic
-public import Expdb.LargeValues.Properties
+public import Expdb.LargeValues.LargeValueExponent
+public import Expdb.LargeValues.LargeValueExponentNonAsymptotic
+public import Expdb.LargeValues.LargeValueExponentProperties
 public import Expdb.LargeValues.Power
 public import Expdb.LargeValues.MeanValue
 public import Expdb.LargeValues.Halasz

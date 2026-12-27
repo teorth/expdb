@@ -189,7 +189,7 @@ By hypothesis, the second term on the right-hand side is asymptotically smaller 
 \begin{corollary}[Converting an exponent pair to a large values theorem]\label{exp-lv}\uses{exp-pair-def, lv-def}
 \lean{Expdb.IsExponentPair.largeValueExponent_le, Expdb.IsExponentPair.largeValueExponent_le_two_sub_two_mul}
 \leanok
-If $(k,\ell)$ is an exponent pair, and $1/2 \leq \sigma \leq 1$, and $\tau \geq 0$ are fixed, then
+If $(k,\ell)$ is an exponent pair with $k > 0$, and $1/2 \leq \sigma \leq 1$, and $\tau \geq 0$ are fixed, then
 $$\LV(\sigma,\tau) \leq \max\left( 2-2\sigma, 2 - 2\sigma + \tau - \frac{2\sigma+k-\ell-1}{k} \right).$$
 In particular, the Montgomery conjecture holds for $\tau \leq \frac{2\sigma+k-\ell-1}{k}$.
 \end{corollary}
