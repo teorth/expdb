@@ -44,6 +44,10 @@ public import Expdb.ZetaGrowth.ZetaGrowthDerived
 public import Expdb.ZetaGrowth.ZetaGrowthExponent
 public import Expdb.ZetaGrowth.ZetaGrowthExponentNonAsymptotic
 public import Expdb.ZetaGrowth.ZetaGrowthLiterature
+public import Expdb.ZetaLargeValues.ZetaLargeValues
+public import Expdb.ZetaLargeValues.ZetaLargeValuesTheorems
+public import Expdb.ZetaMoments.ZetaMoments
+public import Expdb.ZetaMoments.ZetaMomentsLiterature
 
 /-!
 # Exponent database
