@@ -5,6 +5,8 @@ Authors: Expdb contributors
 -/
 module
 
+public import Expdb.AdditiveEnergy.AdditiveEnergy
+public import Expdb.AdditiveEnergy.AdditiveEnergyTheorems
 public import Expdb.Basic.AutomaticUniformity
 public import Expdb.Basic.PowerAsymptotics
 public import Expdb.ExponentialSums.ExponentPairs
@@ -37,6 +39,10 @@ public import Expdb.Mathlib.IteratedDeriv
 public import Expdb.Mathlib.PartialSummation
 public import Expdb.Mathlib.InverseFunction
 public import Expdb.Mathlib.QuadraticNormalization
+public import Expdb.ZeroDensity.ZeroDensity
+public import Expdb.ZeroDensity.ZeroDensityLiterature
+public import Expdb.ZeroDensityEnergy.ZeroDensityEnergy
+public import Expdb.ZeroDensityEnergy.ZeroDensityEnergyLiterature
 public import Expdb.ZeroFreeRegion.ZeroFreeRegion
 public import Expdb.ZeroFreeRegion.ZeroFreeRegionGrowth
 public import Expdb.ZetaGrowth.ZetaGrowthBounds

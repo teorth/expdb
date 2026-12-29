@@ -1,6 +1,9 @@
 \chapter{Zero density theorems}\label{zero-density-chapter}
 
-\begin{definition}[Zero density exponents]\label{zero-def}  For $\sigma \in \R$ and $T>0$, let $N(\sigma,T)$ denote the number of zeroes $\rho$ of the Riemann zeta function with $\mathrm{Re}(\rho) \geq \sigma$ and $|\mathrm{Im}(\rho)| \leq T$.
+\begin{definition}[Zero density exponents]\label{zero-def}
+\lean{Expdb.zetaZeroRect, Expdb.zetaZeroCount, Expdb.IsZeroDensityBound, Expdb.zeroDensityBounds, Expdb.zeroDensityExponent, Expdb.zeroDensityExponentReal, Expdb.zeroDensityExponent_le_coe_iff}
+\leanok
+For $\sigma \in \R$ and $T>0$, let $N(\sigma,T)$ denote the number of zeroes $\rho$ of the Riemann zeta function with $\mathrm{Re}(\rho) \geq \sigma$ and $|\mathrm{Im}(\rho)| \leq T$.
 
 If $1/2 \leq \sigma < 1$ is fixed, we define the zero density exponent $\A(\sigma) \in [-\infty,\infty)$ to be the infimum of all (fixed) exponents $A$ for which one has
     $$ N(\sigma-\delta,T) \ll T^{A (1-\sigma)+o(1)}$$
@@ -12,6 +15,7 @@ $$ N(\sigma-\delta, T) \leq C T^{A(1-\sigma)+\eps}$$
 whenever $T \geq C$.
 
 \begin{lemma}[Basic properties of $A$]\label{zero-basic}\uses{zero-def}
+\lean{Expdb.zeroDensityExponent_eq_bot_of_riemannHypothesis, Expdb.ZeroDensityBasicPropertiesStatement}
 \begin{itemize}
 \item[(i)] $\sigma \mapsto (1-\sigma) \A(\sigma)$ is non-increasing and left-continuous, with $\A(1/2)=2$.
 \item[(ii)] If the Riemann hypothesis holds, then $\A(\sigma)=-\infty$ for all $1/2 < \sigma \leq 1$.
@@ -28,14 +32,19 @@ for any fixed $1/2 < \sigma < 1$; thus $\A_0$ is basically the same exponent at 
 
 The quantity $\|\A\|_\infty := \sup_{1/2 \leq \sigma < 1} \A(\sigma)$ is of particular importance to the theory of primes in short intervals; see Section \ref{primes-sec}.  From Lemma \ref{zero-basic} we have $\|\A\|_\infty \geq 2$.  It is conjectured that this is an equality.
 
-\begin{conjecture}[Density hypothesis]\label{density-hypothesis}\uses{zero-def}  One has $\|\A\|_\infty=2$.  Equivalently, $\A(\sigma) \leq 2$ for all $1/2 \leq \sigma < 1$.
+\begin{conjecture}[Density hypothesis]\label{density-hypothesis}\uses{zero-def}
+\lean{Expdb.DensityHypothesis}
+\leanok
+One has $\|\A\|_\infty=2$.  Equivalently, $\A(\sigma) \leq 2$ for all $1/2 \leq \sigma < 1$.
 \end{conjecture}
 
 Indeed, the Riemann hypothesis implies the stronger assertion that $\A(\sigma) = -\infty$ for all $1/2 < \sigma < 1$.  However, for many applications to the prime numbers in short intervals, the density hypothesis is almost as powerful; see Section \ref{primes-sec}.
 
 Upper bounds on $\A(\sigma)$ can be obtained from large value theorems via the following relation.
 
-\begin{lemma}[Zero density from large values]\label{zero-from-large}\uses{zero-def,lv-def, lvz-def}  Let $1/2 < \sigma < 1$.  Then
+\begin{lemma}[Zero density from large values]\label{zero-from-large}\uses{zero-def,lv-def, lvz-def}
+\lean{Expdb.ZeroDensityFromLargeValuesStatement}
+Let $1/2 < \sigma < 1$.  Then
 $$ \A(\sigma)(1-\sigma) \leq \max( \sup_{\tau \geq 2} \LV_\zeta(\sigma,\tau)/\tau, \limsup_{\tau \to \infty} \LV(\sigma,\tau)/\tau ).$$
 \end{lemma}
 
@@ -106,7 +115,9 @@ and the claim follows in this case from \eqref{lv-bound}.
 
 Recently, a partial converse to the above lemma was established:
 
-\begin{lemma}[Large values from zero density]\label{zero-dens_implies_large}\cite[Theorem 1.2]{matomaki_teravainen_2024}\uses{zero-def, lvz-def} If $\tau > 0$ and $1/2 \leq \sigma \leq 1$ are fixed, then
+\begin{lemma}[Large values from zero density]\label{zero-dens_implies_large}\cite[Theorem 1.2]{matomaki_teravainen_2024}\uses{zero-def, lvz-def}
+\lean{Expdb.LargeValuesFromZeroDensityStatement}
+If $\tau > 0$ and $1/2 \leq \sigma \leq 1$ are fixed, then
     $$ \LV_\zeta(\sigma,\tau)/\tau \leq \max\left( \frac{1}{2}, \sup_{\sigma \leq \sigma' \leq 1} \A(\sigma')(1-\sigma') + \frac{\sigma'-\sigma}{2} \right).$$
 \end{lemma}
 
@@ -124,7 +135,10 @@ Letting $\delta$ go to zero, and using left-continuity of $\A$, we obtain the cl
 
 The suprema in Lemma \ref{zero-from-large} require unbounded values of $\tau$, but thanks to the ability to raise to a power, we can reduce to a bounded range of $\tau$.  Here is a basic such reduction, suited for machine-assisted proofs:
 
-\begin{corollary}\label{zero-large-cor-0} Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Then
+\begin{corollary}\label{zero-large-cor-0}
+\lean{Expdb.largeValueExponent_le_linear_of_dyadic_window, Expdb.zeroDensity_le_of_bounded_window_0}
+\leanok
+Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Then
     $$ \A(\sigma)(1-\sigma) \leq \max \left(\sup_{2 \leq \tau < \tau_0} \LV_\zeta(\sigma,\tau)/\tau, \sup_{\tau_0 \leq \tau \leq 2\tau_0} \LV(\sigma,\tau)/\tau\right)$$
     with the convention that the first supremum is $-\infty$ if it is vacuous (i.e., if $\tau_0 < 2$).
 \end{corollary}
@@ -157,7 +171,10 @@ Denote the right-hand side by $B$, thus
 
 For machine assisted proofs, one can simply take $\tau_0$ to be a sufficiently large quantity, e.g., $\tau_0=3$ for $\sigma$ not too close to $1$, and larger for $\sigma$ approaching $1$, to recover the full power of Lemma \ref{zero-from-large}.  However, the amount of case analysis required increases with $\tau_0$.  For human written proofs, the following version of Corollary \ref{zero-large-cor-0} is more convenient:
 
-\begin{corollary}\label{zero-large-cor} Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Then
+\begin{corollary}\label{zero-large-cor}
+\lean{Expdb.zeroDensity_le_of_bounded_window}
+\leanok
+Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Then
 $$ \A(\sigma)(1-\sigma) \leq \max \left(\sup_{2 \leq \tau < 4\tau_0/3} \LV_\zeta(\sigma,\tau)/\tau, \sup_{2\tau_0/3 \leq \tau \leq \tau_0} \LV(\sigma,\tau)/\tau\right).$$
 \end{corollary}
 
@@ -171,7 +188,10 @@ But this follows from Lemma \ref{power-lemma}, since the intervals $[2k\tau_0/3,
 
 The following special case of the above corollary is frequently used in practice to assist with the human readability of zero density proofs:
 
-\begin{corollary}\label{zero-large-cor2}\uses{zero-def, lvz-def, lv-def, zero-large-cor} Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Suppose that one has the bounds
+\begin{corollary}\label{zero-large-cor2}\uses{zero-def, lvz-def, lv-def, zero-large-cor}
+\lean{Expdb.zeroDensity_le_three_div}
+\leanok
+Let $1/2 < \sigma < 1$ and $\tau_0 > 0$.  Suppose that one has the bounds
 \begin{equation}\label{lvo}
 \LV(\sigma,\tau) \leq (3-3\sigma) \frac{\tau}{\tau_0}
 \end{equation}
@@ -188,7 +208,10 @@ The reason why this particular special case is convenient is because the inequal
 \end{equation}
 obviously holds for $\tau \geq 2\tau_0/3$.  That is to say, we automatically verify \eqref{lvo} in regimes where the Montgomery conjecture holds. In fact, we can do a bit better, thanks to subdivision:
 
-\begin{corollary}\label{zero-large-cor3}\uses{zero-def, lv-def} Let $1/2 < \sigma < 1$ and $\tau_0 > 0$. Suppose that one has the bound \eqref{lvoz}
+\begin{corollary}\label{zero-large-cor3}\uses{zero-def, lv-def}
+\lean{Expdb.zeroDensity_le_three_div_of_montgomery_range}
+\leanok
+Let $1/2 < \sigma < 1$ and $\tau_0 > 0$. Suppose that one has the bound \eqref{lvoz}
    for $2 \leq \tau < 4\tau_0/3$, and the Montgomery conjecture $\LV(\sigma,\tau) \leq 2-2\sigma$ whenever $0 \leq \tau \leq \tau_0+\sigma-1$.  Then $\A(\sigma) \leq \frac{3}{\tau_0}$.
 \end{corollary}
 
@@ -203,13 +226,19 @@ for all $\tau \geq 0$.  But both expressions on the right-hand side are bounded 
 
 Let us see some examples of these corollaries in action.
 
-\begin{theorem}\label{montgomery_implies_density}\uses{density-hypothesis} The Montgomery conjecture implies the density hypothesis.
+\begin{theorem}\label{montgomery_implies_density}\uses{density-hypothesis}
+\lean{Expdb.montgomery_implies_density}
+\leanok
+The Montgomery conjecture implies the density hypothesis.
 \end{theorem}
 
 \begin{proof}\uses{zero-large-cor2}  Apply Corollary \ref{zero-large-cor2} with $\tau_0=3/2$ (so that \eqref{lvoz} is vacuously true).
 \end{proof}
 
-\begin{theorem}\label{lindelof_implies_density}\uses{density-hypothesis} The Lindelof hypothesis implies the density hypothesis, and also that $\A(\sigma) \leq 0$ for $3/4 < \sigma \leq 1$.
+\begin{theorem}\label{lindelof_implies_density}\uses{density-hypothesis}
+\lean{Expdb.lindelof_implies_density}
+\leanok
+The Lindelof hypothesis implies the density hypothesis, and also that $\A(\sigma) \leq 0$ for $3/4 < \sigma \leq 1$.
 \end{theorem}
 
 \begin{proof}\uses{zero-large-cor, lh-vanish, l2-mvt, power-lemma, htlv} The first result is proved in \cite{ingham_estimation_1940}, and the second result is due to \cite{halasz_distribution_1969}. We will apply Corollary \ref{zero-large-cor}.  From Corollary \ref{lh-vanish} we see that $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > 1/2$ and $\tau \geq 1$, so for any choice of $\tau_0$ we have
@@ -227,7 +256,10 @@ $\sup_{2\tau_0/3 \leq \tau \leq \tau_0} \LV(\sigma,\tau)/\tau$ arbitrarily small
 
 There are similar results assuming weaker versions of the Lindelof hypothesis. For instance, we have
 
-\begin{theorem}[Ingham's first bound]\label{thm:ingham-first}\uses{zeta-grow-def, zero-def} \cite{ingham_difference_1937} (See also \cite{titchmarsh_theory_1986}) For any $1/2 < \sigma < 1$, we have
+\begin{theorem}[Ingham's first bound]\label{thm:ingham-first}\uses{zeta-grow-def, zero-def} \cite{ingham_difference_1937}
+\lean{Expdb.largeValueExponent_le_ingham_convex, Expdb.ingham_first_zero_density}
+\leanok
+(See also \cite{titchmarsh_theory_1986}) For any $1/2 < \sigma < 1$, we have
     $$ \A(\sigma) \leq 2 + 4 \mu(1/2).$$
 \end{theorem}
 
@@ -245,7 +277,10 @@ $$ \A(\sigma) \leq 2 + \frac{2\sigma-1}{\tau_0}.$$
 Optimizing in $\tau_0$, we obtain the claim.
 \end{proof}
 
-\begin{theorem}[Ingham's second bound]\label{thm:ingham_zero_density2}\cite{ingham_estimation_1940}\uses{zero-def} For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{3}{2-\sigma}$.
+\begin{theorem}[Ingham's second bound]\label{thm:ingham_zero_density2}\cite{ingham_estimation_1940}\uses{zero-def}
+\lean{Expdb.ingham_second_zero_density, Expdb.carlson_zero_density}
+\leanok
+For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{3}{2-\sigma}$.
 \end{theorem}
 \literature
 \code{add_zero_density_ingham_1940()}
@@ -261,7 +296,10 @@ Either of Theorem \ref{thm:ingham-first} or Theorem \ref{thm:ingham_zero_density
 \literature
 \code{add_zero_density_carlson_1921()}
 
-\begin{theorem}[Huxley bound]\label{huxley-bound}\cite{Huxley}\uses{zero-def} For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{3}{3\sigma-1}$. (In particular, the density hypothesis holds for $\sigma \geq 5/6$.)
+\begin{theorem}[Huxley bound]\label{huxley-bound}\cite{Huxley}\uses{zero-def}
+\lean{Expdb.huxley_zero_density}
+\leanok
+For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{3}{3\sigma-1}$. (In particular, the density hypothesis holds for $\sigma \geq 5/6$.)
 \end{theorem}
 \literature
 \code{add_zero_density_huxley_1972()}
@@ -273,7 +311,10 @@ Either of Theorem \ref{thm:ingham-first} or Theorem \ref{thm:ingham_zero_density
 $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > 1/2 + \tau/6$, but this is precisely $\tau < 6\sigma - 3$.  Since $6\sigma-3 > 4\tau_0/3$ when $\sigma > 5/6$, we obtain the claim.
 \end{proof}
 
-\begin{theorem}[Guth--Maynard bound]\label{guth-maynard-density}\uses{zero-def}  For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{15}{3+5\sigma}$.
+\begin{theorem}[Guth--Maynard bound]\label{guth-maynard-density}\uses{zero-def}
+\lean{Expdb.guth_maynard_zero_density}
+\leanok
+For any $1/2 < \sigma < 1$, one has $\A(\sigma) \leq \frac{15}{3+5\sigma}$.
 \end{theorem}
 \literature
 \code{add_zero_density_guth_maynard_2024()}
@@ -296,7 +337,10 @@ $$ \tau + 1 - 2\sigma \leq (3-3\sigma) \frac{\tau}{\tau_0}$$
 in this range.  This follows again from \eqref{18-5} which guarantees the inequality at the right endpoint $\tau = 13/5-2\sigma$.
 \end{proof}
 
-\begin{theorem}[Jutila zero density theorem]\label{jutila-density} \cite{jutila_zero_density_1977}\uses{density-hypothesis} The zero density hypothesis is true for $\sigma \geq 11/14$.
+\begin{theorem}[Jutila zero density theorem]\label{jutila-density} \cite{jutila_zero_density_1977}\uses{density-hypothesis}
+\lean{Expdb.JutilaLargeValuesStatement, Expdb.jutila_zero_density}
+\leanok
+The zero density hypothesis is true for $\sigma \geq 11/14$.
 \end{theorem}
 \derived
 \code{prove_zero_density_jutila_1977()}
@@ -314,7 +358,10 @@ We apply Corollary \ref{zero-large-cor} with $\tau_0 := 3/2$, then it suffices t
 
 In fact, we can do better:
 
-\begin{theorem}[Heath-Brown zero density theorem]\label{hb-density} \cite{heathbrown_zero_1979}\uses{zero-def} For $11/14 \leq \sigma < 1$, one has $\A(\sigma) \leq \frac{9}{7\sigma - 1}$ (in particular, this recovers Theorem \ref{jutila-density}).  For any $3/4 \leq \sigma \leq 1$, one has $\A(\sigma) \leq \max(\frac{3}{10\sigma-7}, \frac{4}{4\sigma-1})$ (which is a superior bound when $\sigma \geq 20/23$).
+\begin{theorem}[Heath-Brown zero density theorem]\label{hb-density} \cite{heathbrown_zero_1979}\uses{zero-def}
+\lean{Expdb.HeathBrownOptimizedLvtStatement, Expdb.heathBrown_zero_density}
+\leanok
+For $11/14 \leq \sigma < 1$, one has $\A(\sigma) \leq \frac{9}{7\sigma - 1}$ (in particular, this recovers Theorem \ref{jutila-density}).  For any $3/4 \leq \sigma \leq 1$, one has $\A(\sigma) \leq \max(\frac{3}{10\sigma-7}, \frac{4}{4\sigma-1})$ (which is a superior bound when $\sigma \geq 20/23$).
 \end{theorem}
 \literature
 \code{add_zero_density_heathbrown_1979()}
@@ -339,7 +386,10 @@ for $2\tau_0/3 \leq \tau \leq \tau_0$.  The inequality holds at $\tau=\tau_0$ si
 
 With the aid of computer assistance, we were able to strengthen the second claim here.  We first need a lemma:
 
-\begin{lemma}\label{3-40}\uses{exp-pair-def, zeta-grow-def} $(3/40, 31/40)$ is an exponent pair.  In particular, by Corollary \ref{exp-pair-mu}, $\mu(7/10) \leq 3/40$.
+\begin{lemma}\label{3-40}\uses{exp-pair-def, zeta-grow-def}
+\lean{Expdb.isExponentPair_3_div_40_31_div_40, Expdb.zetaGrowthExponent_seven_tenths_le_three_fortieths}
+\leanok
+$(3/40, 31/40)$ is an exponent pair.  In particular, by Corollary \ref{exp-pair-mu}, $\mu(7/10) \leq 3/40$.
 \end{lemma}
 
 \derived
@@ -350,7 +400,10 @@ $$(3/40,31/40) = xy AW + (1-x)y ABA W + (1-y) W$$
 with $x=37081/40415$ and $y=476897/493711$.  (One could of course also use more recent exponent pairs that are stronger, such as the Bourgain exponent pair $(13/84, 1/2+13/84)$.)  We remark that one could also obtain this result from Lemma \ref{beta-duality}, after observing that the required bound $\beta(\alpha) \leq 3/40 + 7\alpha/10$ can be derived from Theorem \ref{huxley-table} (as well as the classical bounds in Corollary \ref{vdc-opt}).  We also note that the corollary $\mu(7/10) \leq 3/40 = 0.075$ is immediate from \cite[Theorem 2.4]{trudgian-yang}, which in fact gives the slightly stronger bound $\mu(7/10) \leq 218/3005 = 0.07254\dots$.
 \end{proof}
 
-\begin{theorem}[Improved Heath-Brown zero density theorem]\label{hb-density2}\uses{zero-def} For any $7/10 < \sigma \leq 1$, one has $\A(\sigma) \leq \frac{3}{10\sigma-7}$.
+\begin{theorem}[Improved Heath-Brown zero density theorem]\label{hb-density2}\uses{zero-def}
+\lean{Expdb.heathBrown_zero_density_improved}
+\leanok
+For any $7/10 < \sigma \leq 1$, one has $\A(\sigma) \leq \frac{3}{10\sigma-7}$.
 \end{theorem}
 \derived
 \code{prove_zero_density_heathbrown_extended()}
@@ -359,7 +412,9 @@ with $x=37081/40415$ and $y=476897/493711$.  (One could of course also use more 
     Theorem \ref{hb-opt} and \eqref{obvious} as in the proof of Theorem \ref{hb-density}.  Meanwhile, from Lemma \ref{3-40} and Corollary \ref{lvz-exp} we have $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > \frac{3}{40} \tau + \frac{7}{10}$, or equivalently $\tau < \frac{4}{3} (10\sigma-7)$, which then immediately gives \eqref{lvoz}.
 \end{proof}
 
-\begin{theorem}[Bourgain result on density hypothesis]\label{bourgain-density}\uses{density-hypothesis} The density hypothesis holds for $\sigma > 25/32$.
+\begin{theorem}[Bourgain result on density hypothesis]\label{bourgain-density}\uses{density-hypothesis}
+\lean{Expdb.BourgainDensityHypothesisStatement}
+The density hypothesis holds for $\sigma > 25/32$.
 \end{theorem}
 
 \literature
@@ -403,7 +458,9 @@ one can again check that \eqref{40} implies \eqref{rot}.
 
 We can improve this bound as follows:
 
-\begin{theorem}[Improved Bourgain density hypothesis bound]\label{bourgain-density-improved}\uses{zero-def} For $17/22 \leq \sigma \leq 4/5$, one has $\A(\sigma) \leq \max( \frac{2}{9\sigma-6}, \frac{9}{8(2\sigma-1)} )$.  Thus one has $\A(\sigma) \leq \frac{9}{8(2\sigma-1)}$ for $38/49 \leq \sigma \leq 4/5$ and $\A(\sigma) \leq \frac{2}{9\sigma-6}$ for $17/22 \leq \sigma \leq 38/49$.
+\begin{theorem}[Improved Bourgain density hypothesis bound]\label{bourgain-density-improved}\uses{zero-def}
+\lean{Expdb.BourgainDensityImprovedStatement}
+For $17/22 \leq \sigma \leq 4/5$, one has $\A(\sigma) \leq \max( \frac{2}{9\sigma-6}, \frac{9}{8(2\sigma-1)} )$.  Thus one has $\A(\sigma) \leq \frac{9}{8(2\sigma-1)}$ for $38/49 \leq \sigma \leq 4/5$ and $\A(\sigma) \leq \frac{2}{9\sigma-6}$ for $17/22 \leq \sigma \leq 38/49$.
 \end{theorem}
 \derived
 \code{prove_zero_density_bourgain_improved()}
@@ -507,12 +564,17 @@ $$ \frac{4\tau_0}{3} + \frac{46-68\sigma}{3}  + 1 - \frac{2(11 - 16 \sigma + \ta
 but this is an identity.
 \end{proof}
 
-\begin{theorem}[Bourgain zero density theorem]\label{bourgain-zd}\cite[Proposition 3]{bourgain_remarks_1995}\uses{exp-pair-def, zero-def}  Let $(k,\ell)$ be an exponent pair with $k < 1/5$, $\ell > 3/5$, and $15\ell + 20k > 13$.  Then, for any $\sigma > \frac{\ell+1}{2(k+1)}$, one has
+\begin{theorem}[Bourgain zero density theorem]\label{bourgain-zd}\cite[Proposition 3]{bourgain_remarks_1995}\uses{exp-pair-def, zero-def}
+\lean{Expdb.Bourgain1995ZeroDensityStatement}
+Let $(k,\ell)$ be an exponent pair with $k < 1/5$, $\ell > 3/5$, and $15\ell + 20k > 13$.  Then, for any $\sigma > \frac{\ell+1}{2(k+1)}$, one has
     $$ \A(\sigma) \leq \frac{4k}{2(1+k)\sigma - 1 - \ell}$$
     assuming either that $k < \frac{11}{85}$, or that $\frac{11}{85} < k < \frac{1}{5}$ and $\sigma > \frac{144k-11\ell-11}{170k-22}$.
 \end{theorem}
 
-\begin{corollary}[Special case of Bourgain's zero density theorem]\label{bourgain-zero-density}\cite[Corollary 4]{bourgain_remarks_1995}\uses{zero-def}  One has
+\begin{corollary}[Special case of Bourgain's zero density theorem]\label{bourgain-zero-density}\cite[Corollary 4]{bourgain_remarks_1995}\uses{zero-def}
+\lean{Expdb.bourgain_zero_density_special}
+\leanok
+One has
     $$ \A(\sigma) \leq \frac{4}{30\sigma-25}$$
     for $\frac{15}{16} \leq \sigma \leq 1$
     and
@@ -528,7 +590,9 @@ but this is an identity.
 
 It was remarked in \cite{bourgain_remarks_1995} that further zero density estimates could be obtained by using additional exponent pairs.  This we do here:
 
-\begin{corollary}[Optimized Bourgain zero density bound]\label{bourgain-zero-density-optimized}\uses{zero-def} One has
+\begin{corollary}[Optimized Bourgain zero density bound]\label{bourgain-zero-density-optimized}\uses{zero-def}
+\lean{Expdb.bourgainOptimizedZeroDensityPieces, Expdb.BourgainOptimizedZeroDensityStatement}
+One has
 \[
 \A(\sigma) \leq \begin{cases}
 \dfrac{11}{12(4 \sigma - 3)} & \dfrac{3}{4} < \sigma \le \dfrac{14}{15},\\
@@ -578,7 +642,10 @@ The desired result follows from taking a minimum over the implied bounds. Sharpe
 \end{proof}
 
 
-\begin{lemma}[1980 Ivic zero density bound]\label{ivic-zero-density}\uses{zero-def}\cite{ivic_exponent_pairs}, \cite[Theorem 11.2]{ivic} We have
+\begin{lemma}[1980 Ivic zero density bound]\label{ivic-zero-density}\uses{zero-def}\cite{ivic_exponent_pairs}, \cite[Theorem 11.2]{ivic}
+\lean{Expdb.ivic_1980_zero_density}
+\leanok
+We have
     $$ \A(\sigma) \leq \frac{4}{2\sigma+1}$$
     for $17/18 \leq \sigma \leq 1$, and
     $$ \A(\sigma) \leq \frac{24}{30\sigma-11}$$
@@ -596,11 +663,15 @@ We apply Corollary \ref{zero-large-cor2} with $\tau_0 := \min( \frac{30\sigma-11
 
 One can also use bounds on $\mu$ to obtain zero density theorems:
 
-\begin{lemma}[Zero density from $\mu$ bound]\label{zero_from_mu}\cite[Theorem 12.3]{montgomery_topics_1971}\uses{zeta-grow-def, zero-def} If $1/2 \leq \alpha \leq 1$ and $\frac{\alpha+1}{2} \leq \sigma \leq 1$, then
+\begin{lemma}[Zero density from $\mu$ bound]\label{zero_from_mu}\cite[Theorem 12.3]{montgomery_topics_1971}\uses{zeta-grow-def, zero-def}
+\lean{Expdb.ZeroDensityFromMuStatement}
+If $1/2 \leq \alpha \leq 1$ and $\frac{\alpha+1}{2} \leq \sigma \leq 1$, then
 $$ \A(\sigma) \leq \mu(\alpha) \frac{2(3\sigma-1-2\alpha)}{(2\sigma-1-\alpha)(\sigma-\alpha)}.$$
 \end{lemma}
 
-\begin{corollary}[1971 Montgomery zero density bound]\label{ivic-zero-density-large}\uses{zero-def}\cite{montgomery_topics_1971}, \cite[Theorem 11.3]{ivic} For any $9/10 \leq \sigma \leq 1$ and $1/2 \leq \alpha \leq 1$ one has
+\begin{corollary}[1971 Montgomery zero density bound]\label{ivic-zero-density-large}\uses{zero-def}\cite{montgomery_topics_1971}, \cite[Theorem 11.3]{ivic}
+\lean{Expdb.montgomery_1971_zero_density_from_mu, Expdb.Montgomery1971NearOneZeroDensityStatement}
+For any $9/10 \leq \sigma \leq 1$ and $1/2 \leq \alpha \leq 1$ one has
     $$ \A(\sigma)(1-\sigma) \leq \frac{7}{6} \mu(5\sigma-4).$$
 In particular, for $152/155 \leq \sigma \leq 1$, one has
 $$ \A(\sigma) \leq \min( 35/36, 1600 (1-\sigma)^{1/2} ).$$
@@ -612,7 +683,9 @@ $$ \A(\sigma) \leq \min( 35/36, 1600 (1-\sigma)^{1/2} ).$$
 \begin{proof}\uses{zero_from_mu} Apply the previous lemma with $\alpha = 5\sigma-4$.
 \end{proof}
 
-\begin{lemma}[Preliminary large values estimate]\label{a-ivt-1}\uses{exp-pair-def, lv-def}  If $m \geq 2$ is an integer, $3/4 < \sigma \leq 1$, and $(k,\ell)$ is an exponent pair, then
+\begin{lemma}[Preliminary large values estimate]\label{a-ivt-1}\uses{exp-pair-def, lv-def}
+\lean{Expdb.IvicPreliminaryLvt1Statement}
+If $m \geq 2$ is an integer, $3/4 < \sigma \leq 1$, and $(k,\ell)$ is an exponent pair, then
 $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, m(2-4\sigma) + m\tau, \min( X, Y ))$$
 where
 $$ X := 2\tau/3 + 4m(3-4\sigma)/3$$
@@ -623,7 +696,9 @@ $$ Y := \max( \tau + 3m(3-4\sigma), (k+\ell)\tau/k + m(1+2k+2\ell)(3-4\sigma)/k)
 \begin{proof}  See \cite[(11.74)]{ivic}.
 \end{proof}
 
-\begin{lemma}[General zero density estimate]\label{gzd}\cite[(11.76), (11.77)]{ivic}\uses{exp-pair-def, zero-def} If $(k,\ell)$ is an exponent pair, and $m \geq 2$ an integer, then
+\begin{lemma}[General zero density estimate]\label{gzd}\cite[(11.76), (11.77)]{ivic}\uses{exp-pair-def, zero-def}
+\lean{Expdb.GeneralZeroDensityFromExponentPairStatement}
+If $(k,\ell)$ is an exponent pair, and $m \geq 2$ an integer, then
 $$ \A(\sigma) \leq \frac{3m}{(3m-2)\sigma + 2 - m}$$
 whenever
 \begin{align*}
@@ -642,7 +717,10 @@ for all $\tau \geq 2$.  The claim then follows from Corollary
 \ref{zero-large-cor2} with $\tau_0 := \frac{(3m-2)\sigma+2-m}{m}$ after a routine calculation.
 \end{proof}
 
-\begin{corollary}[1980-1984 Ivic zero density bound]\label{further_ivic_zero}\uses{zero-def}\cite{ivic_exponent_pairs}, \cite[Theorem 11.4]{ivic} One can bound $\A(\sigma$) by
+\begin{corollary}[1980-1984 Ivic zero density bound]\label{further_ivic_zero}\uses{zero-def}\cite{ivic_exponent_pairs}, \cite[Theorem 11.4]{ivic}
+\lean{Expdb.further_ivic_zero_density}
+\leanok
+One can bound $\A(\sigma$) by
 \begin{align*}
  \frac{3}{2\sigma} &\hbox{ for } \frac{3831}{4791} \leq \sigma \leq 1;\\
  \frac{9}{7\sigma-1} &\hbox{ for } \frac{41}{53} \leq \sigma \leq 1; \\
@@ -662,19 +740,26 @@ for all $\tau \geq 2$.  The claim then follows from Corollary
 
 The first bound has been improved:
 
-\begin{theorem}[2000 Bourgain zero density theorem]\label{bourgain-zero-density-2000}\uses{zero-def}\cite{bourgain_dirichlet_2000} One has $\A(\sigma) \leq 3/2\sigma$ for $3734/4694 \leq \sigma \leq 1$.
+\begin{theorem}[2000 Bourgain zero density theorem]\label{bourgain-zero-density-2000}\uses{zero-def}\cite{bourgain_dirichlet_2000}
+\lean{Expdb.Bourgain2000ZeroDensityStatement}
+One has $\A(\sigma) \leq 3/2\sigma$ for $3734/4694 \leq \sigma \leq 1$.
 \end{theorem}
 \literature
 \code{add_zero_density_bourgain_2002()}
 
-\begin{lemma}[Preliminary large values theorem]\label{a-ivt}\uses{lv-def}  If $1/2 \leq \sigma \leq 1$ and $\tau < 8\sigma-5$, then
+\begin{lemma}[Preliminary large values theorem]\label{a-ivt}\uses{lv-def}
+\lean{Expdb.IvicPreliminaryLvt2Statement}
+If $1/2 \leq \sigma \leq 1$ and $\tau < 8\sigma-5$, then
     $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, 6\tau/5 + (20-32\sigma)/5 ).$$
 \end{lemma}
 
 \begin{proof} See \cite[(11.95)]{ivic}.
 \end{proof}
 
-\begin{corollary}[Zero density estimates for $\sigma$ close to $3/4$]\label{ivic-near-34}\uses{zero-def}\cite[Theorem 11.5]{ivic}  One has $\A(\sigma) \leq \frac{3}{7\sigma-4}$ for $3/4 \leq \sigma \leq 10/13$, and $\A(\sigma) \leq \frac{9}{8\sigma-2}$ for $10/13 \leq \sigma \leq 1$.
+\begin{corollary}[Zero density estimates for $\sigma$ close to $3/4$]\label{ivic-near-34}\uses{zero-def}\cite[Theorem 11.5]{ivic}
+\lean{Expdb.ivic_near_three_quarters_zero_density}
+\leanok
+One has $\A(\sigma) \leq \frac{3}{7\sigma-4}$ for $3/4 \leq \sigma \leq 10/13$, and $\A(\sigma) \leq \frac{9}{8\sigma-2}$ for $10/13 \leq \sigma \leq 1$.
 \end{corollary}
 
 \begin{proof}\uses{a-ivt, montgomery-subdivide,lvz-4, zero-large-cor2}  For $3/4 \leq \sigma \leq 10/13$, we see from Lemma \ref{a-ivt} that the bound
@@ -689,7 +774,9 @@ for $0 \leq \tau < \frac{11\sigma-5}{3}$, hence for all $\tau \geq 0$ by Lemma \
 \end{proof}
 
 
-\begin{theorem}[Pintz zero density theorem]\label{pintz-density}\uses{zero-def}\cite[Theorem 1]{pintz_density_2023}  If $k \geq 4$, $\ell \geq 3$ are integers and $\sigma = 1-\eta$ is such that
+\begin{theorem}[Pintz zero density theorem]\label{pintz-density}\uses{zero-def}\cite[Theorem 1]{pintz_density_2023}
+\lean{Expdb.PintzZeroDensityStatement}
+If $k \geq 4$, $\ell \geq 3$ are integers and $\sigma = 1-\eta$ is such that
 \begin{equation}\label{eta-b}
     \frac{1}{k(k+1)} \leq \eta < \frac{1}{k(k-1)}
 \end{equation}
@@ -733,14 +820,18 @@ from Corollary \ref{vdc-opt}, which suffices since $\eta \leq \frac{1}{k(k-1)} \
 
 The range of the second bound in Lemma \ref{ivic-zero-density} was recently extended:
 
-\begin{theorem}[Chen-Debruyne-Vidas density theorem]\label{cdv-density}\cite{chen_debruyne_vindas_density_2024}\uses{zero-def}  For any $279/314 \leq \sigma \leq 17/18$, one has $\A(\sigma) \leq \frac{24}{30\sigma-11}$.
+\begin{theorem}[Chen-Debruyne-Vidas density theorem]\label{cdv-density}\cite{chen_debruyne_vindas_density_2024}\uses{zero-def}
+\lean{Expdb.ChenDebruyneVindasZeroDensityStatement}
+For any $279/314 \leq \sigma \leq 17/18$, one has $\A(\sigma) \leq \frac{24}{30\sigma-11}$.
 \end{theorem}
 \literature
 \code{add_zero_density_chen_debruyne_vindas_2024()}
 
 The following result appears in an unpublished preprint of Kerr, and is based on the large values theorems in Theorem \ref{kerr-thm}:
 
-\begin{proposition}\label{kerr-prop}\cite[Theorems 6, 7]{kerr}\uses{kerr-thm, zero-def} One has $\A(\sigma) \leq \frac{3}{2\sigma}$ for $\sigma \geq 23/29$, and
+\begin{proposition}\label{kerr-prop}\cite[Theorems 6, 7]{kerr}\uses{kerr-thm, zero-def}
+\lean{Expdb.KerrZeroDensityPropositionStatement, Expdb.bestZeroDensityTablePieces, Expdb.BestZeroDensityTableStatement, Expdb.HistoricalZeroDensityTableStatement, Expdb.ZeroDensityHeuristicPredicate}
+One has $\A(\sigma) \leq \frac{3}{2\sigma}$ for $\sigma \geq 23/29$, and
 $$\A(\sigma) \leq \max\left( \frac{36}{138\sigma-89}, \frac{114\sigma-79}{(1-\sigma)(138\sigma-89)} \right)$$
 for $127/168 \leq \sigma \leq 107/138$.
 \end{proposition}
@@ -965,6 +1056,7 @@ In Table \ref{zero_density_heuristic} we list some examples in which the heurist
 A number of explicit versions of the above zero-density estimates have been established, which are particularly relevant when $\sigma$ is close to $1/2$ or $1$, where factors of $T^{o(1)}$ become significant.
 
 \begin{theorem}[\cite{simonic}]
+\lean{Expdb.SimonicExplicitZeroDensityStatement}
 For $T \ge 3$ and $1/2 \le \sigma \le 0.778$, one has
 $$
 N(\sigma, 2 T)-N(\sigma, T) \leq  5874.051 T^{1-\frac{1}{4}\left(\sigma-\frac{1}{2}\right)} \log T+ 1.107 \log ^2 T + 0.345\log T \log \log T.
@@ -972,7 +1064,9 @@ $$
 \end{theorem}
 Sharper bounds for $T$ large can be found in \cite{simonic}.
 
-\begin{theorem}[\cite{chourasiya_explicit_2025}]For every $T\ge 3 $ and $1/2\le \sigma\le 5/8$ one has
+\begin{theorem}[\cite{chourasiya_explicit_2025}]
+\lean{Expdb.Chourasiya2025ExplicitZeroDensityStatement}
+For every $T\ge 3 $ and $1/2\le \sigma\le 5/8$ one has
 \[
 N(\sigma, T) \leq 8.604 T^{\frac{3(1-\sigma)}{2-\sigma}} \log ^3 T+9.461 \log ^2 T+167.8 \log T.
 \]
@@ -982,14 +1076,18 @@ For every $T\ge 3 $ and $5/8\le \sigma\le 7/8$ one has
     \]
 \end{theorem}
 
-\begin{theorem}[\cite{chourasiya_explicit_2024}]For every $T\ge 3$ and $\sigma\ge 3/5$, one has
+\begin{theorem}[\cite{chourasiya_explicit_2024}]
+\lean{Expdb.Chourasiya2024ExplicitZeroDensityStatement}
+For every $T\ge 3$ and $\sigma\ge 3/5$, one has
     \begin{equation*}
 N(\sigma, T) \leq 0.7756 T^{4 \sigma(1-\sigma)} \log ^{5-2 \sigma} T.
 \end{equation*}
 \end{theorem}
 Further bounds for larger values of $\sigma$ can be found in \cite{chourasiya_explicit_2024}.
 
-\begin{theorem}[\cite{ramare_explicit_2016}]\label{th:ramareexpl} For every $T\ge 3$ and $\sigma\ge 0.52$ one has
+\begin{theorem}[\cite{ramare_explicit_2016}]\label{th:ramareexpl}
+\lean{Expdb.Ramare2016ExplicitZeroDensityStatement}
+For every $T\ge 3$ and $\sigma\ge 0.52$ one has
     \begin{equation*}
 N(\sigma, T) \leq 965(3 T)^{\frac{8(1-\sigma)}{3}}(\log T)^{5-2 \sigma}+51.5(\log T)^2.
 \end{equation*}
@@ -997,6 +1095,7 @@ N(\sigma, T) \leq 965(3 T)^{\frac{8(1-\sigma)}{3}}(\log T)^{5-2 \sigma}+51.5(\lo
 
 The following result is an improvement upon \cref{th:ramareexpl}.
 \begin{theorem}[\cite{Kadiri_explicit_2018}]\label{th:explicitkln}
+\lean{Expdb.kadiriExplicitTable, Expdb.KadiriLumleyNgExplicitZeroDensityStatement}
 For each tuple ($\sigma_0, A, B)$ of Table \ref{zerodensity_kadiri}, one has
 \[
 N(\sigma, T) \leq AT^{\frac{8}{3}(1-\sigma)}(\log T)^{5-2\sigma} + B(\log T)^2
@@ -1024,6 +1123,7 @@ $\sigma_0$ & $A$ & $B$ \\
 See \cite{Kadiri_explicit_2018} for further estimates.\\
 The following result is an explicit log-free zero density estimate.
 \begin{theorem}[\cite{bellotti_2024}]\label{th:explbellogfree}
+\lean{Expdb.BellottiLogFreeExplicitZeroDensityStatement}
 For every $T\ge 3$ and $\sigma\in[0.9927,1]$, one has $$N(\sigma, T) \leq 4.45 \cdot 10^{12} \cdot T^{8(1-\sigma)}.$$
 \end{theorem}
 Sharper estimates of the form
@@ -1044,11 +1144,13 @@ $1.551$ & $1.62\cdot 10^{11}$ & $0.985$ & $\exp(80)$ & $\exp(6.7\cdot 10^{12})$\
 \label{table:bellottilogfree}
 \end{table}
 \begin{theorem}[\cite{bellotti}]\label{th:explicitkvbel}
+\lean{Expdb.BellottiKvExplicitZeroDensityStatement}
 For every $\sigma\in[0.98,1]$ and $T\ge 3$, one has:\begin{equation*}
     N(\sigma,T)\le2.15\cdot 10^{23}\cdot T^{57.8875(1-\sigma)^{3/2}}(\log T)^{10393/900}.
 \end{equation*}
 \end{theorem}
 Note that \cref{th:explicitkvbel} implies the following log-free zero-density bound.
 \begin{corollary}[\cite{bellotti_2024}]\label{th:kvaslokgfreebel}
+\lean{Expdb.BellottiLogFreeExplicitZeroDensityStatement}
 For every $T\ge \exp(6.7\cdot 10^{12})$ and $\sigma\in[0.98,1]$, one has$$N(\sigma, T) \leq 4.45 \cdot 10^{12} \cdot T^{11.3(1-\sigma)}.$$
 \end{corollary}
