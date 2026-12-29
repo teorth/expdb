@@ -1,7 +1,9 @@
 \chapter{Brun-Titchmarsh type theorems}\label{brun-titchmarsh-chapter}
 
 
-\begin{definition}[Prime counting function on arithmetic progressions]
+\begin{definition}[Prime counting function on arithmetic progressions]\label{prime-counting-ap-def}
+\lean{Expdb.primeCountingAP, Expdb.primeCountingAP_one_one}
+\leanok
 Suppose $a,q\in\mathbb Z$ with $\gcd(a,q)=1$. For each $x\geq0$, define
 $$\pi(x;q,a)=\sum_{\substack{p\leq x\\p\text{ prime}\\q\mid(p-a)}}1.$$
 The ordinary prime counting function can be recovered by $\pi(x)=\pi(x;1,1)$.
@@ -9,18 +11,22 @@ The ordinary prime counting function can be recovered by $\pi(x)=\pi(x;1,1)$.
 
 The Prime Number Theorem (PNT) shows that $\pi(x)\sim\frac x{\log x}$ as $x\to\infty$. On the other hand, known results on the asymptotic behavior of $\pi(x;q,a)$ depend greatly on how $q$ and $x$ are sent to $\infty$. Heuristically, it is expected that for ``most'' sequences $q_n,x_n\to\infty$ with $q_n<x_n$, $\pi(x_n;q_n,a)\sim\frac{x_n}{\varphi(q_n)\log(x_n)}$ as $n\to\infty$. Brun-Titchmarsh type theorems make this precise by provide asymptotic upper or lower bounds on $\pi(x;q,a)$ in terms of $\frac x{\varphi(q)\log x}$ or related quantities, presupposing constraints between $q$ and $x$.
 
-\begin{definition}[Logarithmic integral function]
+\begin{definition}[Logarithmic integral function]\label{offset-li-def}
+\lean{Expdb.offsetLogIntegral, Expdb.isEquivalent_offsetLogIntegral}
+\leanok
 Define the offset logarithmic integral function for $x\geq2$ by $\operatorname{Li}(x)=\int_2^x\frac{\mathrm du}{\log u}$. Note that $\operatorname{Li}(x)\sim\frac x{\log x}$.
 \end{definition}
 
 We first record two early results which recover the correct asymptotic under stringent assumptions.
 
-\begin{theorem}[Brun-Titchmarsh theorem under GRH (1929) \cite{titchmarsh_divisor_1930}]\label{titchmarsh-GRH-asymptotic}
+\begin{theorem}[Brun-Titchmarsh theorem under GRH (1929) \cite{titchmarsh_divisor_1930}]\label{titchmarsh-GRH-asymptotic}\uses{prime-counting-ap-def, offset-li-def}
+\lean{Expdb.GeneralizedRiemannHypothesisDirichlet, Expdb.BrunTitchmarshGRHStatement}
 Under the Generalized Riemann Hypothesis (GRH), if $q<x$, then
 $$\pi(x;q,a)=\frac{\operatorname{Li}(x)}{\varphi(q)}+O(x^{1/2}\log x).$$
 \end{theorem}
 
-\begin{theorem}[Walfisz (1936) \cite{walfisz_1936}]\label{walfisz-small-q-asymptotic}
+\begin{theorem}[Walfisz (1936) \cite{walfisz_1936}]\label{walfisz-small-q-asymptotic}\uses{prime-counting-ap-def, offset-li-def}
+\lean{Expdb.WalfiszSmallQStatement}
 Fix $B\geq0$ and suppose $q\leq(\log x)^B$. Then there exists $A=A(B)>0$ such that
 $$\pi(x;q,a)=\frac{\operatorname{Li}(x)}{\varphi(q)}+O(x\exp(-A\sqrt{\log x})).$$
 \end{theorem}
@@ -28,25 +34,31 @@ $$\pi(x;q,a)=\frac{\operatorname{Li}(x)}{\varphi(q)}+O(x\exp(-A\sqrt{\log x})).$
 \section{Upper bounds}
 Titchmarsh's original theorem establishes a coarse asymptotic upper bound.
 
-\begin{theorem}[Brun-Titchmarsh theorem (1929) \cite{titchmarsh_divisor_1930}]
+\begin{theorem}[Brun-Titchmarsh theorem (1929) \cite{titchmarsh_divisor_1930}]\label{brun-titchmarsh-1929}\uses{prime-counting-ap-def}
+\lean{Expdb.brun_titchmarsh_1929, Expdb.primeCountingAP_sub_le_selberg, Expdb.eventually_primeCountingAP_sub_le}
+\leanok
 If $0<\theta<1$ and $q\leq x^\theta$, then
 $$\pi(x;q,a)=O\left(\frac x{\varphi(q)\log x}\right)+O(x^{6(1-\theta)/7}).$$
 \end{theorem}
 
 Later bounds more generally bound the number of prime numbers equivalent to $a\pmod q$ in the interval $[x,x+y]$. Observe that setting $x=0$ indeed yields an improvement on previous results.
 
-\begin{theorem}[Lint, Richert (1965) \cite{lint_richert_1965}]
+\begin{theorem}[Lint, Richert (1965) \cite{lint_richert_1965}]\label{lint-richert-1965}\uses{prime-counting-ap-def}
+\lean{Expdb.LintRichertBrunTitchmarshStatement, Expdb.lintRichert_of_montgomeryVaughan}
 If $y>q$, then
 $$\pi(x+y;q,a)-\pi(x;q,a)<\frac{2y}{\varphi(q)\log(y/q)}\min\left(\frac32,1+\frac6{\log(y/q)}\right).$$
 \end{theorem}
 
-\begin{theorem}[Montgomery, Vaughan (1973) \cite{montgomery_vaughan_1973}]
+\begin{theorem}[Montgomery, Vaughan (1973) \cite{montgomery_vaughan_1973}]\label{montgomery-vaughan-1973}\uses{prime-counting-ap-def}
+\lean{Expdb.MontgomeryVaughanBrunTitchmarshStatement}
 If $y>q$, then
 $$\pi(x+y;q,a)-\pi(x;q,a)<\frac{2y}{\varphi(q)\log(y/q)}.$$
 \end{theorem}
 
 On the other hand, various bounds improve on this result under polynomial relationships of the form $q\leq x^\theta$. To state these, we need the following definition.
-\begin{definition}[$\theta$ and $C_\theta$]
+\begin{definition}[$\theta$ and $C_\theta$]\label{bt-ctheta-def}\uses{prime-counting-ap-def}
+\lean{Expdb.brunTitchmarshConstant, Expdb.IsBrunTitchmarshConstantBound, Expdb.brunTitchmarshConstantBounds, Expdb.isLeast_brunTitchmarshConstant, Expdb.brunTitchmarshConstant_le_two_div_one_sub, Expdb.xiZhengC1, Expdb.xiZhengC2}
+\leanok
 Suppose $x>0$ and $q\in\mathbb Z$. Define $\theta:=\frac{\log q}{\log x}$, and let $C_\theta>0$ be the smallest constant such that
 $$\max_{a:\gcd(a,q)=1}\pi(x;q,a)\leq\frac{(C_\theta+o(1))x}{\varphi(q)\log(x)}$$
 as $x\to\infty$.
@@ -154,7 +166,8 @@ A further (complicated) bound on $C_\theta$ in the range $3/7 \leq \theta < 9/20
 
 In \cite{xi-zheng}, the bound $C_\theta \leq 16/(8-(3+2\theta_{\mathrm{RP}})\theta)$ for $9/20 < \theta < 1/2$ was established, where $\theta_{\mathrm{RP}}$ is the exponent for the Ramanujan--Petersson conjecture for $GL_2(\Q)$.  By the work of Kim and Sarnak \cite{kim2003refined} one has $\theta_{\mathrm{RP}} \leq 7/64$.  One can also convert exponent pairs to bounds on $C_\theta$:
 
-\begin{theorem}[From exponent pairs to Brun--Titchmarsh]\label{convert}\cite[Theorem 1.4]{xi-zheng} If $(k,\ell)$ is an exponent pair, then
+\begin{theorem}[From exponent pairs to Brun--Titchmarsh]\label{convert}\uses{bt-ctheta-def, exp-pair-def}\cite[Theorem 1.4]{xi-zheng}
+\lean{Expdb.ExponentPairToBrunTitchmarshStatement, Expdb.characterSumExponent, Expdb.IsCharacterSumExponentBound, Expdb.shortIntervalPrimeConstant, Expdb.IsShortIntervalPrimeConstantBound, Expdb.isLeast_shortIntervalPrimeConstant, Expdb.shortIntervalPrimeConstant_le_two_div} If $(k,\ell)$ is an exponent pair, then
     $$ C_\theta \leq \frac{4}{(3+k-\ell) - (3+3k-\ell)\theta}$$
 whenever
 $$ \frac{1+k-\ell}{2+2k-2\ell} \leq \theta \leq \frac{1+k-\ell}{1+2k-\ell}.$$
@@ -208,7 +221,9 @@ for unbounded $x$.  The following bounds on $C'_\theta$ are known:
 \section{Lower bounds}
 The most basic lower bound is Dirichlet's theorem, stating that $\lim_{x\to\infty}\pi(x;q,a)=\infty$; we shall not record it here. Until relatively recently, good lower bounds were not known on $\pi(x;q,a)$ other than Theorem \ref{walfisz-small-q-asymptotic} for small $q$, but there are many known estimates for the smallest value of $x$ for which $\pi(x;q,a)>0$.
 
-\begin{definition}[Linnik's constant $L$]
+\begin{definition}[Linnik's constant $L$]\label{linnik-constant-def}\uses{prime-counting-ap-def}
+\lean{Expdb.linnikConstant, Expdb.IsLinnikConstantBound, Expdb.linnikConstant_nonneg}
+\leanok
 Define $L$ to be the infimum over all $L'>0$ where there exists $q_0(L')>0$ such that for all $q\geq q_0(L')$ and $x>q^{L'}$, $\min_{\gcd(a,q)=1}\pi(x;q,a)>0$.
 \end{definition}
 
@@ -290,12 +305,14 @@ Here is the historical progression of $L$.
 
 Recent work by Maynard \cite{maynard_2013} establishes asymptotic lower bounds for $\pi(x;q,a)$.
 
-\begin{theorem}[Maynard (2013) \cite{maynard_2013}]
+\begin{theorem}[Maynard (2013) \cite{maynard_2013}]\label{maynard-2013-lower-q8}\uses{prime-counting-ap-def}
+\lean{Expdb.MaynardLowerBoundQ8Statement}
 For sufficiently large $q$ and $x>q^8$, we have
 $$\frac{\log q}{q^{1/2}}\left(\frac x{\varphi(q)\log x}\right)\ll\pi(x;q,a).$$
 \end{theorem}
 
-\begin{theorem}[Maynard (2013) \cite{maynard_2013}]
+\begin{theorem}[Maynard (2013) \cite{maynard_2013}]\label{maynard-2013-lower-eps}\uses{prime-counting-ap-def}
+\lean{Expdb.MaynardLowerBoundEpsStatement}
 Let $\epsilon>0$. There exists $q_0(\epsilon)>0$ such that for all $q\geq q_0(\epsilon)$,
 $$\frac{q^{-\epsilon}x}{\varphi(q)\log x}\ll\pi(x;q,a).$$
 \end{theorem}
