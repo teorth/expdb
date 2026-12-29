@@ -2,7 +2,10 @@
 
 \section{Additive energy}
 
-\begin{definition}[Additive energy]\label{energy-def}  Let $W$ be a finite set of real numbers.  The \emph{additive energy} $E_1(W)$ of such a set is defined to be the number of quadruples $(t_1,t_2,t_3,t_4) \in W$ such that
+\begin{definition}[Additive energy]\label{energy-def}
+\lean{Expdb.additiveEnergy1}
+\leanok
+Let $W$ be a finite set of real numbers.  The \emph{additive energy} $E_1(W)$ of such a set is defined to be the number of quadruples $(t_1,t_2,t_3,t_4) \in W$ such that
 $$
 |t_1 + t_2 - t_3 - t_4| \leq 1.$$
 \end{definition}
@@ -10,6 +13,7 @@ $$
 We remark that in additive combinatorics, the variant $E_0(W)$ of the additive energy is often studied, in which $t_1+t_2-t_3-t_4$ is not merely required to be $1$-bounded, but in fact vanishes exactly.  However, this version of additive energy is less relevant for analytic number theory applications.
 
 \begin{lemma}[Basic properties of additive energy]\label{add-energy}\uses{energy-def}
+\lean{Expdb.additiveEnergy1_mono, Expdb.sq_card_le_additiveEnergy1, Expdb.one_le_additiveEnergy1_of_nonempty, Expdb.AdditiveEnergyBasicPropertiesStatement}
 \begin{itemize}
 \item[(i)] If $W$ is a finite set of reals, then
 $$ E_1(W) \asymp \int_\R |\# \{ (t_1,t_2) \in W: |t_1+t_2 - x| \leq 1\} |^2\ dx.$$
@@ -79,7 +83,10 @@ when the $W_i$ are disjoint, and hence also when they are not assumed to be disj
 
 The following Cauchy--Schwarz inequality is also useful:
 
-\begin{lemma}[Cauchy--Schwarz and double $\zeta$-sums]\label{cauchy-schwarz}\uses{energy-def} \cite[Lemma 3.4]{bourgain_dirichlet_2000} If $W,W'$ are finite sets of reals, $N>1$, and $a_n$ is a $1$-bounded sequence for $n \in [N,2N]$, then
+\begin{lemma}[Cauchy--Schwarz and double $\zeta$-sums]\label{cauchy-schwarz}\uses{energy-def} \cite[Lemma 3.4]{bourgain_dirichlet_2000}
+\lean{Expdb.zetaRatioSum, Expdb.doubleZetaSum, Expdb.doubleZetaSumAlt, Expdb.doubleZetaSum_eq_sum_ratio_sq, Expdb.cauchy_schwarz_double_zeta, Expdb.cauchy_schwarz_double_zeta_self}
+\leanok
+If $W,W'$ are finite sets of reals, $N>1$, and $a_n$ is a $1$-bounded sequence for $n \in [N,2N]$, then
 \begin{equation}\label{ttww}
      \sum_{t \in W, t' \in W'} \left|\sum_{n \in [N,2N]} a_n n^{-it} \right|^2 \leq S(N,W)^{1/2} S(N,W')^{1/2}.
 \end{equation}
@@ -95,7 +102,9 @@ The claim is now immediate from \eqref{snw} and the Cauchy--Schwarz inequality.
 
 To relate $S(N,W)$ to $E_1(W)$, we first observe the following lemma, implicit in \cite{heath_brown_consecutive_II} and made more explicit in \cite[Lemma 11.4]{guth-maynard}.
 
-\begin{lemma}[Energy controlled by third moment]\label{energy-third}\uses{energy-def} Suppose that $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a large value pattern with $T \geq 1$ and $1 \leq N \ll T^{O(1)}$.  Then
+\begin{lemma}[Energy controlled by third moment]\label{energy-third}\uses{energy-def}
+\lean{Expdb.EnergyControlledByThirdMomentStatement}
+Suppose that $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a large value pattern with $T \geq 1$ and $1 \leq N \ll T^{O(1)}$.  Then
 $$ V^2 E_1(W) \ll T^{o(1)} \sum_{n,m \in [N,2N]} |R_W(n/m)|^3 + T^{-50}.$$
 \end{lemma}
 
@@ -125,7 +134,9 @@ $$ S_4(N,W) = \sum_{t_1,t_2,t_3,t_4 \in W} \left|\sum_{n \in [N,2N]} n^{-i(t_1+t
 
 One can bound this quantity by an $S(N,W)$ type expression:
 
-\begin{lemma}\label{wtu}\uses{energy-def} If $W \subset [-T,T]$ is $1$-separated and $1 \leq N \ll T^{O(1)}$, then one has
+\begin{lemma}\label{wtu}\uses{energy-def}
+\lean{Expdb.doubleZetaSumFourth, Expdb.FourthMomentDoubleZetaBoundStatement}
+If $W \subset [-T,T]$ is $1$-separated and $1 \leq N \ll T^{O(1)}$, then one has
 $$ S_4(N,W) \ll T^{o(1)} u^2 S(N,U) + T^{-100}$$
 for some $1 \leq u \ll |W|$ and $1$-separated subset $U$ of $[-2T,2T]$ with
 \begin{equation}\label{v1}
@@ -159,19 +170,27 @@ Also, by double counting one easily verifies the claims \eqref{v1}, \eqref{v2}. 
 
 Because the cardinality $|W|$ and additive energy $E_1(W)$ of a set $W$ are correlated with each other, as well as with the double zeta sum $S(N,W)$, we will not be able to consider them separately, and instead we will need to consider the possible joint exponents for these two quantities.  We formalize this via the following set:
 
-\begin{definition}[Large value energy region]\label{lv-edef} The \emph{large value energy region} $\Energy \subset \R^5$ is defined to be the set of all fixed tuples $(\sigma,\tau,\rho,\rho^*,s)$ with $1/2 \leq \sigma \leq 1$, $\tau, \rho, \rho' \geq 0$, such that there exists a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N>1$ unbounded, $V = N^{\sigma+o(1)}$, $T = N^{\tau+o(1)}$, $V = N^{\sigma+o(1)}$, $|W| = N^{\rho+o(1)}$, $E_1(W) = N^{\rho^*+o(1)}$ and $S(N,W) = N^{s+o(1)}$.
+\begin{definition}[Large value energy region]\label{lv-edef}
+\lean{Expdb.InLargeValueEnergyRegion, Expdb.InZetaLargeValueEnergyRegion, Expdb.largeValueEnergyRegion, Expdb.zetaLargeValueEnergyRegion}
+\leanok
+The \emph{large value energy region} $\Energy \subset \R^5$ is defined to be the set of all fixed tuples $(\sigma,\tau,\rho,\rho^*,s)$ with $1/2 \leq \sigma \leq 1$, $\tau, \rho, \rho' \geq 0$, such that there exists a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N>1$ unbounded, $V = N^{\sigma+o(1)}$, $T = N^{\tau+o(1)}$, $V = N^{\sigma+o(1)}$, $|W| = N^{\rho+o(1)}$, $E_1(W) = N^{\rho^*+o(1)}$ and $S(N,W) = N^{s+o(1)}$.
 
 We define the \emph{zeta large value energy region} $\Energy_\zeta \subset \R^5$ similarly, but where now $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is required to be a zeta large value pattern.
 \end{definition}
 
 Clearly we have
 
-\begin{lemma}[Trivial containment]\label{triv-contain}\uses{lv-edef} We have $\Energy_\zeta \subset \Energy$.
+\begin{lemma}[Trivial containment]\label{triv-contain}\uses{lv-edef}
+\lean{Expdb.zetaLargeValueEnergyRegion_subset}
+\leanok
+We have $\Energy_\zeta \subset \Energy$.
 \end{lemma}
 
 These regions are related to $\LV(\sigma,\tau)$ and $\LV_{\zeta}(\sigma,\tau)$ as follows:
 
-\begin{lemma}\label{energy-region-lv}\uses{lv-def, lvz-def, energy-def} For any fixed $1/2 \leq \sigma \leq 1, \tau \geq 0$, we have
+\begin{lemma}\label{energy-region-lv}\uses{lv-def, lvz-def, energy-def}
+\lean{Expdb.rho_le_largeValueExponent_of_mem, Expdb.rho_le_zetaLargeValueExponent_of_mem, Expdb.EnergyRegionLvSupStatement}
+For any fixed $1/2 \leq \sigma \leq 1, \tau \geq 0$, we have
 $$ \LV(\sigma,\tau) = \sup \{ \rho: (\sigma,\tau,\rho,\rho^*,s) \in \Energy\}$$
 and
 $$ \LV_\zeta(\sigma,\tau) = \sup \{ \rho: (\sigma,\tau,\rho,\rho^*,s) \in \Energy_\zeta\}$$
@@ -183,7 +202,10 @@ In particular, we have $\rho \leq \LV(\sigma,\tau)$ for all $(\sigma,\tau,\rho,\
 
 Inspired by this, we can define
 
-\begin{definition}\label{lvze-def}\uses{energy-def}  For any fixed $1/2 \leq \sigma \leq 1, \tau \geq 0$, we define
+\begin{definition}\label{lvze-def}\uses{energy-def}
+\lean{Expdb.largeValueEnergyStar, Expdb.zetaLargeValueEnergyStar, Expdb.le_largeValueEnergyStar_of_mem, Expdb.le_zetaLargeValueEnergyStar_of_mem, Expdb.zetaLargeValueEnergyStar_le}
+\leanok
+For any fixed $1/2 \leq \sigma \leq 1, \tau \geq 0$, we define
 $$ \LV^*(\sigma,\tau) := \sup \{ \rho^*: (\sigma,\tau,\rho,\rho^*,s) \in \Energy\}$$
 and
 $$ \LV^*_\zeta(\sigma,\tau) := \sup \{ \rho^*: (\sigma,\tau,\rho,\rho^*,s) \in \Energy_\zeta\}.$$
@@ -193,7 +215,9 @@ Thus these exponents are upper bounds for the additive energy of large values of
 
 As usual, we have an equivalent non-asymptotic definition of the large value energy region:
 
-\begin{lemma}[Non-asymptotic form of large value energy region]\label{lve-asymp}\uses{lv-edef} Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$,  $\rho, \rho^* \geq 0$, and $s \in \R$ be fixed.  Then the following are equivalent:
+\begin{lemma}[Non-asymptotic form of large value energy region]\label{lve-asymp}\uses{lv-edef}
+\lean{Expdb.InLargeValueEnergyRegionNonAsymptotic, Expdb.LargeValueEnergyAsymptoticEquivalenceStatement}
+Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$,  $\rho, \rho^* \geq 0$, and $s \in \R$ be fixed.  Then the following are equivalent:
     \begin{itemize}
     \item[(i)] $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$.
     \item[(ii)] For every $\eps>0$ there exists $C, \delta > 0$ such that there is a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N \geq C$, $N^{\tau-\delta} \leq T \leq N^{\tau+\delta}$, $N^{\sigma-\delta} \leq V \leq N^{\sigma+\delta}$,
@@ -206,7 +230,8 @@ As usual, we have an equivalent non-asymptotic definition of the large value ene
 
 This lemma is proven by a routine expansion of the definitions, and is omitted.
 
-\begin{lemma}[Basic properties]\label{lve-basic}\uses{lv-edef}\
+\begin{lemma}[Basic properties]\label{lve-basic}\uses{lv-edef}
+\lean{Expdb.inLargeValueEnergyRegion_mono_sigma_tau, Expdb.LargeValueEnergyBasicStatement}
     \begin{itemize}
         \item[(i)] (Monotonicity in $\sigma$) If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then
         $(\sigma',\tau',\rho,\rho^*,s) \in \Energy$ for all $1/2 \leq \sigma' \leq \sigma$ and $\tau' \geq \tau$.
@@ -232,7 +257,9 @@ Finally, from \eqref{S-triangle}, we know that a (possibly yet another subcollec
 \end{proof}
 
 
-\begin{lemma}[Raising to a power]\label{power-energy}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, and $k \geq 1$, then amongst all tuples $(\sigma,\tau/k,\rho',(\rho')^*,s') \in \Energy$ with $\rho' \leq \rho/k$, $(\rho')^* \leq \rho^*/k$, and $s' \leq s/k$, there exists a tuple with $\rho' = \rho/k$, there exists a tuple with $(\rho')^* = \rho^*/k$, and there exists a tuple with $s' = s/k$. (These may be three different tuples.)
+\begin{lemma}[Raising to a power]\label{power-energy}
+\lean{Expdb.LargeValueEnergyPowerStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, and $k \geq 1$, then amongst all tuples $(\sigma,\tau/k,\rho',(\rho')^*,s') \in \Energy$ with $\rho' \leq \rho/k$, $(\rho')^* \leq \rho^*/k$, and $s' \leq s/k$, there exists a tuple with $\rho' = \rho/k$, there exists a tuple with $(\rho')^* = \rho^*/k$, and there exists a tuple with $s' = s/k$. (These may be three different tuples.)
 \end{lemma}
 
 \begin{proof} By definition, there exists a large value pattern $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N > 1$ unbounded, $T = N^{\tau+o(1)}$, $V = N^{\sigma+o(1)}$, $|W| = N^{\rho+o(1)}$, $E_1(W) = N^{\rho^*+o(1)}$, and $S(N,W) = N^{s+o(1)}$.  Observe that
@@ -245,6 +272,8 @@ for all $t \in W_{N'}$.  Again by the pigeonhole principle, one of the $W_{N'}$ 
 Morally speaking, one should be able to obtain equality in all three conclusions of Lemma \ref{power-energy} simultaneously, i.e. that $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ essentially implies $(\sigma,\tau/k,\rho/k,\rho^*/k,s/k) \in \Energy$. This is because in practice one frequently controls $\Energy$ by computing a containment region $\Energy_1$ that possesses precisely the required monotonicity property. Specifically, we have
 
 \begin{lemma}[Monotonicity criterion]\label{lver_e_mono_crit}
+\lean{Expdb.MonotoneEnergyConstraint, Expdb.mem_iInter_monotoneEnergyConstraint}
+\leanok
 Let $\Energy_1$ be the intersection of sets $E_i$, each of the form
 \begin{align*}
 \{(\sigma, \tau, \rho, \rho^*, s) \in \R^5: \rho \le f_1(\rho^*, s), \rho^* \le f_2(\rho, s), s \le f_3(\rho, \rho^*)\}
@@ -258,6 +287,8 @@ Suppose that $(\sigma, \tau, \rho, (\rho^*)', s') \in \Energy_1$ for some $(\rho
 \end{proof}
 
 \begin{lemma}[Raising to a power, alternative formulation]
+\lean{Expdb.largeValueEnergyRegion_subset_scaled_of_monotone}
+\leanok
 Let $k$ be a positive integer, $\mathcal{E}_1 \subseteq \R^{5}$ be a set satisfying the monotonicity criterion of Lemma \ref{lver_e_mono_crit} and
 \[
 \mathcal{E}_k := \{(\sigma, \tau, \rho, \rho^*, s) \in \R^5: (\sigma, \tau/k, \rho/k, \rho^*/k, s/k) \in \mathcal{E}_1\}.
@@ -269,7 +300,9 @@ Suppose that $(\sigma, \tau, \rho, \rho^*, s) \in \mathcal{E}\subseteq \mathcal{
 \end{proof}
 \section{Known relations for the large value energy region}
 
-\begin{theorem}[Reflection principle]\label{reflect}\cite[\S 11.5]{ivic}\uses{lv-edef} If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ with $\sigma \geq 3/4$ and $\tau>1$, then for any integer $k \geq 1$, either $\rho \leq 2-2\sigma$, or there exists $0 < \alpha \leq k(\tau-1)$ and $(\sigma, \tau/\alpha, \rho/\alpha, \rho^*/\alpha, s'/\alpha) \in \Energy$ such that
+\begin{theorem}[Reflection principle]\label{reflect}\cite[\S 11.5]{ivic}\uses{lv-edef}
+\lean{Expdb.ReflectionPrincipleEnergyStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ with $\sigma \geq 3/4$ and $\tau>1$, then for any integer $k \geq 1$, either $\rho \leq 2-2\sigma$, or there exists $0 < \alpha \leq k(\tau-1)$ and $(\sigma, \tau/\alpha, \rho/\alpha, \rho^*/\alpha, s'/\alpha) \in \Energy$ such that
 $$ \rho \leq \min( 2-2\sigma, k(3-4\sigma)/2 + s' - 1).$$
 \end{theorem}
 
@@ -284,7 +317,9 @@ By construction, we have $S(N',W) = (N')^{s'/\alpha+o(1)} = N^{s'+o(1)}$ for som
 
 Heuristically one expects $s \leq \max( \rho+1, 2\rho)+1$ (see \cite[(11.63)]{ivic}).  There is one easy case in which this is true:
 
-\begin{lemma}\label{easy-double-zeta-bound}\uses{lv-edef}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ with $\tau < 1$, then $s \leq \max(\rho+1, 2\rho)+1$.
+\begin{lemma}\label{easy-double-zeta-bound}\uses{lv-edef}
+\lean{Expdb.EasyDoubleZetaBoundStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ with $\tau < 1$, then $s \leq \max(\rho+1, 2\rho)+1$.
 \end{lemma}
 
 \literature
@@ -297,7 +332,9 @@ for any fixed $\eps>0$, which gives the claim.    .
 
 Another bound is
 
-\begin{lemma}\label{double-zeta-from-exp-pair}\cite[Lemma 11.2]{ivic}\uses{lv-edef}  If $(k,\ell)$ is an exponent pair with $k>0$, and $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then
+\begin{lemma}\label{double-zeta-from-exp-pair}\cite[Lemma 11.2]{ivic}\uses{lv-edef}
+\lean{Expdb.DoubleZetaFromExponentPairStatement}
+If $(k,\ell)$ is an exponent pair with $k>0$, and $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then
 $$ s \leq \max\left( \rho+1, 5\rho/3 + \tau/3, \frac{2+3k+4\ell}{1+2k+2\ell} \rho + \frac{k+\ell}{1+2k+2\ell} \tau\right) + 1.$$
 \end{lemma}
 
@@ -308,7 +345,9 @@ for any fixed $\eps>0$, which gives the claim.
 
 Finally, we have the useful
 
-\begin{lemma}[Heath-Brown bound on double sums]\label{hb-double}\uses{lv-edef}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then
+\begin{lemma}[Heath-Brown bound on double sums]\label{hb-double}\uses{lv-edef}
+\lean{Expdb.HeathBrownDoubleZetaBoundStatement, Expdb.heathBrown_double_zeta_tau_le_three_halves}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then
     $$ s \leq \max( \rho+1, 2\rho, 5\rho/4+\tau/2) + 1.$$
 \end{lemma}
 
@@ -324,7 +363,9 @@ giving the claim.
 
 Lemma \ref{wtu} can be formulated in terms of the large value energy region as follows.
 
-\begin{lemma}\label{wtu-alt}\uses{lv-edef}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then there exists $(\sigma,\tau,\rho',(\rho')^*,s') \in \Energy$ and $0 \leq \kappa \leq \rho$ such that
+\begin{lemma}\label{wtu-alt}\uses{lv-edef}
+\lean{Expdb.WtuEnergyRegionStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then there exists $(\sigma,\tau,\rho',(\rho')^*,s') \in \Energy$ and $0 \leq \kappa \leq \rho$ such that
 $$ \kappa + \rho' \leq 2 \rho$$
 $$ 2\kappa + \rho' \leq \rho^*$$
 and
@@ -347,7 +388,10 @@ $(\sigma,\tau,\rho',(\rho')^*,s') \in \Energy$, and the claim follows.
 
 These bounds on the double zeta sums can be used to control additive energies:
 
-\begin{theorem}[Heath-Brown relation]\label{hbt}\cite[(33)]{heathbrown_zero_1979}\uses{lv-edef} If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then one has
+\begin{theorem}[Heath-Brown relation]\label{hbt}\cite[(33)]{heathbrown_zero_1979}\uses{lv-edef}
+\lean{Expdb.heathBrown_energy_relation}
+\leanok
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$, then one has
 $$ \rho^* \leq 1-2\sigma + \frac{1}{2}\max\left(\rho+1, 2\rho, \frac{5}{4}\rho+\frac{\tau}{2}\right) + \frac{1}{2}\max\left(\rho^*+1, 4\rho, \frac{3}{4}\rho^*+\rho+\frac{\tau}{2}\right).$$
 \end{theorem}
 
@@ -364,7 +408,10 @@ $$ 2\kappa + 5\rho'/4 \leq 3\rho^*/4 + \rho$$
 and the claim follows after moving the $\kappa$ inside the second maximum and performing some algebra.
 \end{proof}
 
-\begin{corollary}[Simplified Heath-Brown relation]\label{hb-energy-simp}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ and $\tau \leq 3/2$, then
+\begin{corollary}[Simplified Heath-Brown relation]\label{hb-energy-simp}
+\lean{Expdb.heathBrown_energy_relation_simplified}
+\leanok
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ and $\tau \leq 3/2$, then
 $$ \rho^* \leq \max(3 \rho + 1-2\sigma, \rho +4-4\sigma, 5\rho/2 + (3-4\sigma)/2).$$
 \end{corollary}
 
@@ -387,6 +434,8 @@ which gives the claim.
 Similarly, using Lemma \ref{double-zeta-from-exp-pair} and Lemma \ref{wtu-alt}, one has
 
 \begin{theorem}
+\lean{Expdb.exponentPair_energy_relation}
+\leanok
 If $(k, \ell)$ be an exponent pair with $k > 0$ and $(\sigma, \tau, \rho, \rho^*, s)\in \Energy$, then
 \begin{align*}
 \rho^* \le 1 - 2\sigma &+ \frac{1}{2}\max\left(\rho+1, \frac{5}{3}\rho + \frac{\tau}{3}, \frac{2+3k+4\ell}{1+2k+2\ell} \rho + \frac{k+\ell}{1+2k+2\ell} \tau\right)\\
@@ -411,7 +460,9 @@ The result follows by moving the $\kappa$ term into the second maximum and apply
 \end{proof}
 
 
-\begin{lemma}[Second Heath-Brown relation]\label{hbt-2}\uses{lv-edef} If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
+\begin{lemma}[Second Heath-Brown relation]\label{hbt-2}\uses{lv-edef}
+\lean{Expdb.SecondHeathBrownEnergyRelationStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
 $$ \rho \leq \max( 2-2\sigma, \rho^*/4 + \max(\tau/4 + k(3-4\sigma)/4, k\tau/4 + k(1-2\sigma)/2))$$
 for any positive integer $k$.
 \end{lemma}
@@ -424,7 +475,9 @@ $$ |W| \ll T^\eps \left( N^{2-2\sigma} + E_1(W)^{1/4} (T^{1/4} N^{k(3-4\sigma)/4
 for any fixed $\eps>0$, giving the claim.
 \end{proof}
 
-\begin{lemma}[Guth-Maynard relation]\label{gm-1}\uses{lv-edef}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
+\begin{lemma}[Guth-Maynard relation]\label{gm-1}\uses{lv-edef}
+\lean{Expdb.FirstGuthMaynardRelationStatement}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
 $$ \rho \leq \max(2-2\sigma, 1-2\sigma + \max(S_1, S_2, S_3)/3)$$
 where $S_1, S_2, S_3$ are real numbers with
 $$ S_1 \leq -10,$$
@@ -451,7 +504,9 @@ $$ S_3 \ll T^{2+o(1)} |W|^{3/2} + T^{1+o(1)} N |W|^{1/2} E_1(W)^{1/2}.$$
 Combining all these bounds, we obtain the claim.
 \end{proof}
 
-\begin{lemma}[Second Guth-Maynard relation]\cite[Lemma 1.7]{guth-maynard}  If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
+\begin{lemma}[Second Guth-Maynard relation]\cite[Lemma 1.7]{guth-maynard}
+\lean{Expdb.SecondGuthMaynardRelationStatement, Expdb.second_guthMaynard_tau_le_three_halves}
+If $(\sigma,\tau,\rho,\rho^*,s) \in \Energy$ then
 $$ \rho^* \leq \rho + s - 2\sigma.$$
 In particular, from Lemma \ref{hb-double} we see for $\tau \leq 3/2$ that
 $$ \rho^* \leq \max(3\rho+1-2\sigma, 2\rho+2-2\sigma).$$
@@ -466,7 +521,9 @@ Since $W$ is non-empty, $E_1(W) \geq 1$, and $V \gg 1$, so the $T^{-50}$ error c
 \end{proof}
 
 
-\begin{lemma}[Third Guth-Maynard relation]\label{gm-3}\uses{lv-edef}  If $(\sigma,\tau,\rho,\rho^*, s) \in \Energy$ and $1 \leq \tau \leq 4/3$, then
+\begin{lemma}[Third Guth-Maynard relation]\label{gm-3}\uses{lv-edef}
+\lean{Expdb.ThirdGuthMaynardRelationStatement}
+If $(\sigma,\tau,\rho,\rho^*, s) \in \Energy$ and $1 \leq \tau \leq 4/3$, then
     $$ \rho^* \leq \max(\rho+4-4\sigma, 21\rho/8+\tau/4+1-2\sigma, 3\rho+1-2\sigma).$$
 \end{lemma}
 
@@ -480,7 +537,10 @@ giving the claim.
 
 We can put this all together to prove the Guth--Maynard large values theorem.
 
-\begin{theorem}[Guth--Maynard large values theorem]\label{guth-maynard-lvt}\cite[Theorem~1.1]{guth-maynard} One has
+\begin{theorem}[Guth--Maynard large values theorem]\label{guth-maynard-lvt}\cite[Theorem~1.1]{guth-maynard}
+\lean{Expdb.guthMaynard_rho_bound_at_six_fifths, Expdb.guth_maynard_large_values}
+\leanok
+One has
     $$ \LV(\sigma,\tau) \leq \max(2-2\sigma, 18/5 - 4 \sigma, \tau + 12/5 - 4\sigma).$$
 \end{theorem}
 
@@ -510,7 +570,9 @@ the desired bound $\rho \leq 18/5-4\sigma$.
 
 We also record a variant of that theorem from the same paper:
 
-\begin{theorem}[Additional Guth--Maynard large values estimate]\label{guth-maynard-extra} For any $1/2 < \sigma < 1$, $\tau \geq 1$, and natural number $k$ one has
+\begin{theorem}[Additional Guth--Maynard large values estimate]\label{guth-maynard-extra}
+\lean{Expdb.GuthMaynardExtraLargeValuesStatement}
+For any $1/2 < \sigma < 1$, $\tau \geq 1$, and natural number $k$ one has
     \begin{equation}\label{general-tau}
     \begin{split}
         \LV(\sigma,\tau) \leq \max\Big(&2-2\sigma, 5-6\sigma, (4-6\sigma)\frac{k}{k+1} + \frac{k}{k+1} \tau, (5-6\sigma) \frac{4k}{4k+3} + \frac{2}{4k+3} \tau, \\
@@ -539,7 +601,9 @@ the bound follows from \eqref{second-bound} after optimizing in $k$ (see the pro
 
 Now we turn to another application of double zeta sums to large value theorems.
 
-    \begin{theorem}[Bourgain large values theorem]\label{bourgain-lvt}\uses{lv-def} \cite{bourgain_large_2000} Let $1/2 < \sigma < 1$ and $\tau > 0$, and let $\rho := \LV(\sigma,\tau)$.  Let $\alpha_1, \alpha_2 \geq 0$ be real numbers.  Then either
+    \begin{theorem}[Bourgain large values theorem]\label{bourgain-lvt}\uses{lv-def} \cite{bourgain_large_2000}
+    \lean{Expdb.BourgainLargeValuesTheoremStatement}
+    Let $1/2 < \sigma < 1$ and $\tau > 0$, and let $\rho := \LV(\sigma,\tau)$.  Let $\alpha_1, \alpha_2 \geq 0$ be real numbers.  Then either
     \begin{equation}\label{rho1}
      \rho \leq \max( \alpha_2 + 2 - 2 \sigma, -\alpha_2 + 2\tau+4-8\sigma, -2\alpha_1 + \tau + 12 - 16 \sigma)
     \end{equation}
@@ -578,7 +642,10 @@ Now we turn to another application of double zeta sums to large value theorems.
     Combining these bounds and writing all expressions as powers of $N$, we obtain the claim (after sending $\eps \to 0$).
     \end{proof}
 
-    \begin{corollary}[Bourgain large values theorem, simplified version]\label{borg-lv-simp}\uses{lv-def} \cite[Lemma 4.60]{bourgain_large_2000} Let the notation be as above, but additionally assume $\rho \leq \min(1, 4-2\tau)$.  Then
+    \begin{corollary}[Bourgain large values theorem, simplified version]\label{borg-lv-simp}\uses{lv-def} \cite[Lemma 4.60]{bourgain_large_2000}
+    \lean{Expdb.bourgain_large_values_simplified}
+    \leanok
+    Let the notation be as above, but additionally assume $\rho \leq \min(1, 4-2\tau)$.  Then
     $$ \rho \leq \max( \alpha_2 + 2 - 2 \sigma, \alpha_1+\alpha_2/2 + 2-2\sigma, -\alpha_2 + 2\tau+4-8\sigma, -2\alpha_1 + \tau + 12 - 16 \sigma, 4\alpha_1 + 2+\max(1,2\tau-2)-4\sigma).$$
     \end{corollary}
 
@@ -604,7 +671,9 @@ Now we turn to another application of double zeta sums to large value theorems.
 
     With the aid of computer assistance, one is able to produce an optimized version of the above large values theorem. We have
 
-    \begin{corollary}[Bourgain large values theorem, optimized version]\label{borg-lv-opt}\uses{lv-def} For each row $(\rho_0, \alpha_1, \alpha_2, \mathcal{S})$ of Table \ref{optimised_bourgain_lve}, one has
+    \begin{corollary}[Bourgain large values theorem, optimized version]\label{borg-lv-opt}\uses{lv-def}
+    \lean{Expdb.BourgainOptimizedLargeValuesStatement}
+    For each row $(\rho_0, \alpha_1, \alpha_2, \mathcal{S})$ of Table \ref{optimised_bourgain_lve}, one has
     \[
     \rho \le \rho_0(\sigma, \tau),\qquad (\sigma, \tau) \in \mathcal{S}.
     \]
@@ -687,7 +756,8 @@ Now we turn to another application of double zeta sums to large value theorems.
 
     The preprint of Kerr \cite{kerr} contains additional large value theorems:
 
-    \begin{lemma}[Kerr large values theorem]\label{kerr-thm}\uses{lv-def}\
+    \begin{lemma}[Kerr large values theorem]\label{kerr-thm}\uses{lv-def}
+    \lean{Expdb.KerrLargeValuesTheoremStatement}
         \begin{itemize}
         \item[(i)]\cite[Theorem 2]{kerr} Let $3/4 < \sigma \leq 1$, $0 \leq \tau \leq 3/2$, and $0 \leq \rho \leq \LV(\sigma,\tau), 1$ be fixed.  Then for any fixed $\alpha \geq 0$, one has
         $$ \rho \leq \max( 2-2\sigma+\alpha, 2\tau+4-8\sigma-\alpha, \tau/3+16/3 -20\sigma/3 + \alpha/3, 2\tau/3+9-12\sigma).$$
