@@ -14,7 +14,10 @@ D_k(x) = x P_{k - 1}(\log x) + \Delta_k(x)
 \]
 where $P_{k - 1}$ is an explicit polynomial of degree $k-1$ and $\Delta_k(x) = o(x)$ is an error term. The (generalized) Dirichlet divisor problem concerns bounding the growth rate of $\Delta_k(x)$ as $x\to\infty$.
 
-\begin{definition}[Divisor sum exponents]\label{divisor-def} Let $k \geq 1$ be a fixed integer. Then, $\alpha_k$ is the least (fixed) exponent for which
+\begin{definition}[Divisor sum exponents]\label{divisor-def}
+\lean{Expdb.divisorCountK, Expdb.divisorSum, Expdb.divisorMainPolynomial, Expdb.divisorErrorTerm, Expdb.divisorMeanSquare, Expdb.IsDivisorAlphaBound, Expdb.IsDivisorBetaBound, Expdb.isDivisorAlphaBound_iff_nonAsymptotic, Expdb.isDivisorBetaBound_iff_nonAsymptotic, Expdb.divisorAlpha, Expdb.divisorBeta}
+\leanok
+Let $k \geq 1$ be a fixed integer. Then, $\alpha_k$ is the least (fixed) exponent for which
 $$ \Delta_k(x) \ll x^{\alpha_k+o(1)}$$
 for unbounded $x > 0$. Furthermore, $\beta_k$ is the least (fixed) exponent for which
 \[
@@ -34,24 +37,30 @@ and
 
 In the case $k = 1$, the problem is trivial. In particular:
 
-\begin{lemma}[$d_1$ exponent]\label{divisor-1}\uses{divisor-def} One has $\alpha_1=\beta_1=0$.
+\begin{lemma}[$d_1$ exponent]\label{divisor-1}\uses{divisor-def}
+\lean{Expdb.divisorAlpha_one, Expdb.divisorBeta_one, Expdb.divisorExponents_one}
+\leanok
+One has $\alpha_1=\beta_1=0$.
 \end{lemma}
-\begin{proof}
+\begin{proof}\leanok
 Follows from $\sum_{n \le x}1 = x + O(1)$.
 \end{proof}
 
 However, the value of $\alpha_k$ is not known for $k \ge 2$. On the other hand, the values of $\beta_2$ and $\beta_3$ are known.
 
 \begin{theorem}[Hardy \cite{hardy_average_1917}]\label{avg-divisor-2}\uses{divisor-def}
+\lean{Expdb.DivisorBetaTwoStatement}
 One has $\beta_2 = 1/4$.
 \end{theorem}
 \begin{theorem}[Cram\'er \cite{cramer_uber_1922}]\label{avg-divisor-3}\uses{divisor-def}
+\lean{Expdb.DivisorBetaThreeStatement}
 One has $\beta_3 = 1/3$.
 \end{theorem}
 
 Nevertheless, the value of $\beta_k$ is not known for $k \ge 4$. Unconditionally, the following lower-bounds are known to hold.
 
 \begin{lemma}[Lower bound on $\alpha_k$ and $\beta_k$]\label{divisor-lower}\uses{divisor-def}
+\lean{Expdb.IsDivisorAlphaBound.isDivisorBetaBound, Expdb.divisorBeta_le_divisorAlpha, Expdb.DivisorLowerBoundStatement, Expdb.divisorLowerBound_one}
 For all $k \geq 1$, one has
 \[
 \alpha_k \geq \beta_k \geq \frac{1}{2} - \frac{1}{2k}.
@@ -61,7 +70,9 @@ For all $k \geq 1$, one has
 \end{proof}
 
 It is conjectured that this lower bound on $\alpha_k$ and $\beta_k$ is in fact an equality \cite[p.\ 320]{titchmarsh_theory_1986}. Amongst other consequences, this conjecture implies the Lindel\"of hypothesis \cite[Chapter XII]{titchmarsh_theory_1986}.
-\begin{conjecture}[Generalised Dirichlet divisor problem conjecture]
+\begin{conjecture}[Generalised Dirichlet divisor problem conjecture]\label{divisor-conj}\uses{divisor-def}
+\lean{Expdb.DivisorProblemConjecture}
+\leanok
 For all $k \geq 1$, one has
 \[
 \alpha_k = \beta_k = \frac{1}{2} - \frac{1}{2k}.
@@ -74,7 +85,9 @@ The remainder of this chapter focuses on upper bounds on $\alpha_k$ and $\beta_k
 
 Currently the sharpest known upper bound on $\alpha_2$ is:
 
-\begin{theorem}\label{divisor-2-bound}\cite[Theorem 1.2]{li_yang_gauss_2024}\uses{divisor-def} One has $\alpha_2 \leq \alpha^* = 0.314483\ldots$, where $\alpha^*$ is the solution to the equation
+\begin{theorem}\label{divisor-2-bound}\cite[Theorem 1.2]{li_yang_gauss_2024}\uses{divisor-def}
+\lean{Expdb.liYangAlpha, Expdb.liYangAlpha_mem_Icc, Expdb.liYangAlpha_eq, Expdb.DivisorAlpha2LiYangStatement, Expdb.divisorAlpha2TableRationalBounds, Expdb.DivisorAlpha2HistoricalTableStatement, Expdb.divisorAlpha2HistoricalTable_of_liYang}
+One has $\alpha_2 \leq \alpha^* = 0.314483\ldots$, where $\alpha^*$ is the solution to the equation
 \[
 \frac{8}{25}\alpha - \frac{(\sqrt{2(1+14\alpha)} - 5\sqrt{-1+8\alpha})^2}{200} + \frac{51}{200} = \alpha
 \]
@@ -123,7 +136,9 @@ on the interval $\alpha \in [0.3, 0.35]$.
 
 Currently, the sharpest known bound on $\alpha_3$ is:
 
-\begin{theorem}\label{divisor-kolesnik}\cite{kolesnik}\uses{divisor-def} One has $\alpha_3 \leq 43/96$.
+\begin{theorem}\label{divisor-kolesnik}\cite{kolesnik}\uses{divisor-def}
+\lean{Expdb.DivisorAlpha3KolesnikStatement, Expdb.divisorAlpha3TableBounds, Expdb.DivisorAlpha3HistoricalTableStatement, Expdb.divisorAlpha3HistoricalTable_of_kolesnik}
+One has $\alpha_3 \leq 43/96$.
 \end{theorem}
 
 \Cref{div-alpha3-table} records the historical progression of upper bounds on $\alpha_3$.
@@ -165,7 +180,9 @@ Currently, the sharpest known bound on $\alpha_3$ is:
 
 For larger $k$, estimates typically make use of the following relationship with zeta-moments.
 
-\begin{lemma}\label{mas}\uses{divisor-def,zeta-moment-def}  Let $k \geq 2$ be an integer. If $M(\sigma,k) = 1$ then $\alpha_k \leq \sigma$.
+\begin{lemma}\label{mas}\uses{divisor-def,zeta-moment-def}
+\lean{Expdb.DivisorFromZetaMomentStatement}
+Let $k \geq 2$ be an integer. If $M(\sigma,k) = 1$ then $\alpha_k \leq \sigma$.
 \end{lemma}
 
 \begin{proof}  See \cite[\S 13.3]{ivic}.
@@ -173,12 +190,14 @@ For larger $k$, estimates typically make use of the following relationship with 
 
 For completeness we record the historical progression in bounds for $\alpha_k$.
 \begin{lemma}[Piltz bound]\label{piltz-alpha}\uses{divisor-def}
+\lean{Expdb.DivisorPiltzBoundStatement}
 For $k \ge 2$, one has
 \[
 \alpha_k \le 1 - \frac{1}{k}.
 \]
 \end{lemma}
 \begin{lemma}[Voronoi, Landau bound]\label{voronoi-alpha}\uses{divisor-def}
+\lean{Expdb.DivisorVoronoiLandauBoundStatement, Expdb.divisorPiltzBound_of_voronoiLandau}
 For $k \ge 2$, one has
 \[
 \alpha_k \leq 1 - \frac{2}{k + 1}.
@@ -189,6 +208,7 @@ See Voronoi \cite{voronoi_sur_1903} for $k = 2$ and Landau \cite{landau_uber_191
 \end{proof}
 
 \begin{lemma}[Hardy--Littlewood bound for $k \ge 4$]\label{hl-alpha}\uses{divisor-def}
+\lean{Expdb.DivisorHardyLittlewoodBoundStatement}
 For $k \ge 4$, one has
 \[
 \alpha_k \leq 1 - \frac{3}{k + 2}.
@@ -198,7 +218,8 @@ For $k \ge 4$, one has
 See \cite{hardy_littlewood_approximate_1923}. The original proof relied on the assumption that $\mu(1/2) \le 1/6$ which was published later.
 \end{proof}
 
-\begin{lemma}[Tong bound for $4 \le k \le 11$]
+\begin{lemma}[Tong bound for $4 \le k \le 11$]\label{tong-alpha}\uses{divisor-def}
+\lean{Expdb.divisorTongBounds, Expdb.DivisorTongBoundStatement}
 One has
 \begin{alignat*}{4}
 \alpha_4 &\le 1/2,\qquad &&\alpha_5 \le 4/7,\qquad &&\alpha_6 \le 5/8,\qquad &&\alpha_7 \le 71/107\\
@@ -209,20 +230,26 @@ One has
 See Tong \cite{Tong_divisor}.
 \end{proof}
 
-\begin{theorem}\cite{heathbrown_mean_1981} For $4 \le k \le 8$, one has
+\begin{theorem}\label{hb-alpha-4-8}\cite{heathbrown_mean_1981}\uses{divisor-def}
+\lean{Expdb.DivisorHeathBrown1981BoundStatement}
+For $4 \le k \le 8$, one has
 \[
 \alpha_k \leq \frac{3k-4}{4k}.
 \]
 \end{theorem}
 
-\begin{theorem}[Ivi\'c--Ouellet bound for large $k$]\cite{ivic_ouellet_1989} One has
+\begin{theorem}[Ivi\'c--Ouellet bound for large $k$]\label{ivic-ouellet-alpha}\cite{ivic_ouellet_1989}\uses{divisor-def}
+\lean{Expdb.divisorIvicOuelletBounds, Expdb.DivisorIvicOuelletBoundStatement}
+One has
 \begin{align*}
 \alpha_{10} \le 27/40,\qquad \alpha_{11} &\le 0.6957,\qquad \alpha_{12} \le 0.7130,\qquad \alpha_{13} \le 0.7306,\\
 \alpha_{14} \le 0.7461,\qquad \alpha_{15} &\le 0.75851,\qquad \alpha_{16} \le 0.7691,\qquad \alpha_{17} \le 0.7785,\\
 \alpha_{18} \le 0.7868,\qquad \alpha_{19} &\le 0.7942,\qquad \alpha_{20} \le 0.8009.
 \end{align*}
 \end{theorem}
-\begin{theorem}\cite[Theorem 13.12]{ivic}\uses{mas}  One can bound $\alpha_k$ by
+\begin{theorem}\label{ivic-13-12-alpha}\cite[Theorem 13.12]{ivic}\uses{mas}
+\lean{Expdb.divisorIvicPiecewiseBound, Expdb.DivisorIvicTheorem1312Statement}
+One can bound $\alpha_k$ by
     \begin{align*}
         (3k-4)/4k & \hbox{ for } 4 \leq k \leq 8 \\
         35/54 & \hbox{ for } k = 9 \\
@@ -236,6 +263,7 @@ See Tong \cite{Tong_divisor}.
 \end{theorem}
 
 \begin{lemma}[Heath-Brown bound for large $k$]\label{hb-alpha-large}\uses{divisor-def}
+\lean{Expdb.DivisorHeathBrownLargeKStatement}
 For any $k \ge 2$, one has
 \[
 \alpha_k \le 1 - 0.849k^{-2/3}.
@@ -245,14 +273,18 @@ For any $k \ge 2$, one has
 See Heath-Brown \cite{heathbrown_new_2017}.
 \end{proof}
 
-\begin{theorem}[\cite{bellotti_generalised_2023}]For integer $k \ge 30$, one has
+\begin{theorem}[\cite{bellotti_generalised_2023}]\label{bellotti-alpha-large}\uses{divisor-def}
+\lean{Expdb.DivisorBellotti2023Statement}
+For integer $k \ge 30$, one has
 \[
 \alpha_k \leq 1 - 1.421(k - 1.18)^{-2/3}.
 \]
 Moreover, $\alpha_k \leq 1 - 1.889k^{-2/3}$ for sufficiently large $k$.
 \end{theorem}
 
-\begin{theorem}[Trudgian--Yang bound for large $k$][\cite{trudgian-yang}, Theorem 2.9]One has
+\begin{theorem}[Trudgian--Yang bound for large $k$][\cite{trudgian-yang}, Theorem 2.9]\label{ty-alpha-large}\uses{divisor-def}
+\lean{Expdb.divisorTrudgianYangBounds, Expdb.DivisorTrudgianYangBoundStatement}
+One has
 \begin{align*}
 \alpha_{9} \le 0.64720,\qquad \alpha_{10} \le 0.67173,\qquad \alpha_{11} &\le 0.69156,\qquad \alpha_{12} \le 0.70818,\\
 \alpha_{13} \le 0.72350, \qquad \alpha_{14} \le 0.73696,\qquad \alpha_{15} &\le 0.74886,\qquad \alpha_{16} \le 0.75952,\\
@@ -261,7 +293,9 @@ Moreover, $\alpha_k \leq 1 - 1.889k^{-2/3}$ for sufficiently large $k$.
 \end{align*}
 \end{theorem}
 
-\begin{theorem}[Li bound for large $k$][\cite{li_Dirichlet_2025}, Theorem 2]One has
+\begin{theorem}[Li bound for large $k$][\cite{li_Dirichlet_2025}, Theorem 2]\label{li-alpha-large}\uses{divisor-def}
+\lean{Expdb.divisorLi2025Bounds, Expdb.DivisorLi2025BoundStatement, Expdb.divisorIvicOuellet_of_li2025}
+One has
 \begin{align*}
 \alpha_{9} \le 0.638889,\qquad \alpha_{10} \le 0.663329,\qquad \alpha_{11} &\le 0.684349,\qquad \alpha_{12} \le 0.701768,\\
 \alpha_{13} \le 0.717523, \qquad \alpha_{14} \le 0.731898,\qquad \alpha_{15} &\le 0.744898,\qquad \alpha_{16} \le 0.75638,\\

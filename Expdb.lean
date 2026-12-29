@@ -31,6 +31,11 @@ public import Expdb.Mathlib.IteratedDeriv
 public import Expdb.Mathlib.PartialSummation
 public import Expdb.Mathlib.InverseFunction
 public import Expdb.Mathlib.QuadraticNormalization
+public import Expdb.GaussCircle.GaussCircle
+public import Expdb.GaussCircle.GaussCircleLiterature
+public import Expdb.PythagoreanTriples.PythagoreanTriples
+public import Expdb.DivisorSum.DivisorSum
+public import Expdb.DivisorSum.DivisorSumLiterature
 
 /-!
 # Exponent database

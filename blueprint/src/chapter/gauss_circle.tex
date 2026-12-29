@@ -18,7 +18,9 @@ S_k(R) \sim \operatorname{Vol}(B_k(R)) = \frac{\pi^{k/2}}{\Gamma(k/2 + 1)}R^k.
 \]
 The generalized Gauss circle problem concerns estimating the error term in this approximation.
 
-\begin{definition}
+\begin{definition}\label{gauss-circle-def}
+\lean{Expdb.sumOfSquaresCount, Expdb.gaussLatticeCount, Expdb.gaussLatticeCount_eq_sum_sumOfSquaresCount, Expdb.gaussBallVolume, Expdb.gaussBallVolume_two, Expdb.gaussBallVolume_four, Expdb.gaussErrorTerm, Expdb.IsGaussCircleBound, Expdb.isGaussCircleBound_iff_nonAsymptotic, Expdb.isGaussCircleBound_iff_sqRadius, Expdb.gaussCircleExponent, Expdb.GaussLatticeAsymptoticStatement}
+\leanok
 For fixed integer $k \ge 2$, define $\theta^{\operatorname{Gauss}}_{k}$ as the least (fixed) exponent for which
 \[
 S_k(R) - \operatorname{Vol}(B_k(R)) \ll R^{\theta^{\operatorname{Gauss}}_{k} + o(1)}.
@@ -44,7 +46,9 @@ S_k(R) - \operatorname{Vol}(B_k(R)) \ll R^{\theta^{\operatorname{Gauss}}_{k} + o
 
 It is conjectured that
 
-\begin{conjecture}\label{gauss-circle-conj}
+\begin{conjecture}\label{gauss-circle-conj}\uses{gauss-circle-def}
+\lean{Expdb.GaussCircleConjecture}
+\leanok
 One has
 \[
 \theta^{\operatorname{Gauss}}_{k} = \begin{cases}
@@ -59,20 +63,23 @@ k - 2,& k \ge 3.
 
 Conjecture \ref{gauss-circle-conj} is known to hold for $k \ge 4$, i.e.
 
-\begin{theorem}
+\begin{theorem}\label{gauss-circle-ge-4}\uses{gauss-circle-def}
+\lean{Expdb.GaussCircleDimGeFourStatement, Expdb.sub_two_le_gaussCircleExponent}
 For integer $k \ge 4$, one has $\theta^{\operatorname{Gauss}}_{k} = k - 2$.
 \end{theorem}
 
 The remaining open cases are $k = 2, 3$. For such cases the following lower-bounds on $\theta^{\operatorname{Gauss}}_{k}$ are known:
 
-\begin{theorem}\label{gauss-circle-lower-23}
+\begin{theorem}\label{gauss-circle-lower-23}\uses{gauss-circle-def}
+\lean{Expdb.GaussCircleLowerBounds23Statement, Expdb.one_le_gaussCircleExponent_three}
 One has $\theta^{\operatorname{Gauss}}_{2} \ge 1/2$ and $\theta^{\operatorname{Gauss}}_{3} \ge 1$.
 \end{theorem}
 
 In light of Conjecture \ref{gauss-circle-conj} and \Cref{gauss-circle-lower-23}, in the rest of this section we shall focus on upper bounds on $\theta^{\operatorname{Gauss}}_{k}$ for $k = 2, 3$.
 
 The case $k = 2$ is known classically as Gauss's circle problem. The following bound is given in the preprint of Cen, Gao, Zhang and Zhang:
-\begin{theorem}[Cen--Gao--Zhang--Zhang (2026) \cite{cen_gao_zhang_zhang_gauss_2026}]\label{gauss-circle-cgzz-2026}
+\begin{theorem}[Cen--Gao--Zhang--Zhang (2026) \cite{cen_gao_zhang_zhang_gauss_2026}]\label{gauss-circle-cgzz-2026}\uses{gauss-circle-def}
+\lean{Expdb.GaussCircleCGZZ2026Statement, Expdb.cgzz_sqRadius_below_huxley_barrier, Expdb.gaussCircleTable2RationalBounds, Expdb.GaussCircleHistoricalTable2Statement, Expdb.gaussCircleHistoricalTable2_of_cgzz}
 One has
 \[
 \theta_2^{\operatorname{Gauss}} \le \frac{209}{335} = 0.6238805970\ldots.
@@ -82,7 +89,8 @@ One has
 The manuscript \cite[Theorem 1.1]{cen_gao_zhang_zhang_gauss_2026} uses the squared-radius variable $X=R^2$ and proves that the error term $\#\{(a,b) \in \mathbb{Z}^2: a^2+b^2 \le X\} - \pi X$ is $O_\varepsilon(X^{209/670+\varepsilon})$ for every $\varepsilon>0$, uniformly for real $X \ge 4$. Substituting $X=R^2$ and rescaling $\varepsilon$ gives the radius exponent $209/335$ used here. Note that $\frac{209}{670} = \frac{5}{16} - \frac{3}{5360}$, so this goes below the threshold $5/16$ (in the $X$ normalization) suggested by Huxley as a possible limit of the Bombieri--Iwaniec method. The argument combines an amplitude-dependent estimate of Guth--Maldague with the Robert--Sargos and Watt spacing estimates and the Vinogradov mean value theorem.
 
 Hu obtained the following earlier bound in a preprint:
-\begin{theorem}[Hu (2026) \cite{hu_first_spacing_2026}]\label{gauss-circle-hu-2026}
+\begin{theorem}[Hu (2026) \cite{hu_first_spacing_2026}]\label{gauss-circle-hu-2026}\uses{gauss-circle-def}
+\lean{Expdb.GaussCircleHu2026Statement}
 One has
 \[
 \theta_2^{\operatorname{Gauss}} \le \frac{573}{914} = 0.6269146608\ldots.
@@ -92,7 +100,8 @@ One has
 The manuscript uses the squared-radius variable $X=R^2$ and proves an error bound $O_\varepsilon(X^{573/1828+\varepsilon})$ for every $\varepsilon>0$. Substituting $X=R^2$ and rescaling $\varepsilon$ gives the radius exponent $573/914$ used here. An accompanying \href{https://github.com/hxypqr/gauss-circle-divisor-energy/tree/2e2cc1aa2ae937bf7822889fc73b364444aa61b3}{Lean formalization} proves the deduction from explicitly stated external inputs; those inputs remain hypotheses of its final theorem.
 
 Li--Yang obtained the following earlier bound:
-\begin{theorem}[Li--Yang (2023) \cite{li_yang_gauss_2024}]
+\begin{theorem}[Li--Yang (2023) \cite{li_yang_gauss_2024}]\label{gauss-circle-li-yang-2023}\uses{gauss-circle-def}
+\lean{Expdb.liYangResidual, Expdb.liYangAlpha, Expdb.liYangAlpha_mem_Icc, Expdb.liYangAlpha_eq, Expdb.GaussCircleLiYang2023Statement, Expdb.gaussCircle_recent_bounds_strict_order}
 One has $\theta_2^{\operatorname{Gauss}} \le 2\alpha$, where $\alpha = 0.31448\ldots$ is the solution to the equation
 \[
 \frac{8}{25}\alpha - \frac{(\sqrt{2(1+14\alpha)} - 5\sqrt{-1+8\alpha})^2}{200} + \frac{51}{200} = \alpha
@@ -155,7 +164,8 @@ The historical progression of upper bounds on $\theta_2^{\operatorname{Gauss}}$ 
 \end{figure}
 
 The case $k = 3$ is known as the Gauss sphere problem. The following bound is given in the preprint of Bellotti and Kerr:
-\begin{theorem}[Bellotti--Kerr (2026) \cite{bellotti_kerr_sphere_2026}]\label{gauss-sphere-bellotti-kerr-2026}
+\begin{theorem}[Bellotti--Kerr (2026) \cite{bellotti_kerr_sphere_2026}]\label{gauss-sphere-bellotti-kerr-2026}\uses{gauss-circle-def}
+\lean{Expdb.GaussSphereBellottiKerr2026Statement, Expdb.gaussSphereTable3Bounds, Expdb.GaussSphereHistoricalTable3Statement, Expdb.gaussSphereHistoricalTable3_of_bellottiKerr}
 One has
 \[
 \theta_3^{\operatorname{Gauss}} \le \frac{55}{42} = 1.3095238095\ldots.
