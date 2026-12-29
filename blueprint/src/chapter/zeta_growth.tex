@@ -1,6 +1,9 @@
 \chapter{Growth exponents for the Riemann zeta function}\label{zeta-growth-chapter}
 
-\begin{definition}[Growth rate of zeta]\label{zeta-grow-def}  For any fixed $\sigma \in \R$, let $\mu(\sigma)$ denote the least possible (fixed) exponent for which one has the bound
+\begin{definition}[Growth rate of zeta]\label{zeta-grow-def}
+\lean{Expdb.IsZetaGrowthBound, Expdb.zetaGrowthBounds, Expdb.zetaGrowthExponent, Expdb.isClosed_zetaGrowthBounds, Expdb.IsZetaGrowthBoundNonAsymptotic, Expdb.isZetaGrowthBound_iff_nonAsymptotic, Expdb.isZetaGrowthBoundNonAsymptotic_iff_log_div_log}
+\leanok
+For any fixed $\sigma \in \R$, let $\mu(\sigma)$ denote the least possible (fixed) exponent for which one has the bound
     $$ |\zeta(\sigma+it)| \ll |t|^{\mu(\sigma)+o(1)}$$
     for all unbounded $t$.
 \end{definition}
@@ -14,16 +17,18 @@ $$ \mu(\sigma) = \limsup_{|t| \to \infty} \frac{\log |\zeta(\sigma+it)|}{\log|t|
 \code{Bound_mu}
 
 \begin{lemma}[Trivial bound]\label{zeta-grow-triv}\uses{zeta-grow-def}
+\lean{Expdb.zetaGrowthExponent_of_one_lt, Expdb.zetaGrowthExponent_eq_zero_of_one_le}
     One has $\mu(\sigma)=0$ for all $\sigma \geq 1$.
 \end{lemma}
 
 \python{bound_mu}
 \code{apply_trivial_mu_bound()}
 
-\begin{proof}  Immediate from the absolute convergence of the Dirichlet series for both $\zeta(s)$ and $1/\zeta(s)$; see e.g., \cite[Theorem 1.9]{ivic}.
+\begin{proof}\uses{zeta-convex}\leanok  Immediate from the absolute convergence of the Dirichlet series for both $\zeta(s)$ and $1/\zeta(s)$ for $\sigma > 1$, extending to $\sigma = 1$ by convexity; see e.g., \cite[Theorem 1.9]{ivic}.
 \end{proof}
 
 \begin{lemma}[Convexity]\label{zeta-convex}\uses{zeta-grow-def}
+\lean{Expdb.ZetaConvexityStatement}
 $\mu$ is convex.
 \end{lemma}
 
@@ -34,7 +39,8 @@ $\mu$ is convex.
 \end{proof}
 
 \begin{lemma}[Functional equation]\label{zeta-functional}\uses{zeta-grow-def}
-    One has $\mu(1-\sigma) = \mu(\sigma) + \sigma - 1/2$ for all $0 \leq \sigma \leq 1/2$.
+\lean{Expdb.ZetaFunctionalEquationStatement, Expdb.zetaGrowthExponent_one_sub_of_mem_Icc}
+    One has $\mu(1-\sigma) = \mu(\sigma) + \sigma - 1/2$ for all $0 \leq \sigma \leq 1/2$ (and indeed for all $\sigma \in \R$).
 \end{lemma}
 
 \python{bound_mu}
@@ -44,27 +50,32 @@ $\mu$ is convex.
 \end{proof}
 
 \begin{lemma}[Left of critical strip]\label{zeta-left}\uses{zeta-grow-def}
+\lean{Expdb.zetaGrowthExponent_of_nonpos}
     One has $\mu(\sigma)=1/2-\sigma$ for $\sigma \leq 0$.
 \end{lemma}
 
 \python{bound_mu}
 \code{apply_trivial_mu_bound()}
 
-\begin{proof}\uses{zeta-grow-triv, zeta-functional}  Immediate from Lemmas \ref{zeta-grow-triv}, \ref{zeta-functional}.
+\begin{proof}\uses{zeta-grow-triv, zeta-functional}\leanok  Immediate from Lemmas \ref{zeta-grow-triv}, \ref{zeta-functional}.
 \end{proof}
 
-\begin{lemma}[Convexity bounds]\label{zeta-convexity}\uses{zeta-grow-def}  One has $\max(0, 1/2-\sigma) \leq \mu(\sigma) \leq (1-\sigma)/2$ for $0 \leq \sigma \leq 1$.
+\begin{lemma}[Convexity bounds]\label{zeta-convexity}\uses{zeta-grow-def}
+\lean{Expdb.zetaGrowthExponent_convexity_bounds, Expdb.zetaGrowthExponent_nonneg, Expdb.max_le_zetaGrowthExponent}
+One has $\max(0, 1/2-\sigma) \leq \mu(\sigma) \leq (1-\sigma)/2$ for $0 \leq \sigma \leq 1$.
 \end{lemma}
 
 \python{bound_mu}
 \code{apply_trivial_mu_bound()}
 
-\begin{proof}\uses{zeta-grow-triv, zeta-convex, zeta-left}  Immediate from Lemma \ref{zeta-grow-triv}, Lemma \ref{zeta-left}, and Lemma \ref{zeta-convexity}.
+\begin{proof}\uses{zeta-grow-triv, zeta-convex, zeta-left}\leanok  Immediate from Lemma \ref{zeta-grow-triv}, Lemma \ref{zeta-left}, and Lemma \ref{zeta-convex}.
 \end{proof}
 
 \section{Connection with exponent pairs and dual exponent pairs}
 
-\begin{lemma}[Connection with dual exponent pairs]\label{mu-beta}\label{zeta-grow-def, beta-def}  For any $1/2 \leq \sigma \leq 1$, one has
+\begin{lemma}[Connection with dual exponent pairs]\label{mu-beta}\uses{zeta-grow-def, beta-def}
+\lean{Expdb.ZetaBetaConnectionStatement}
+For any $1/2 \leq \sigma \leq 1$, one has
     $$ \mu(\sigma) \leq \sup_{0 \leq \alpha \leq 1/2} \beta(\alpha) - \alpha \sigma.$$
 \end{lemma}
 
@@ -91,29 +102,38 @@ We remark that this inequality is morally an equality (indeed, it would be if on
 
 The following form of Lemma \ref{mu-beta} is convenient for applications:
 
-\begin{corollary}[Exponent pairs and $\mu$]\label{exp-pair-mu}\uses{exp-pair-def, zeta-grow-def} If $(k,\ell)$ is an exponent pair, then
+\begin{corollary}[Exponent pairs and $\mu$]\label{exp-pair-mu}\uses{exp-pair-def, zeta-grow-def}
+\lean{Expdb.zetaGrowthExponent_le_of_isExponentPair_of_half_le, Expdb.zetaGrowthExponent_le_of_isExponentPair}
+If $(k,\ell)$ is an exponent pair, then
 $$ \mu(\ell-k) \leq k.$$
 \end{corollary}
 
 \python{bound_mu}
 \code{exponent_pair_to_mu_bound(exp_pair)}
 
-\begin{proof}\uses{mu-beta, beta-duality}  Immediate from Lemma \ref{mu-beta} and Lemma \ref{beta-duality}.  See also \cite[(7.57)]{ivic}.
+\begin{proof}\uses{mu-beta, beta-duality, vdc-b, zeta-functional}\leanok  Immediate from Lemma \ref{mu-beta} and Lemma \ref{beta-duality} (together with Proposition \ref{vdc-b} and Lemma \ref{zeta-functional} when $\ell - k < 1/2$).  See also \cite[(7.57)]{ivic}.
 \end{proof}
 
-\begin{conjecture}[Lindel\"of hypothesis]\label{LH}\uses{zeta-grow-def} One has $\mu(1/2)=0$.
+\begin{conjecture}[Lindel\"of hypothesis]\label{LH}\uses{zeta-grow-def}
+\lean{Expdb.LindelofHypothesis}
+\leanok
+One has $\mu(1/2)=0$.
 \end{conjecture}
 
 \python{bound_mu}
 \code{bound_mu_Lindelof()}
 
-\begin{lemma}\label{exp-pair_implies_lindelof}\uses{exp-pair-conj, LH}  The exponent pair conjecture implies the Lindel\"of hypothesis.
+\begin{lemma}\label{exp-pair_implies_lindelof}\uses{exp-pair-conj, LH}
+\lean{Expdb.lindelofHypothesis_of_exponentPairConjecture}
+The exponent pair conjecture implies the Lindel\"of hypothesis.
 \end{lemma}
 
-\begin{proof}\uses{exp-pair-mu} Immediate from Corollary \ref{exp-pair-mu}.
+\begin{proof}\uses{exp-pair-mu, zeta-convexity}\leanok Immediate from Corollary \ref{exp-pair-mu}.
 \end{proof}
 
-\begin{proposition}[Conjectured value of $\mu$]\label{mu-conj}\uses{zeta-grow-def, LH}  We have the lower bound
+\begin{proposition}[Conjectured value of $\mu$]\label{mu-conj}\uses{zeta-grow-def, LH}
+\lean{Expdb.max_le_zetaGrowthExponent, Expdb.zetaGrowthExponent_eq_max_iff_lindelofHypothesis}
+We have the lower bound
 \begin{equation}\label{muh}
     \mu(\sigma) \geq \max\left(0, \frac{1}{2}-\sigma\right)
 \end{equation}
@@ -122,16 +142,16 @@ for all $\sigma \in \R$, and equality holds everywhere in \eqref{muh} if and onl
 
 We remark that this proposition explains why there are no further lower bounds on $\mu$ in the literature beyond \eqref{muh}; all the remaining known results revolve around upper bounds.
 
-\begin{proof}\uses{zeta-grow-triv, zeta-left, zeta-convexity}  Clearly equality in \eqref{muh} implies the Lindel\"of hypothesis, while from the trivial bounds in Propositions \ref{zeta-grow-triv}, \ref{zeta-left} and convexity (Lemma \ref{zeta-convexity}) one we see that the Lindel\"of hypothesis implies the upper bound
+\begin{proof}\uses{zeta-grow-triv, zeta-left, zeta-convexity}\leanok  Clearly equality in \eqref{muh} implies the Lindel\"of hypothesis, while from the trivial bounds in Propositions \ref{zeta-grow-triv}, \ref{zeta-left} and convexity (Lemma \ref{zeta-convexity}) one we see that the Lindel\"of hypothesis implies the upper bound
 $$     \mu(\sigma) \leq \max\left(0, \frac{1}{2}-\sigma\right)$$
-for all $\sigma$.  So it suffices to establish the lower bound unconditionally.  By the functional equation (Proposition \ref{zeta-functional}) it suffices to do this for $\sigma \geq 1/2$; in fact by convexity it suffices to establish the claim when $1/2 < \sigma < 1$.  In this regime, the $L^2$ mean value theorem (see \cite[Theorem 1.11]{ivic}) gives
-$$ \int_0^T |\zeta(\sigma+it)|^2\ dt \asymp T$$
-for large $T$, giving the claim.
+for all $\sigma$.  The unconditional lower bound also follows directly from convexity together with $\mu(\sigma) = 0$ for $\sigma \geq 1$ and $\mu(\sigma) = 1/2 - \sigma$ for $\sigma \leq 0$ (or via the $L^2$ mean value theorem \cite[Theorem 1.11]{ivic}).
 \end{proof}
 
 \section{Known bounds on \texorpdfstring{$\mu$}{mu}}
 
-\begin{theorem}[Historical bounds]\label{mu-hist}\uses{zeta-grow-def}  The upper bounds on $\mu(\sigma)$ given by Table \ref{mu-table} are known.
+\begin{theorem}[Historical bounds]\label{mu-hist}\uses{zeta-grow-def}
+\lean{Expdb.ZetaHistoricalMuBoundsStatement, Expdb.zetaGrowthExponent_half_le_hardyLittlewood_1923, Expdb.zetaGrowthExponent_half_le_lineSymmetry, Expdb.zetaGrowthExponent_half_le_walfisz_to_kolesnik, Expdb.zetaGrowthExponent_le_huxley_1996_derived, Expdb.zetaGrowthExponent_le_sargos_2003_first_derived, Expdb.zetaGrowthExponent_le_sargos_2003_second_derived, Expdb.zetaGrowthExponent_le_lelechenko_2014_derived, Expdb.zetaGrowthExponent_le_heathBrown_2017_derived, Expdb.zetaGrowthExponent_le_heathBrown_2020_derived}
+The upper bounds on $\mu(\sigma)$ given by Table \ref{mu-table} are known.
 \end{theorem}
 
 \begin{table}[ht]
@@ -240,6 +260,7 @@ authors are not reproduced here.
 Some additional bounds are recorded in \cite{trudgian-yang} by combining various exponential sum estimates.
 
 \begin{theorem}\label{mu_est_thm}\cite[Theorems 2.4-2.6]{trudgian-yang}\uses{zeta-grow-def}
+\lean{Expdb.trudgianYangMuTable, Expdb.TrudgianYangMuEstimateStatement, Expdb.bestMuTable, Expdb.bestMuTable_allValid, Expdb.zetaGrowthExponent_le_bestMu_secant}
     We have
     \[
     \mu(\sigma) \le \begin{cases}
@@ -269,12 +290,13 @@ Derived in \texttt{derived.py} as: \texttt{derive\_all\_literature\_mu\_bounds()
 
 Additionally, the series of exponent pairs in \Cref{heath-brown_exp_pair_2017} imply the following bounds on $\mu(\sigma)$ close to $\sigma = 1$.
 \begin{theorem}[Heath-Brown \cite{heathbrown_new_2017} $\mu$ bounds]\label{hb_mu_bounds}\uses{exp-pair-def, exp-pair-mu, heath-brown_exp_pair_2017}
+\lean{Expdb.heathBrownMuAbscissa, Expdb.heathBrownMuValue, Expdb.zetaGrowthExponent_le_heathBrown_2017_seq, Expdb.heathBrownMuAbscissa_lt_succ}
 For any integer $k \ge 3$, one has
 \[
 \mu\left(1 - \frac{3 k^2 - 3 k + 2}{k(k - 1)^2(k + 2)}\right)\le \frac{2}{(k - 1)^2(k + 2)}.
 \]
 \end{theorem}
-\begin{proof}
+\begin{proof}\leanok
 Follows from substituting \Cref{heath-brown_exp_pair_2017} into \eqref{exp-pair-mu}.
 \end{proof}
 
@@ -329,7 +351,9 @@ Derived in \texttt{derived.py} as: \texttt{compute\_best\_mu\_bound()}.
 
 It is well known that the Riemann hypothesis implies the Lindel\"of hypothesis.  Here is a sharper version, essentially due to Backlund \cite{backlund}:
 
-\begin{lemma}[Growth exponent and zeroes]  Let $1/2 \leq \sigma_0 < 1$ be fixed.  Then the assertion $\mu(\sigma_0)=0$ is equivalent to the assertion that for any fixed $\varepsilon>0$ and unbounded $T>0$, the number of zeroes $\sigma+it$ of the zeta function with $\sigma \geq \sigma_0+\varepsilon$ and $T \leq t \leq T+1$ is $o(\log T)$.
+\begin{lemma}[Growth exponent and zeroes]\label{backlund-zeroes}\uses{zeta-grow-def}
+\lean{Expdb.zetaZeroBox, Expdb.BacklundZeroEquivalenceStatement}
+Let $1/2 \leq \sigma_0 < 1$ be fixed.  Then the assertion $\mu(\sigma_0)=0$ is equivalent to the assertion that for any fixed $\varepsilon>0$ and unbounded $T>0$, the number of zeroes $\sigma+it$ of the zeta function with $\sigma \geq \sigma_0+\varepsilon$ and $T \leq t \leq T+1$ is $o(\log T)$.
 \end{lemma}
 
 \begin{proof} This is a routine adaptation of Theorem 2 of \url{https://terrytao.wordpress.com/2015/03/01}.
