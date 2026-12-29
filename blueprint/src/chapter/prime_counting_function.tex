@@ -3,7 +3,9 @@
 
 Let $\Lambda(n)$ denote the von Mangoldt function, i.e. $\Lambda(n) = \log p$ if $n = p^m$ where p is prime and $m$ is a positive integer, and $\Lambda(n) = 0$ otherwise.
 
-\begin{definition}
+\begin{definition}\label{chebyshev-def}
+\lean{Expdb.vonMangoldtFun, Expdb.vonMangoldtFun_prime_pow, Expdb.chebyshevPsi, Expdb.chebyshevTheta, Expdb.primeCountingReal, Expdb.chebyshevTheta_le_chebyshevPsi, Expdb.chebyshevTheta_le_primeCountingReal_mul_log}
+\leanok
 For all $x \ge 1$ define the Chebyshev prime counting functions $\psi(x)$, $\theta(x)$ and $\pi(x)$ as
 \[
 \psi(x) := \sum_{n \le x}\Lambda(n),\qquad \theta(x) := \sum_{p \le x}\log p,\qquad \pi(x) := \sum_{p \le x}1
@@ -13,7 +15,8 @@ where the first sum is over positive integers $n$ and the last two sums are over
 
 These functions, particularly $\pi(x)$, are central to number theory because they measure the distribution of prime numbers among the integers. A well-known result is the prime number theorem.
 
-\begin{theorem}[Prime number theorem]
+\begin{theorem}[Prime number theorem]\label{pnt-thm}\uses{chebyshev-def}
+\lean{Expdb.logarithmicIntegral, Expdb.isEquivalent_logarithmicIntegral, Expdb.primeCountingReal_isEquivalent_iff_li, Expdb.PrimeNumberTheoremStatement, Expdb.primeNumberTheorem_of_x_div_log}
 As $x \to \infty$,
 \[
 \pi(x) \sim \frac{x}{\log x} \sim \operatorname{li}(x) := \int_2^{x}\frac{dt}{\log t}.
@@ -22,7 +25,8 @@ As $x \to \infty$,
 
 The following are equivalent formulations of the prime number theorem.
 
-\begin{theorem}[Prime number theorem, alternative formulations]
+\begin{theorem}[Prime number theorem, alternative formulations]\label{pnt-alt-thm}\uses{chebyshev-def}
+\lean{Expdb.PrimeNumberTheoremChebyshevStatement}
 As $x \to \infty$, one has $\psi(x) \sim x$ and $\theta(x) \sim x$.
 \end{theorem}
 
@@ -33,7 +37,8 @@ In addition to their asymptotic behaviour, various bounds on the deviation from 
 \]
 where $\rho$ runs through all non-trivial zeroes of $\zeta(s)$.
 
-\begin{theorem}[Korobov--Vinogradov estimate]
+\begin{theorem}[Korobov--Vinogradov estimate]\label{korobov-vinogradov-pnt}\uses{chebyshev-def}
+\lean{Expdb.korobovVinogradovWeight, Expdb.KorobovVinogradovPntStatement, Expdb.PrimeErrorHistoricalTableStatement}
 There exists a positive constant $A$, such that
 \begin{align*}
 \psi(x) - x, \; \theta(x) - x, \; \pi(x) - \operatorname{li}(x) \ll x\exp\left(-A\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\right).
@@ -65,7 +70,8 @@ There exists a positive constant $A$, such that
 \end{table}
 
 Under the Riemann hypothesis, stronger error bounds are known.
-\begin{theorem}[\cite{koch_sur_1901}]
+\begin{theorem}[\cite{koch_sur_1901}]\label{koch-rh-pnt}\uses{chebyshev-def, rh}
+\lean{Expdb.KochRhPntStatement}
 If the Riemann hypothesis is true, then
 \[
 \psi(x) - x,\; \theta(x) - x \ll x^{1/2}(\log x)^2,\qquad \pi(x) - \operatorname{li}(x) \ll x^{1/2}\log x.
@@ -73,7 +79,8 @@ If the Riemann hypothesis is true, then
 \end{theorem}
 
 Slightly sharper estimates are possible if one assumes even stronger hypotheses.
-\begin{theorem}[Heath-Brown \cite{heathbrown_gaps_1982}]
+\begin{theorem}[Heath-Brown \cite{heathbrown_gaps_1982}]\label{hb-pair-corr-pnt}\uses{chebyshev-def, rh}
+\lean{Expdb.ZeroPairCorrelationSmallStatement, Expdb.HeathBrownPairCorrelationPntStatement}
 Assume that the Riemann hypothesis is true. Furthermore, assume that
 \[
 F_T(X) := \sum_{0 < \gamma_1, \gamma_2 \le T}\frac{e((\gamma_1 - \gamma_2)X)}{1 + (\gamma_1 - \gamma_2)^2/4} = o(T^2 (\log T)^2)
@@ -87,7 +94,8 @@ The same result was previously proved (assuming stronger hypotheses) by Gallaghe
 
 \section{Relation to zero free region of zeta}
 
-\begin{lemma}[Relation to zero free regions]\label{zero_free_to_pnt}\cite{ingham_distribution_1990}
+\begin{lemma}[Relation to zero free regions]\label{zero_free_to_pnt}\cite{ingham_distribution_1990}\uses{chebyshev-def, zeta-zero-free-def}
+\lean{Expdb.zeroFreeOmega, Expdb.sqrt_mul_log_le_zeroFreeOmega_classical, Expdb.vk_scale_le_zeroFreeOmega, Expdb.ZeroFreeToPntStatement, Expdb.classicalPntError_of_zeroFreeToPnt, Expdb.ZeroFreePntTableStatement}
 Suppose $\zeta(\sigma + it) \ne 0$ for $\sigma \ge 1 - \eta(t)$ where $\eta(t)$ is a positive and decreasing function. Then
 \[
 \psi(x) - x \ll x \exp\left(-A \omega(x) \right)\qquad (x \to \infty)
@@ -122,7 +130,9 @@ Applying \Cref{zero_free_to_pnt}, one obtains the error term estimates in the pr
 
 The following type of converse statement is also known.
 
-\begin{theorem}[\cite{turan_new_1984} Theorem 40.1] If for some $0 < \alpha \le 1$ one has
+\begin{theorem}[\cite{turan_new_1984} Theorem 40.1]\label{turan-converse-zfr}\uses{chebyshev-def, zeta-zero-free-def}
+\lean{Expdb.TuranConverseZeroFreeStatement}
+If for some $0 < \alpha \le 1$ one has
 \[
 \psi(x) - x \ll x \exp(-A(\log x)^{1/(1 + \alpha)})\qquad (x \to \infty)
 \]
@@ -137,14 +147,16 @@ Here $A$ denotes an absolute positive constant, not necessarily the same at each
 \section{Omega results}
 
 In the opposite direction, it is known that
-\begin{theorem}[Schmidt \cite{schmidt_uber_1903}]
+\begin{theorem}[Schmidt \cite{schmidt_uber_1903}]\label{schmidt-omega}\uses{chebyshev-def}
+\lean{Expdb.IsOmegaAtTop, Expdb.SchmidtOmegaStatement}
 As $x \to \infty$,
 \[
 \psi(x) = x + \Omega(x^{1/2}).
 \]
 \end{theorem}
 This can be improved slightly conditioned on the Riemann hypothesis.
-\begin{theorem}[Littlewood \cite{littlewood_sur_1914}]
+\begin{theorem}[Littlewood \cite{littlewood_sur_1914}]\label{littlewood-omega}\uses{chebyshev-def, rh}
+\lean{Expdb.LittlewoodOmegaStatement}
 If the Riemann hypothesis is true, then as $x \to \infty$,
 \[
 |\pi(x) - \operatorname{li}(x)| = \Omega\left(x^{1/2}\frac{\log\log\log x}{\log x}\right).
@@ -152,7 +164,8 @@ If the Riemann hypothesis is true, then as $x \to \infty$,
 \end{theorem}
 
 Furthermore it is also known that
-\begin{theorem}[Grosswald \cite{grosswald_sur_1965}]
+\begin{theorem}[Grosswald \cite{grosswald_sur_1965}]\label{grosswald-omega}\uses{chebyshev-def}
+\lean{Expdb.GrosswaldOmegaStatement}
 If
 \[
 \theta = \sup_{\rho: \zeta(\rho) = 0}\Re \rho > 1/2
