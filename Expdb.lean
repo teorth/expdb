@@ -7,6 +7,10 @@ module
 
 public import Expdb.Basic.AutomaticUniformity
 public import Expdb.Basic.PowerAsymptotics
+public import Expdb.BrunTitchmarsh.Constants
+public import Expdb.BrunTitchmarsh.Definitions
+public import Expdb.BrunTitchmarsh.Literature
+public import Expdb.BrunTitchmarsh.SelbergSieve
 public import Expdb.ExponentialSums.ExponentPairs
 public import Expdb.ExponentialSums.ExponentPairsNonAsymptotic
 public import Expdb.ExponentialSums.ExponentPairsDerived
