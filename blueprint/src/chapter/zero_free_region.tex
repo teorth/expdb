@@ -5,10 +5,15 @@ A zero of the Riemann zeta function is a complex number $\rho = \beta + i\gamma$
     \item There are a countably infinite number of ``non-trivial zeros lying inside the critical strip $0 < \Re z < 1$.
 \end{itemize}
 
-\begin{definition}[Zero free region of $\zeta(s)$]\label{zeta-zero-free-def}A zero-free region of the Riemann zeta function is a set $D \subset \mathbb{C}$ for which $\zeta(s) \ne 0$ for all $s \in D$.
+\begin{definition}[Zero free region of $\zeta(s)$]\label{zeta-zero-free-def}
+\lean{Expdb.IsZeroFreeRegion, Expdb.mem_of_isZeroFreeRegion}
+\leanok
+A zero-free region of the Riemann zeta function is a set $D \subset \mathbb{C}$ for which $\zeta(s) \ne 0$ for all $s \in D$.
 \end{definition}
 
-\begin{lemma}[Basic properties of zero free regions]\label{zero-free-basic-lem}
+\begin{lemma}[Basic properties of zero free regions]\label{zero-free-basic-lem}\uses{zeta-zero-free-def}
+\lean{Expdb.zeroFreeRegion_basic, Expdb.riemannZeta_ne_zero_sub_im, Expdb.riemannZeta_ne_zero_one_sub_re, Expdb.riemannZeta_ne_zero_of_one_lt_re}
+\leanok
 The following properties hold:
 \begin{enumerate}
     \item[(i)] (Symmetry about the real axis) If $\zeta(\sigma + it) \ne 0$ then $\zeta(\sigma - it) \ne 0$.
@@ -16,7 +21,7 @@ The following properties hold:
     \item[(iii)] (Non vanishing for $\Re s > 1$) If $\Re s > 1$ then $\zeta(s) \ne 0$.
 \end{enumerate}
 \end{lemma}
-\begin{proof}
+\begin{proof}\leanok
 Claim (i) follows directly from the property $\overline{\zeta(s)} = \zeta(\overline{s})$. Claim (ii) follows from the functional equation
 \[
 \zeta(s) = 2^s \pi^{s - 1}\sin(\pi s/2) \Gamma(1 -s)\zeta(1-s)
@@ -30,6 +35,8 @@ and claim (iii) follows from the Euler product formula
 A well-known conjecture regarding the non-trivial zeroes of $\zeta(s)$ is the Riemann hypothesis.
 
 \begin{conjecture}[Riemann hypothesis]\label{rh}
+\lean{Expdb.IsNontrivialZetaZero, Expdb.RiemannHypothesisStrip, Expdb.riemannHypothesisStrip_iff_riemannHypothesis}
+\leanok
 If $\rho$ is a non-trivial zero of the Riemann zeta function, then $\Re \rho = 1/2$.
 \end{conjecture}
 
@@ -41,17 +48,19 @@ D\subseteq \{z \in \mathbb{C}: \Re z > 1/2, \Im z > 0\}.
 The first non-trivial zero-free region was due to de la Vall\'ee Poussin \cite{de_la_vallee_poussin_recherches_1896} and Hadamard \cite{hadamard_distribution_1896}, who showed independently that:
 
 
-\begin{theorem}[Non-vanishing on the 1-line]
+\begin{theorem}[Non-vanishing on the 1-line]\label{zfr-one-line}\uses{zeta-zero-free-def}
+\lean{Expdb.riemannZeta_ne_zero_one_add_mul_I, Expdb.isZeroFreeRegion_one_le_re}
+\leanok
 One has $\zeta(1 + it) \ne 0$ for any real $t$.
 \end{theorem}
-\begin{proof}
+\begin{proof}\leanok
 For $\Re s > 1$, one has
 \[
 \Re \log \zeta(s) = \sum_{p}\sum_{m = 1}^{\infty}\frac{\cos (t \log p^m)}{mp^{m\sigma}}
 \]
 where the outer sum runs through all primes. Applying this formula at $s = \sigma, \sigma + it$ and $\sigma + 2it$ ($t \ne 0$), and since $3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$, one has
 \[
-3\Re \log \zeta(\sigma) + 4\Re \log \zeta(\sigma + it) + \Re\log \zeta(\sigma + 2it) = \sum_{p}\sum_{m = 1}^{\infty}\frac{3 + \cos (t \log p^m) + \cos (2t\log p^m)}{mp^{m\sigma}} \ge 0.
+3\Re \log \zeta(\sigma) + 4\Re \log \zeta(\sigma + it) + \Re\log \zeta(\sigma + 2it) = \sum_{p}\sum_{m = 1}^{\infty}\frac{3 + 4\cos (t \log p^m) + \cos (2t\log p^m)}{mp^{m\sigma}} \ge 0.
 \]
 It follows that $|\zeta(\sigma)^3 \zeta(\sigma + it)^4 \zeta(\sigma + 2it)| \ge 1$. Now as $\sigma \to 1$ from above (and $t$ remains fixed), one has
 \[
@@ -66,42 +75,45 @@ This was used to prove the prime number theorem $\pi(x) \sim x/\log x$ as $x \to
 
 Using estimates of $\zeta(\sigma + it)$ close to the line $\sigma = 1$, one can extend the zero free region slightly inside the critical strip.
 
-\begin{lemma}[Relation to growth exponents of zeta]\label{mu_to_zero_free}
-Suppose and $0 < g(t) \le 1 < f(t)$ are real-valued functions for $t \ge 0$, with $f(t)$ non-decreasing and tending to infinity with $t$, and $g(t)$ non-increasing. Suppose further that $e^{f(t)}/g(t) = o(f(t))$. If
+\begin{lemma}[Relation to growth exponents of zeta]\label{mu_to_zero_free}\uses{zeta-zero-free-def}
+\lean{Expdb.MuToZeroFreeStatement}
+Suppose $0 < g(t) \le 1 < f(t)$ are real-valued functions for $t \ge t_0 \ge 0$, with $f(t)$ non-decreasing and tending to infinity with $t$, and $g(t)$ non-increasing. Suppose further that $1/g(t) = o(f(t))$. If
 \[
-\zeta(\sigma + it) \ll f(t)\qquad (1 - g(t) \le \sigma \le 2, t \ge 0)
+\zeta(\sigma + it) \ll f(t)\qquad (1 - g(t) \le \sigma \le 2, t \ge t_0)
 \]
 then $\zeta(\sigma + it) \ne 0$ for
 \[
 \sigma \ge 1 - A\frac{g(2t + 1)}{\log f(2t + 1)}
 \]
-where $A > 0$ is an absolute constant.
+where $A > 0$ is an absolute constant and $t$ is sufficiently large.
 \end{lemma}
 \begin{proof}
 See \cite[Theorem 3.10]{titchmarsh_theory_1986}.
 \end{proof}
 
-\begin{theorem}[Classical zero free region]\label{zfr-classical}
+\begin{theorem}[Classical zero free region]\label{zfr-classical}\uses{zeta-zero-free-def}
+\lean{Expdb.ClassicalZetaStripGrowthHypothesis, Expdb.ClassicalZeroFreeRegionStatement, Expdb.classicalZeroFreeRegion_of_muToZeroFree}
 One has $\zeta(\sigma + it) \ne 0$ if
 \[
 \sigma \ge 1 - \frac{A}{\log t}.
 \]
 for an absolute constant $A > 0$ and $t$ sufficiently large.
 \end{theorem}
-\begin{proof}
+\begin{proof}\uses{mu_to_zero_free, zeta-convexity}\leanok
 Thanks to the convexity bound $\mu(\sigma) \le (1-\sigma)/2$, one may take $g(t) = 1/2$, $f(t) = t^{1/4 + o(1)}$ in \Cref{mu_to_zero_free}. The result follows.
 \end{proof}
 
 This classical result has been improved in a number of works, most of which make crucial use of non-trivial estimates of certain types of exponential sums.
 
-\begin{theorem}[Littlewood zero free region]\label{zfr-littlewood}
+\begin{theorem}[Littlewood zero free region]\label{zfr-littlewood}\uses{zeta-zero-free-def}
+\lean{Expdb.LittlewoodZetaStripGrowthHypothesis, Expdb.LittlewoodZeroFreeRegionStatement, Expdb.littlewoodZeroFreeRegion_of_muToZeroFree}
 One has $\zeta(\sigma + it) \ne 0$ if
 \[
 \sigma \ge 1 - \frac{A \log\log t}{\log t}
 \]
 for an absolute constant $A > 0$ and $t$ sufficiently large.
 \end{theorem}
-\begin{proof}
+\begin{proof}\uses{mu_to_zero_free, exp-pair-mu, vdc-class}\leanok
 Follows from the zeta bound corresponding to
 \[
 \mu\left(1 - \frac{k}{2^k - 2}\right) \le \frac{1}{2^k - 2}
@@ -121,7 +133,8 @@ and using the Phragm\'en Lindel\"of principle, one has
 so we may take $f(t) = (\log t)^5$ and $g(t) = (\log\log t)^2/\log t$ in \Cref{mu_to_zero_free}.
 \end{proof}
 
-\begin{theorem}[Chudakov zero free region]\label{zfr-chudakov}
+\begin{theorem}[Chudakov zero free region]\label{zfr-chudakov}\uses{zeta-zero-free-def}
+\lean{Expdb.ChudakovZeroFreeRegionStatement}
 One has $\zeta(\sigma + it) \ne 0$ if
 \[
 \sigma \ge 1 - \frac{1}{(\log t)^{3/4 + o(1)}}
@@ -129,14 +142,15 @@ One has $\zeta(\sigma + it) \ne 0$ if
 for $t$ sufficiently large.
 \end{theorem}
 
-\begin{theorem}[Korobov-Vinogradov zero free region]\label{zfr-vk}
+\begin{theorem}[Korobov-Vinogradov zero free region]\label{zfr-vk}\uses{zeta-zero-free-def}
+\lean{Expdb.VinogradovKorobovZetaStripGrowthHypothesis, Expdb.VinogradovKorobovZeroFreeRegionStatement, Expdb.vinogradovKorobovZeroFreeRegion_of_muToZeroFree}
 One has $\zeta(\sigma + it) \ne 0$ if
 \[
 \sigma \ge 1 - \frac{A}{(\log t)^{2/3}(\log\log t)^{1/3}}
 \]
 for an absolute constant $A > 0$ and $t$ sufficiently large.
 \end{theorem}
-\begin{proof}
+\begin{proof}\uses{mu_to_zero_free}\leanok
 Via estimates of Vinogradov's integral, one may obtain an estimate of the form (see e.g. Richert \cite{richert_zur_1967})
 \[
 \zeta(\sigma + it) \ll t^{B(1 - \sigma)^{3/2}}(\log t)^{O(1)}\qquad (1/2 \le \sigma \le 1)

@@ -2,7 +2,10 @@
 
 Now we study a variant of the exponent $\LV(\sigma,\tau)$, specialized to the Riemann zeta function.
 
-\begin{definition}[Large value zeta exponent]\label{lvz-def} Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. We define $\LV_\zeta(\sigma,\tau) \in [-\infty, +\infty)$ to be the least (fixed) exponent for which the following claim is true: if $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a zeta large value pattern with $N$ is unbounded, $T = N^{\tau+o(1)}$, and $V = N^{\sigma+o(1)}$, then $|W| \ll N^{\rho+o(1)}$.
+\begin{definition}[Large value zeta exponent]\label{lvz-def}\uses{lv-def}
+\lean{Expdb.IsZetaLargeValueBound, Expdb.zetaLargeValueBounds, Expdb.zetaLargeValueExponent, Expdb.zetaLargeValueExponent_le_coe_iff}
+\leanok
+Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. We define $\LV_\zeta(\sigma,\tau) \in [-\infty, +\infty)$ to be the least (fixed) exponent for which the following claim is true: if $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a zeta large value pattern with $N$ is unbounded, $T = N^{\tau+o(1)}$, and $V = N^{\sigma+o(1)}$, then $|W| \ll N^{\rho+o(1)}$.
 \end{definition}
 
 \python{large_values}
@@ -12,7 +15,9 @@ We will primarily be interested in the regime $\tau \geq 2$ (as this is the regi
 
 As usual, we have a non-asymptotic formulation of $\LV_\zeta(\sigma,\tau)$:
 
-\begin{lemma}[Asymptotic form of large value exponent at zeta]\label{lvz-asymp}\uses{lvz-def} Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and $\rho \geq 0$  be fixed.  Then the following are equivalent:
+\begin{lemma}[Asymptotic form of large value exponent at zeta]\label{lvz-asymp}\uses{lvz-def}
+\lean{Expdb.IsZetaLargeValueBoundNonAsymptotic, Expdb.ZetaLargeValueAsymptoticEquivalenceStatement}
+Let $1/2 \leq \sigma \leq 1$, $\tau \geq 0$, and $\rho \geq 0$  be fixed.  Then the following are equivalent:
     \begin{itemize}
         \item[(i)] $\LV_\zeta(\sigma,\tau) \leq \rho$.
         \item[(ii)] For every $\eps>0$ there exists $C,\delta>0$ such that if $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ is a zeta large value pattern with $N > C$, $N^{\tau-\delta} \leq T \leq N^{\tau+\delta}$, and $N^{\sigma-\delta} \leq V \leq N^{\sigma+\delta}$, then one has
@@ -22,7 +27,8 @@ As usual, we have a non-asymptotic formulation of $\LV_\zeta(\sigma,\tau)$:
 
 The proof of Lemma \ref{lvz-asymp} proceeds as in previous sections and is omitted.
 
-\begin{lemma}[Basic properties]\label{lvz-basic}\uses{lvz-def}
+\begin{lemma}[Basic properties]\label{lvz-basic}\uses{lvz-def, lv-def}
+\lean{Expdb.zetaLargeValueExponent_anti_sigma, Expdb.zetaLargeValueExponent_le_tau, Expdb.zetaLargeValueExponent_le_largeValueExponent, Expdb.ZetaLargeValueReflectionAndUscStatement}
     \begin{itemize}
         \item[(i)] (Monotonicity in $\sigma$) For any $\tau \geq 0$, $\sigma \mapsto \LV_\zeta(\sigma,\tau)$ is upper semicontinuous and monotone non-increasing.
         \item[(ii)] (Trivial bound) For any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$, we have $\LV_\zeta(\sigma,\tau) \leq \tau$.
@@ -88,7 +94,9 @@ We note that in practice, bounds for $\LV_\zeta(\sigma',\tau)+\sigma'$ are monot
 
 Note in comparison with $\LV(\sigma,\tau)$, that $\LV_\zeta(\sigma,\tau)$ can be $-\infty$, and is indeed conjectured to do so whenever $\sigma>1/2$ and $\tau \geq 1$. Indeed:
 
-\begin{lemma}[Characterization of negative infinite value]\label{lvz-infty}\uses{lvz-def}  Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. Then the following are equivalent:
+\begin{lemma}[Characterization of negative infinite value]\label{lvz-infty}\uses{lvz-def}
+\lean{Expdb.zetaLargeValueExponent_eq_bot_iff_lt_zero, Expdb.UniformZetaSumSubThreshold, Expdb.ZetaLargeValueNegInftyCharacterizationStatement}
+Let $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ be fixed. Then the following are equivalent:
     \begin{itemize}
         \item[(i)] $\LV_\zeta(\sigma,\tau)=-\infty$.
         \item[(ii)] $\LV_\zeta(\sigma,\tau) < 0$.
@@ -103,7 +111,9 @@ Note in comparison with $\LV(\sigma,\tau)$, that $\LV_\zeta(\sigma,\tau)$ can be
     $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N$ unbounded and $V = N^{\sigma+o(1)}$, $W$ is necessarily empty, giving (i). Conversely, if (i) fails, then there must be $(N,T,V,(a_n)_{n \in [N,2N]},J,W)$ with $N$ unbounded and $V = N^{\sigma+o(1)}$ with $W$ non-empty, contradicting (ii).
 \end{proof}
 
-\begin{corollary}\label{beta-zeta-vanish}\uses{lvz-def}  If $\tau \geq 0$ is fixed then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > \tau \beta(1/\tau)$ is fixed. For instance, by \eqref{beta-1}, one has $\LV_\zeta(\sigma,1)=-\infty$ whenever $\sigma > 1/2$ is fixed.
+\begin{corollary}\label{beta-zeta-vanish}\uses{lvz-def, beta-def}
+\lean{Expdb.BetaZetaVanishStatement}
+If $\tau \geq 0$ is fixed then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > \tau \beta(1/\tau)$ is fixed. For instance, by \eqref{beta-1}, one has $\LV_\zeta(\sigma,1)=-\infty$ whenever $\sigma > 1/2$ is fixed.
 \end{corollary}
 
 \begin{proof}\uses{lvz-infty, beta-alpha} Suppose one has data $N, I$  obeying the hypotheses of Lemma \ref{lvz-infty}(iii), then by \eqref{beta-alpha} (with $\alpha = 1/\tau$) one has
@@ -111,7 +121,9 @@ Note in comparison with $\LV(\sigma,\tau)$, that $\LV_\zeta(\sigma,\tau)$ can be
     and the claim follows from Lemma \ref{lvz-infty}.
 \end{proof}
 
-\begin{corollary}\label{lvz-mu}\uses{lvz-def, zeta-grow-def}  If $\tau > 0$ and $1/2 \leq \sigma_0 \leq 1$ are fixed, then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > \sigma_0 + \tau \mu(\sigma_0)$.
+\begin{corollary}\label{lvz-mu}\uses{lvz-def, zeta-grow-def}
+\lean{Expdb.LvzMuVanishStatement, Expdb.LvzMuVanishExtendedStatement}
+If $\tau > 0$ and $1/2 \leq \sigma_0 \leq 1$ are fixed, then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > \sigma_0 + \tau \mu(\sigma_0)$.
 \end{corollary}
 
 \begin{proof}\uses{lvz-infty} From Definition \ref{zeta-grow-def} one has
@@ -123,22 +135,29 @@ Note in comparison with $\LV(\sigma,\tau)$, that $\LV_\zeta(\sigma,\tau)$ can be
     The claim now follows from Lemma \ref{lvz-infty}.
 \end{proof}
 
-\begin{corollary}\label{lvz-exp}\uses{exp-pair-def, lvz-def} If $(k,\ell)$ is an exponent pair, then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $1/2 \leq \sigma \leq 1$, $\tau \geq 0$ are fixed quantities with $\sigma > k \tau + \ell - k$.
+\begin{corollary}\label{lvz-exp}\uses{exp-pair-def, lvz-def}
+\lean{Expdb.zetaLargeValueExponent_eq_bot_of_isExponentPair, Expdb.LvzExponentPairVanishStatement}
+If $(k,\ell)$ is an exponent pair, then $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $1/2 \leq \sigma \leq 1$, $\tau \geq 0$ are fixed quantities with $\sigma > k \tau + \ell - k$.
 \end{corollary}
 
 \begin{proof}\uses{beta-zeta-vanish, beta-duality, lvz-mu, exp-pair-mu} Immediate from Corollary \ref{beta-zeta-vanish} and Lemma \ref{beta-duality}; alternatively, one can use Corollary \ref{lvz-mu} and Corollary \ref{exp-pair-mu}.
 \end{proof}
 
 
-\begin{corollary}\label{lh-vanish}\uses{lvz-def} Assuming the Lindelof hypothesis, one has $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > 1/2$ and $\tau \geq 1$.
+\begin{corollary}\label{lh-vanish}\uses{lvz-def, LH}
+\lean{Expdb.zetaLargeValueExponent_eq_bot_of_lindelofHypothesis}
+\leanok
+Assuming the Lindelof hypothesis, one has $\LV_\zeta(\sigma,\tau) = -\infty$ whenever $\sigma > 1/2$ and $\tau \geq 1$.
 \end{corollary}
 
-\begin{proof}\uses{lvz-mu} Apply Corollary \ref{lvz-mu} with $\sigma_0=1/2$, so that $\mu(\sigma_0)$ vanishes from the Lindelof hypothesis.
+\begin{proof}\uses{lvz-mu}\leanok Apply Corollary \ref{lvz-mu} with $\sigma_0=1/2$, so that $\mu(\sigma_0)$ vanishes from the Lindelof hypothesis.
 \end{proof}
 
 For completeness, we now work out the values of $\LV_\zeta(\sigma,\tau)$ in the remaining cases not covered by the above corollary.
 
-\begin{lemma}[Value at $\sigma=1/2$]\label{lvz-2}\uses{lvz-def} One has $\LV_\zeta(1/2,\tau) = \tau$ for all $\tau \geq 1$.
+\begin{lemma}[Value at $\sigma=1/2$]\label{lvz-2}\uses{lvz-def}
+\lean{Expdb.ZetaLargeValueAtHalfStatement}
+One has $\LV_\zeta(1/2,\tau) = \tau$ for all $\tau \geq 1$.
 \end{lemma}
 
 \begin{proof}\uses{lvz-basic, l2-int, l2-mvt}  The upper bound $\LV_\zeta(1/2,\tau) \leq \tau$  follows from Lemma \ref{lvz-basic}(ii), so it suffices to prove the lower bound.  Accordingly, let $N$ be unbounded, let $T  = CN$ for a large fixed constant $C$, and set $I := [N,2N]$.  In the case $\sigma=1$, we see from the $L^2$ mean value theorem (Lemma \ref{l2-int}) that the expression $\sum_{n \in I} n^{-it}$ has an $L^2$ mean of $\asymp N^{1/2}$ for $t \in [T,2T]$; on other hand, from \eqref{beta-1} we also have an $L^\infty$ norm of $O(N^{1/2+o(1)})$.  We conclude that $|\sum_{n \in I} n^{-it}| \gg N^{1/2+o(1)}$ for $t$ in a subset of $[T,2T]$ of measure $T^{1-o(1)}$, and hence on a $1$-separated subset of cardinality $\gg T^{1-o(1)}$.  This gives the claim $\LV(1/2,1) \geq 1$.
@@ -157,7 +176,9 @@ For completeness, we now work out the values of $\LV_\zeta(\sigma,\tau)$ in the 
     By the monotonicity of $\LV_\zeta$ in $\sigma$, this implies that $\LV_\zeta(1/2,\tau) \geq \tau$, as required.
 \end{proof}
 
-\begin{lemma}[Value at $\tau<1$]\label{lvz-small-tau}\uses{lvz-def} If $0 \leq \tau < 1$, then $\LV_\zeta(\sigma,\tau)$ is equal to $-\infty$ for $\sigma > 1-\tau$ and equal to $\tau$ for $\sigma \leq 1-\tau$.
+\begin{lemma}[Value at $\tau<1$]\label{lvz-small-tau}\uses{lvz-def}
+\lean{Expdb.ZetaLargeValueSmallTauStatement}
+If $0 \leq \tau < 1$, then $\LV_\zeta(\sigma,\tau)$ is equal to $-\infty$ for $\sigma > 1-\tau$ and equal to $\tau$ for $\sigma \leq 1-\tau$.
 \end{lemma}
 
 \begin{proof}\uses{beta-zeta-vanish, beta-triv}  The first claim follows from Corollary \ref{beta-zeta-vanish} and Lemma \ref{beta-triv}.  For the second claim, it suffices by Lemma \ref{lvz-basic}(ii) to establish the lower bound $\LV_\zeta(\sigma,\tau) \geq \tau$.  But this is clear from \eqref{nit}.
@@ -166,7 +187,9 @@ For completeness, we now work out the values of $\LV_\zeta(\sigma,\tau)$ in the 
 
 One can use exponent pairs to control $\LV_\zeta(\sigma,\tau)$:
 
-\begin{lemma}[From exponent pairs to zeta large values estimate]\label{zeta-from-exp}\uses{lvz-def, exp-pair-def}\cite[Theorem 8.2]{ivic} If $(k,\ell)$ is an exponent pair with $k>0$, then for any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ one has
+\begin{lemma}[From exponent pairs to zeta large values estimate]\label{zeta-from-exp}\uses{lvz-def, exp-pair-def}\cite[Theorem 8.2]{ivic}
+\lean{Expdb.ZetaLargeValueFromExponentPairStatement}
+If $(k,\ell)$ is an exponent pair with $k>0$, then for any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$ one has
     $$ \LV_\zeta(\sigma,\tau) \leq \max\left( \tau - 6(\sigma-1/2), \frac{k+\ell}{k} \tau - \frac{2(1+2k+2\ell)}{k} (\sigma-1/2) \right).$$
 \end{lemma}
 
@@ -174,7 +197,9 @@ By applying this lemma to the exponent pairs in Corollary \ref{add-exponential},
 
 A useful connection between large values estimates and large values estimates for the zeta function is the following strengthening of Theorem \ref{montgomery-lv}.
 
-\begin{lemma}[Hal\'asz--Montgomery inequality]\label{hl-improv}\uses{lv-def, lvz-def}  For any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$, we have
+\begin{lemma}[Hal\'asz--Montgomery inequality]\label{hl-improv}\uses{lv-def, lvz-def}
+\lean{Expdb.HalaszMontgomeryInequalityStatement}
+For any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$, we have
     $$ \LV(\sigma,\tau) \leq \max\left(2-2\sigma, 1 - 2\sigma + \sup_{\stackrel{1 \leq \tau' \leq \tau}{\max(1/2,2\sigma-1) \leq \sigma' \leq 1}}  \sigma' + \LV_\zeta(\sigma',\tau') \right).$$
 \end{lemma}
 
@@ -199,22 +224,31 @@ Note from Lemma \ref{beta-zeta-vanish} one could also impose the restriction $\s
     The case $\sigma' < 1/2$ is dominated by that of $\sigma'=1/2$.  The claim now follows.
 \end{proof}
 
-\begin{corollary}[Converting a bound on $\mu$ to a large values theorem]\label{mu-lv}\uses{lv-def, zeta-grow-def}  If $1/2 \leq \sigma \leq 1$, $\sigma' \leq 1$, and $\tau \geq 0$ are fixed, then
+\begin{corollary}[Converting a bound on $\mu$ to a large values theorem]\label{mu-lv}\uses{lv-def, zeta-grow-def}
+\lean{Expdb.largeValueExponent_le_two_sub_two_mul_of_mu_lt, Expdb.largeValueExponent_le_of_mu_upper, Expdb.largeValueExponent_le_of_mu}
+\leanok
+If $1/2 \leq \sigma \leq 1$, $\sigma' \leq 1$, and $\tau \geq 0$ are fixed, then
     $$\LV(\sigma,\tau) \leq \max\left( 2-2\sigma, 2 - 2\sigma + \tau - \frac{2\sigma-1-\sigma'}{\mu(\sigma')} \right).$$
     In particular, the Montgomery conjecture holds for $\tau \leq \frac{2\sigma-1-\sigma'}{\mu(\sigma')}$.
 \end{corollary}
 
-\begin{proof}\uses{montgomery-subdivide, hl-improv, lvz-mu} By Lemma \ref{montgomery-subdivide} it suffices to verify the claim for $\tau < \frac{2\sigma-1-\sigma'}{\mu(\sigma')}$.  The claim now follows from Lemma \ref{hl-improv} and Corollary \ref{lvz-mu}.
+\begin{proof}\uses{montgomery-subdivide, hl-improv, lvz-mu}\leanok By Lemma \ref{montgomery-subdivide} it suffices to verify the claim for $\tau < \frac{2\sigma-1-\sigma'}{\mu(\sigma')}$.  The claim now follows from Lemma \ref{hl-improv} and Corollary \ref{lvz-mu}.
 \end{proof}
 
 
-\begin{theorem}[Hal\'asz-Tur\'an large values theorem]\label{htlv}\cite[Theorem 1]{halasz_distribution_1969} On the Lindel\"of hypothesis, one has the Montgomery conjecture whenever $\sigma > 3/4$.
+\begin{theorem}[Hal\'asz-Tur\'an large values theorem]\label{htlv}\cite[Theorem 1]{halasz_distribution_1969}\uses{lv-def, LH}
+\lean{Expdb.halasz_turan_large_values}
+\leanok
+On the Lindel\"of hypothesis, one has the Montgomery conjecture whenever $\sigma > 3/4$.
 \end{theorem}
 
-\begin{proof}\uses{mu-lv}  Immediate from Corollary \ref{mu-lv}, since $\mu(1/2)=0$ in this case.
+\begin{proof}\uses{mu-lv}\leanok  Immediate from Corollary \ref{mu-lv}, since $\mu(1/2)=0$ in this case.
 \end{proof}
 
-\begin{theorem}[First Ivic large values theorem]\label{ivic-lvt-82}\uses{lv-def}\cite[Lemma 8.2]{ivic}  If $\tau \geq 0$ and $1/2 < \sigma < \sigma' < 1$ are fixed, then
+\begin{theorem}[First Ivic large values theorem]\label{ivic-lvt-82}\uses{lv-def}\cite[Lemma 8.2]{ivic}
+\lean{Expdb.ivicLvtSlope, Expdb.ivicLvtTheta, Expdb.ivicMuMajorant, Expdb.zetaGrowthExponent_le_ivicMuMajorant, Expdb.ivicLvt_exact_identity, Expdb.first_ivic_large_values}
+\leanok
+If $\tau \geq 0$ and $1/2 < \sigma < \sigma' < 1$ are fixed, then
     $$ \LV(\sigma', \tau) \leq \max( 2 - 2\sigma', \tau - f(\sigma) (\sigma'-\sigma) )$$
     where $f(\sigma)$ is equal to
     \begin{align*}
@@ -228,7 +262,7 @@ Note from Lemma \ref{beta-zeta-vanish} one could also impose the restriction $\s
     $$ \tau \leq \sup_{1/2 < \sigma < \sigma'} f(\sigma) (\sigma'-\sigma) + 2 - 2 \sigma'.$$
 \end{theorem}
 
-\begin{proof} We set $\theta$ to equal
+\begin{proof}\uses{mu-lv, zeta-convex, zeta-functional, mu-beta}\leanok We set $\theta$ to equal
 $$ (3\sigma-2)/(2\sigma-1) \hbox{ for } 1/2 < \sigma \leq 2/3;$$
 $$ (9\sigma-6)/(4\sigma-1) \hbox{ for } 2/3 \leq \sigma \leq 11/14;$$
 $$ (25\sigma-16)/(8\sigma+1) \hbox{ for } 11/14 \leq \sigma \leq 13/15;$$
@@ -247,7 +281,10 @@ The right-hand side can be computed to equal $f(\sigma)(\sigma'-\sigma) + 2 - 2\
 
 Another typical application of the Hal\'asz-Montgomery inequality is
 
-\begin{lemma}[Second Ivic large values theorem]\label{ivic-lvt}\cite[(11.40)]{ivic}\uses{lv-def, montgomery-subdivide}  For any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$, one has
+\begin{lemma}[Second Ivic large values theorem]\label{ivic-lvt}\cite[(11.40)]{ivic}\uses{lv-def, montgomery-subdivide}
+\lean{Expdb.second_ivic_large_values_raw, Expdb.second_ivic_large_values}
+\leanok
+For any $1/2 \leq \sigma \leq 1$ and $\tau \geq 0$, one has
     $$ \LV(\sigma,\tau) \leq \max( 2-2\sigma, \tau + 9-12\sigma, 3\tau + 19(3-4\sigma)/2).$$
     In particular, optimizing using subdivision (Lemma \ref{montgomery-subdivide}) we have
     $$ \LV(\sigma,\tau) \leq \max\left( 2-2\sigma, \tau + 9-12\sigma, \tau - \frac{84\sigma-65}{6}\right).$$
@@ -255,7 +292,7 @@ Another typical application of the Hal\'asz-Montgomery inequality is
     $$ \tau \leq \min\left( 10\sigma-7, 12 \sigma - \frac{53}{6}\right).$$
 \end{lemma}
 
-\begin{proof}\uses{hl-improv, zeta-from-exp, add-exponential}  Write $\rho := \LV(\sigma,\tau)$, and let $\eps>0$ be arbitrary. By Lemma \ref{hl-improv}, we may assume without loss of generality that
+\begin{proof}\uses{hl-improv, zeta-from-exp, add-exponential}\leanok  Write $\rho := \LV(\sigma,\tau)$, and let $\eps>0$ be arbitrary. By Lemma \ref{hl-improv}, we may assume without loss of generality that
     $$ \rho \leq \max( 2-2\sigma, 1-2\sigma + \sigma' + \min( \rho, \LV_\zeta(\sigma',\tau')) ) + \eps$$
     for some $1/2 \leq \sigma' \leq 1$ and $1 \leq \tau' \leq \tau$.  On the other hand, from Lemma \ref{zeta-from-exp} applied to the exponent pair $(2/7,4/7)$ from Lemma \ref{add-exponential}, and bounding $\tau'$ by $\tau$, one has
     $$ \LV_\zeta(\sigma',\tau') \leq \max( \tau-6(\sigma'-1/2), 3\tau - 19(\sigma'-1/2))$$

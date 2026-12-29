@@ -22,6 +22,12 @@ public import Expdb.ExponentialSums.TrivialBounds
 public import Expdb.ExponentialSums.UpperSemicontinuity
 public import Expdb.Fourier.Bump
 public import Expdb.Fourier.L2Integral
+public import Expdb.LargeValues.LargeValueExponent
+public import Expdb.LargeValues.LargeValueExponentNonAsymptotic
+public import Expdb.LargeValues.LargeValueExponentProperties
+public import Expdb.LargeValues.Power
+public import Expdb.LargeValues.MeanValue
+public import Expdb.LargeValues.Halasz
 public import Expdb.Mathlib.Poisson
 public import Expdb.Mathlib.EulerMaclaurin
 public import Expdb.Mathlib.NonstationaryPhase
@@ -31,6 +37,17 @@ public import Expdb.Mathlib.IteratedDeriv
 public import Expdb.Mathlib.PartialSummation
 public import Expdb.Mathlib.InverseFunction
 public import Expdb.Mathlib.QuadraticNormalization
+public import Expdb.ZeroFreeRegion.ZeroFreeRegion
+public import Expdb.ZeroFreeRegion.ZeroFreeRegionGrowth
+public import Expdb.ZetaGrowth.ZetaGrowthBounds
+public import Expdb.ZetaGrowth.ZetaGrowthDerived
+public import Expdb.ZetaGrowth.ZetaGrowthExponent
+public import Expdb.ZetaGrowth.ZetaGrowthExponentNonAsymptotic
+public import Expdb.ZetaGrowth.ZetaGrowthLiterature
+public import Expdb.ZetaLargeValues.ZetaLargeValues
+public import Expdb.ZetaLargeValues.ZetaLargeValuesTheorems
+public import Expdb.ZetaMoments.ZetaMoments
+public import Expdb.ZetaMoments.ZetaMomentsLiterature
 
 /-!
 # Exponent database

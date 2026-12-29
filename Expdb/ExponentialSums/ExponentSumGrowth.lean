@@ -169,14 +169,8 @@ private theorem norm_exponentialSum_le_three_mul
     (hN : ∀ i, 1 ≤ N i)
     (hab : ∀ i, IsDyadicSubinterval (N i) (a i) (b i))
     (i : ℕ) :
-    ‖exponentialSum F T N a b i‖ ≤ 3 * N i := by
-  calc
-    ‖exponentialSum F T N a b i‖ ≤ ((Finset.Icc (a i) (b i)).card : ℝ) :=
-      norm_exponentialSumAt_le_card _ _ _ _ _
-    _ ≤ (b i : ℝ) + 1 := by
-      rw [Nat.card_Icc]
-      exact_mod_cast Nat.sub_le _ _
-    _ ≤ 3 * N i := by linarith [hab i |>.2, hN i]
+    ‖exponentialSum F T N a b i‖ ≤ 3 * N i :=
+  (norm_exponentialSumAt_le_card _ _ _ _ _).trans ((hab i).card_le_three_mul (hN i))
 
 /-- The triangle inequality gives the admissible exponent `α`. -/
 theorem isExponentSumBound_self (α : ℝ≥0) :

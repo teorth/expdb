@@ -31,6 +31,17 @@ namespace Expdb
 abbrev IsDyadicSubinterval (N : ℝ) (a b : ℕ) : Prop :=
   N ≤ (a : ℝ) ∧ (b : ℝ) ≤ 2 * N
 
+/-- A dyadic subinterval of `[N, 2N]` contains at most
+`3 * N` natural numbers when `1 ≤ N`. -/
+theorem IsDyadicSubinterval.card_le_three_mul
+    {N : ℝ} {a b : ℕ}
+    (hab : IsDyadicSubinterval N a b) (hN : 1 ≤ N) :
+    ((Finset.Icc a b).card : ℝ) ≤ 3 * N := by
+  have h1 : ((Finset.Icc a b).card : ℝ) ≤ (b : ℝ) + 1 := by
+    rw [Nat.card_Icc]
+    exact_mod_cast Nat.sub_le _ _
+  linarith [hab.2]
+
 /-- The oscillatory factor `x ↦ e(T F(x / N))`. -/
 def oscillatory (F : ℝ → ℝ) (T N : ℝ) (x : ℝ) : ℂ :=
   𝐞 (T * F (x / N))
