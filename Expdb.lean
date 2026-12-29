@@ -38,6 +38,11 @@ public import Expdb.ZetaGrowth.ZetaGrowthDerived
 public import Expdb.ZetaGrowth.ZetaGrowthExponent
 public import Expdb.ZetaGrowth.ZetaGrowthExponentNonAsymptotic
 public import Expdb.ZetaGrowth.ZetaGrowthLiterature
+public import Expdb.PrimeCounting.PrimeCounting
+public import Expdb.PrimeCounting.PrimeCountingLiterature
+public import Expdb.ShortIntervalPrimes.ShortIntervalPrimes
+public import Expdb.ShortIntervalPrimes.ShortIntervalPrimesLiterature
+public import Expdb.DeBruijnNewman.DeBruijnNewman
 
 /-!
 # Exponent database

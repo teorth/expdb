@@ -27,7 +27,13 @@ De Bruijn \cite{debr} introduced the more general family of functions $H_t \colo
 \end{equation}
 As noted in \cite[p.114]{csv}, one can view $H_t$ as the evolution of $H_0$ under the backwards heat equation $\partial_t H_t(z)= -\partial_{zz} H_t(z)$.
 As with $H_0$, each of the $H_t$ is also an entire even function with functional equation $H_t(\overline{z}) = \overline{H_t(z)}$.  From results of P\'olya \cite{polya} it is known that if $H_t$ has purely real zeroes for some $t$ then $H_{t'}$ has purely real zeroes for all $t'>t$.
-De Bruijn showed that the zeroes of $H_t$ are purely real for $t \geq 1/2$.  Strengthening these results, Newman \cite{newman} showed that there is an absolute constant $-\infty < \Lambda \leq 1/2$, now known as the \emph{De Bruijn-Newman constant}, with the property that $H_t$ has purely real zeroes if and only if $t \geq \Lambda$.  The Riemann hypothesis is then clearly equivalent to the upper bound $\Lambda \leq 0$.  Newman conjectured the complementary lower bound $\Lambda \geq 0$, and noted that this conjecture asserts that if the Riemann hypothesis is true, it is only ``barely so''.
+De Bruijn showed that the zeroes of $H_t$ are purely real for $t \geq 1/2$.
+
+\begin{definition}[De Bruijn--Newman constant]\label{dbn-def}
+\lean{Expdb.riemannXi, Expdb.deBruijnH0, Expdb.deBruijnPhi, Expdb.deBruijnHt, Expdb.deBruijnHt_neg, Expdb.deBruijnHt_conj, Expdb.HasOnlyRealZeros, Expdb.deBruijnNewmanConstant, Expdb.DeBruijnH0FourierAndRhStatement, Expdb.NewmanThresholdTheoremStatement, Expdb.riemannHypothesis_iff_deBruijnNewmanConstant_le_zero}
+\leanok
+Strengthening these results, Newman \cite{newman} showed that there is an absolute constant $-\infty < \Lambda \leq 1/2$, now known as the \emph{De Bruijn-Newman constant}, with the property that $H_t$ has purely real zeroes if and only if $t \geq \Lambda$.  The Riemann hypothesis is then clearly equivalent to the upper bound $\Lambda \leq 0$.  Newman conjectured the complementary lower bound $\Lambda \geq 0$, and noted that this conjecture asserts that if the Riemann hypothesis is true, it is only ``barely so''.
+\end{definition}
 
 Known lower bounds on $\Lambda$ are listed in the tables below.
 
@@ -70,3 +76,8 @@ Known lower bounds on $\Lambda$ are listed in the tables below.
     \hline
   \end{tabular}
 \end{table}
+
+\begin{theorem}[Bounds on the De Bruijn--Newman constant]\label{dbn-bounds}\uses{dbn-def}
+\lean{Expdb.RodgersTaoLowerBoundStatement, Expdb.riemannHypothesis_iff_deBruijnNewmanConstant_eq_zero, Expdb.DeBruijnLowerBoundsTableStatement, Expdb.deBruijnLowerBoundsTable_of_rodgersTao, Expdb.PlattTrudgianUpperBoundStatement, Expdb.DeBruijnUpperBoundsTableStatement, Expdb.deBruijnUpperBoundsTable_of_plattTrudgian}
+One has $0 \leq \Lambda \leq 1/5$.
+\end{theorem}
