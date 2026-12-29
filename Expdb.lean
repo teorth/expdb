@@ -37,6 +37,13 @@ public import Expdb.Mathlib.IteratedDeriv
 public import Expdb.Mathlib.PartialSummation
 public import Expdb.Mathlib.InverseFunction
 public import Expdb.Mathlib.QuadraticNormalization
+public import Expdb.ZeroFreeRegion.ZeroFreeRegion
+public import Expdb.ZeroFreeRegion.ZeroFreeRegionGrowth
+public import Expdb.ZetaGrowth.ZetaGrowthBounds
+public import Expdb.ZetaGrowth.ZetaGrowthDerived
+public import Expdb.ZetaGrowth.ZetaGrowthExponent
+public import Expdb.ZetaGrowth.ZetaGrowthExponentNonAsymptotic
+public import Expdb.ZetaGrowth.ZetaGrowthLiterature
 
 /-!
 # Exponent database
