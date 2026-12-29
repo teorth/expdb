@@ -31,6 +31,10 @@ public import Expdb.Mathlib.IteratedDeriv
 public import Expdb.Mathlib.PartialSummation
 public import Expdb.Mathlib.InverseFunction
 public import Expdb.Mathlib.QuadraticNormalization
+public import Expdb.WaringGoldbach.AdditiveBasis
+public import Expdb.WaringGoldbach.Schnirelmann
+public import Expdb.WaringGoldbach.WaringGoldbach
+public import Expdb.WaringGoldbach.WaringGoldbachLiterature
 
 /-!
 # Exponent database

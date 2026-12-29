@@ -2,7 +2,9 @@
 
 \section{Waring Problem}
 
-\begin{definition}
+\begin{definition}\label{addbasis-def}
+\lean{Expdb.sumset, Expdb.iteratedSumset, Expdb.IsAdditiveBasisOfOrder, Expdb.IsAdditiveBasis, Expdb.additiveBasisOrder, Expdb.isAdditiveBasisOfOrder_iff_eq_univ}
+\leanok
     Let $A\subset\N$ be such that there exists $k$ for which
     \begin{equation}
         \underbrace{A+A+\cdots+A}_{k\text{ times}}=\N \label{addbasis}
@@ -10,12 +12,16 @@
     Then $A$ is called an additive basis of $\N$. The minimum $k$ for which \eqref{addbasis} holds is the order of $A$.
 \end{definition}
 
-\begin{definition}\label{g(k)}
+\begin{definition}\label{g(k)}\uses{addbasis-def}
+\lean{Expdb.kthPowers, Expdb.waringSmallG, Expdb.waringSmallG_one, Expdb.waringIdealSmallG}
+\leanok
 For any $k\ge1$ let $A_k=\{n^k:n\in\N\cup\{0\}\}$. Let $g(k)$ be the order of $A_k$ when it exists.
 That is, $g(k)$ is the minimum number of $k$ powers needed to write any natural number as the sum of (not necessarily unique) $g(k)$ many $k$ powers including 0.
 \end{definition}
 
-\begin{definition}\label{G(k)}
+\begin{definition}\label{G(k)}\uses{addbasis-def, g(k)}
+\lean{Expdb.IsAsymptoticBasisOfOrder, Expdb.waringBigG, Expdb.waringBigG_two}
+\leanok
 For any $k\ge1$, let $G(k)$ be the minimum $m$ such that there exists $N\ge1$ for which
 $$\underbrace{A_k+\cdots+A_k}_{m\text{ times}}=\N\setminus J_N.$$
 where $J_N=\{1,\dots,N\}$.
@@ -24,11 +30,14 @@ That is, $G(k)$ is the minimum number of $k$ powers such that every sufficiently
 
 \subsection{Known values of g(k)}
 
-\begin{theorem}[Lagrange's Four Square Theorem]
+\begin{theorem}[Lagrange's Four Square Theorem]\label{lagrange-four-squares}\uses{g(k)}
+\lean{Expdb.lagrange_four_squares_waring, Expdb.isAdditiveBasisOfOrder_squares_four, Expdb.not_mem_iteratedSumset_squares_three_of_mod_eight}
+\leanok
 We have $g(2)=4$; that is every natural number may be written as the sum of $4$ perfect squares.
 \end{theorem}
 
-\begin{theorem}[Linnik \cite{Linnik_Линник1943}]
+\begin{theorem}[Linnik \cite{Linnik_Линник1943}]\uses{g(k)}
+\lean{Expdb.LinnikHilbertWaringStatement, Expdb.MahlerWaringIdealFormulaStatement}
 $g(k)$ exists for all $k\ge1$.
 \label{HilbertExistence}
 \end{theorem}
@@ -49,7 +58,9 @@ It has been shown for all $k > 5000$, $\{(3/2)^k\}\le1-a^{k}$ where $a=2^{-0.9}\
 
 Only 2 values of $G(k)$ are known definitively: $G(2)=4$ as shown by Lagrange and $G(4)=16$ as shown by Davenport \cite{7dbd7a34-182d-3a8c-ac41-9dfc57f8937a}.
 
-\begin{definition}
+\begin{definition}\label{G1-def}\uses{g(k)}
+\lean{Expdb.HasNaturalDensity, Expdb.waringDensityG1, Expdb.DavenportBigGFourStatement, Expdb.KnownWaringDensityG1Statement}
+\leanok
     Let $G_1(k)$ be the smallest number $m$ such that
     $$d(\underbrace{A_k+\cdots+A_k}_{m\text{ times}})=1$$
     where $d(A)$ represents the natural density of $A$:
@@ -80,7 +91,8 @@ $G_1(k)$ has been determined for $5$ values:
 
 \subsection{General bounds for $G(k)$}
 
-\begin{theorem}[Brudern and Wooley 2022 \cite{bruedern2022waringsproblemlargerpowers}]
+\begin{theorem}[Brudern and Wooley 2022 \cite{bruedern2022waringsproblemlargerpowers}]\uses{G(k)}
+\lean{Expdb.BrudernWooley2022Statement, Expdb.smallWaringBigGTable, Expdb.SmallWaringBigGBoundsStatement}
     For all $k\ge1$,
 $$G(k)<k(\log k+C_1)+C_2$$
 Furthermore,
@@ -95,14 +107,20 @@ $$G(k)\le k(\log k+\log\log k+2+O(\log\log k/\log k))$$
 
 \subsubsection{$k=3$}
 
-\begin{lemma} $G(3)\ge4$
+\begin{lemma}\label{waring-G3-lower}\uses{G(k)}
+\lean{Expdb.not_mem_iteratedSumset_cubes_three_of_mod_nine, Expdb.four_le_of_isAsymptoticBasisOfOrder_cubes, Expdb.four_le_waringBigG_three}
+\leanok
+$G(3)\ge4$
 \end{lemma}
-\begin{proof}
+\begin{proof}\leanok
     Note cubes are congruent $1,-1,0$ modulo $9$. Thus, numbers congruent $4,5$ modulo $9$ may not be expressed as the sum of $3$ cubes.
 \end{proof}
 
 
-\begin{theorem}[Linnik \cite{Linnik_1943_sum_cubes}] $G(3)\le7$\end{theorem}
+\begin{theorem}[Linnik \cite{Linnik_1943_sum_cubes}]\label{linnik-G3-upper}\uses{G(k)}
+\lean{Expdb.LinnikCubesSevenStatement}
+$G(3)\le7$
+\end{theorem}
 
 
 The exact value of $G(3)$ is conjectured to be $4$, but has not been proven.
@@ -141,7 +159,8 @@ for $m,n,k\in\N$, and Theorem \ref{HilbertExistence} states that for any fixed $
 \end{equation}
 The following theorem due to Erich Kamke provides a partial result.
 
-\begin{theorem}[Kamke]
+\begin{theorem}[Kamke]\label{kamke-thm}\uses{addbasis-def}
+\lean{Expdb.KamkePolynomialBasisStatement}
     Let $f(x)$ be an integer valued polynomial such that there does not exist $d\in\N$ such that $d|f(n)$ for all $n\in\N$. Then for sufficiently large $k$,
     $$f(x_1)+f(x_2)+\cdots+f(x_k)=m$$
     is solvable for all large enough $m$.
@@ -149,7 +168,8 @@ The following theorem due to Erich Kamke provides a partial result.
 
 Assuming the Generalized Riemann Hypothesis (GRH), The solvability of (\ref{WaringGeneral}) can be guaranteed for specific $\mathbf k$. For example:
 
-\begin{theorem}[Wooley]
+\begin{theorem}[Wooley]\label{wooley-grh-thm}
+\lean{Expdb.IsGeneralizedWaringSolvable, Expdb.GeneralizedRiemannHypothesisL, Expdb.WooleyMixedPowersGRHStatement}
     Assuming GRH, then
     \begin{equation}
         x_1^2+x_2^2+x_3^3+x_4^3+x_5^6+x_6^6=n \label{WooleyThm}
@@ -173,7 +193,8 @@ n=p_1^2+p_2^2+p_3^2+p_4^2 \label{GoldbachSquares}
 \end{equation}
 is solvable whenever $n\equiv 4\;(\operatorname{mod}\; 24)$. The following theorem gives the closest solution.
 
-\begin{theorem}[Liu, Wooley, Yu \cite{LIU2004298}]
+\begin{theorem}[Liu, Wooley, Yu \cite{LIU2004298}]\label{liu-wooley-yu}\uses{addbasis-def}
+\lean{Expdb.primeKthPowers, Expdb.goldbachFourSquaresExceptions, Expdb.LiuWooleyYuFourPrimeSquaresStatement}
     Let $E(N)$ be the number of integers $n\equiv 4\;(\operatorname{mod}\; 24)$ for which (\ref{GoldbachSquares}) is not solvable. For any $\epsilon>0$,
     $$E(N)\ll O(N^{\frac38+\epsilon})$$
 \end{theorem}
@@ -189,7 +210,9 @@ and
 $$K(k)=\prod_{(p-1)|k}p^{\gamma(k,p)}$$
 In particular, $K(4)=240$ and $K(5)=2$.
 
-\begin{definition}
+\begin{definition}\label{H-def}\uses{addbasis-def}
+\lean{Expdb.waringGoldbachTheta, Expdb.waringGoldbachGamma, Expdb.waringGoldbachModulus, Expdb.waringGoldbachModulus_four, Expdb.waringGoldbachModulus_five, Expdb.IsWaringGoldbachOrder, Expdb.waringGoldbachH}
+\leanok
     For $k\in\N$, let $H(k)$ be the minimum integer $s$ such that
     $$p_1^k+p_2^k+\cdots+p_s^k=n$$
     is solvable for sufficiently large $n$ whenever $n\equiv s\;(\operatorname{mod}\; K(k))$.
@@ -197,7 +220,9 @@ In particular, $K(4)=240$ and $K(5)=2$.
 
 Finding the value of $H(k)$ is the main focus of the modern Waring-Goldbach problem.
 
-\begin{theorem}[Wooley, Kawada 2001 \cite{kawada_koichi_wooley_trevor_2001}] We have
+\begin{theorem}[Wooley, Kawada 2001 \cite{kawada_koichi_wooley_trevor_2001}]\label{wooley-kawada-2001}\uses{H-def}
+\lean{Expdb.WooleyKawada2001Statement, Expdb.Zhao2014WaringGoldbachStatement}
+We have
     \begin{itemize}
         \item $H(4)\le14$
         \item For any positive $A$,
@@ -214,7 +239,9 @@ Finding the value of $H(k)$ is the main focus of the modern Waring-Goldbach prob
 
 \subsection{When $k\ge7$}
 
-\begin{theorem}[Kumchev, Wooley 2016 \cite{Kumchev2016}] For large values of $k$,
+\begin{theorem}[Kumchev, Wooley 2016 \cite{Kumchev2016}]\label{kumchev-wooley-2016}\uses{H-def}
+\lean{Expdb.waringGoldbachHBoundsTable, Expdb.KumchevWooley2016Statement}
+For large values of $k$,
 \begin{equation}
     H(k)\le(4k-2)\log k-(2\log  2-1)k-3
 \end{equation}
@@ -240,37 +267,47 @@ Finding the value of $H(k)$ is the main focus of the modern Waring-Goldbach prob
 
 \subsection{Existence of Additive Basis}
 
-\begin{definition}
+\begin{definition}\label{schnirelmann-density-def}
+\lean{Expdb.posCount, Expdb.schnirelmannDensity, Expdb.schnirelmannDensity_nonneg, Expdb.schnirelmannDensity_le_one}
+\leanok
     Define the Schnirelmann density of $A\subset \N$ as
     $$\sigma A=\inf_{n\ge1}\frac{\#(A\cap J_n)}{n}$$
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{lower-asymp-density-def}\uses{schnirelmann-density-def}
+\lean{Expdb.lowerAsymptoticDensity, Expdb.schnirelmannDensity_le_lowerAsymptoticDensity}
+\leanok
     Define the lower asymptotic density of $A\subset \N$ as
     $$\delta A=\liminf_{n\to\infty}\frac{\#(A\cap J_n)}{n}$$
 \end{definition}
 
-\begin{theorem}[Schnirelmann \cite{Schnirelmann1933}]
-    Suppose $\sigma A>0$. Then $A$ is an additive basis for $\N$. \label{addbasisthm}
+\begin{theorem}[Schnirelmann \cite{Schnirelmann1933}]\uses{addbasis-def, schnirelmann-density-def}
+\lean{Expdb.schnirelmannDensity_sumset_ge, Expdb.one_sub_schnirelmannDensity_iteratedSumset_le, Expdb.iteratedSumset_two_eq_univ_of_half_lt_schnirelmannDensity, Expdb.schnirelmann_additive_basis}
+\leanok
+    Suppose $\sigma A>0$ (with $0 \in A$). Then $A$ is an additive basis for $\N$. \label{addbasisthm}
 \end{theorem}
 
 With Theorem \ref{addbasisthm}, it is possible to prove many sets form additive bases. For example:
 
-\begin{theorem}[Schnirelmann \cite{Schnirelmann1933}]
+\begin{theorem}[Schnirelmann \cite{Schnirelmann1933}]\label{schnirelmann-primes}\uses{addbasisthm, lower-asymp-density-def}
+\lean{Expdb.primeSet, Expdb.IsPrimeSumAtMost, Expdb.schnirelmannConstant, Expdb.three_le_schnirelmannConstant, Expdb.schnirelmannConstant_le_four_of_ternaryGoldbach, Expdb.schnirelmannConstant_eq_three_of_binaryGoldbach, Expdb.SchnirelmannPrimeBasisStatement}
     Let $\mathbb P$ denote the set of primes. Then, $\delta(\mathbb P+\mathbb P)>0$. Therefore, $\mathbb P$ is an additive basis for $\N$. The order of $\mathbb P$ is denoted $C$ and called Schnirelmann's constant.
 \end{theorem}
 
 Schnirelmann originally bounded $C<80000$ and Helfgott showed in 2013 that $C\le4$ \cite{helfgott2015ternarygoldbachproblem}. Goldbach's conjecture claims that $C=3$.
 
-\begin{theorem}[Romanoff \cite{ASNSP_1995_4_22_4_645_0}]
-    Let $\mathfrak S_a=\{p+a^k:p\in\mathbb P, k\in\N\}$. Then, $\sigma\mathfrak S_a>0$ for all $a\in\N$. Thus, each integer $n$ may be written as the sum of at most $C_a$ primes and $C_a$ powers of $a$, where $C_a$ is a constant depending only on $a$.
+\begin{theorem}[Romanoff \cite{ASNSP_1995_4_22_4_645_0}]\label{romanoff-thm}\uses{addbasisthm}
+\lean{Expdb.romanoffSet, Expdb.RomanoffTheoremStatement, Expdb.romanoff_additive_basis_of_density}
+    Let $\mathfrak S_a=\{p+a^k:p\in\mathbb P, k\in\N\}$. Then, $\sigma\mathfrak S_a>0$ for all $a\in\N$ ($a \ge 2$). Thus, each integer $n$ may be written as the sum of at most $C_a$ primes and $C_a$ powers of $a$, where $C_a$ is a constant depending only on $a$.
 \end{theorem}
 
 
 \subsection{Essential Components}
 
-\begin{definition}
-    $B\subset \N$ is called an essential component if $\sigma(A+B)>\sigma(A)$ for any $A\subset\N$ with $0<\sigma A<1$.
+\begin{definition}\label{essential-component-def}\uses{schnirelmann-density-def, addbasis-def}
+\lean{Expdb.IsEssentialComponent, Expdb.erdos_1936_basis_isEssentialComponent, Expdb.LinnikNonBasisEssentialComponentStatement, Expdb.RuzsaEssentialComponentTheoremStatement}
+\leanok
+    $B\subset \N$ is called an essential component if $\sigma(A+B)>\sigma(A)$ for any $A\subset\N$ with $0<\sigma A<1$ (and $0 \in A$).
 \end{definition}
 
 Linnik showed in 1933 gave the first example of an essential component that is not a basis \cite{zbMATH03105552}.
