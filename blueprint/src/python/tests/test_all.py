@@ -61,6 +61,8 @@ import test_zero_density_energy_regression
 
 print("All ep_to_zd regression test cases passed.")
 
+import test_chae_2026
+
 import test_hypothesis
 
 print("All Hypothesis test cases passed.")

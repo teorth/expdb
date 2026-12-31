@@ -738,6 +738,28 @@ The range of the second bound in Lemma \ref{ivic-zero-density} was recently exte
 \literature
 \code{add_zero_density_chen_debruyne_vindas_2024()}
 
+\begin{theorem}[Chae zero density theorem]\label{chae-density}\cite[Theorems 1.1, 1.2]{chae_zero_2026}\uses{zero-def}  One has $\A(\sigma) \leq 9/4$ for $2/3 \leq \sigma < 1$. Together with Theorem \ref{thm:ingham_zero_density2}, this gives $\|\A\|_\infty \leq 9/4$. More precisely, one has
+$$ \A(\sigma) \leq \begin{cases}
+\dfrac{5-6\sigma}{4(1-\sigma)^2}, & 2/3 \leq \sigma \leq 3/4, \\
+\dfrac{4}{4\sigma-1}, & 3/4 \leq \sigma \leq 7/8, \\
+\dfrac{3}{1+\sigma}, & 7/8 \leq \sigma \leq 15/17, \\
+\dfrac{9}{20\sigma-12}, & 15/17 \leq \sigma \leq 39/44, \\
+\dfrac{4}{4\sigma-1}, & 39/44 \leq \sigma < 1.
+\end{cases}$$
+In particular, the density hypothesis holds for $\sigma \geq 3/4$.
+\end{theorem}
+\literature
+\code{add_zero_density_chae_2026()}
+\derived
+\code{prove_zero_density_chae_2026()}
+
+\begin{proof}\uses{zero-large-cor-0, zero-large-cor, l2-mvt, chae-lvt, guth-maynard-lvt, power-lemma, guth-maynard-density, hb-12} (Sketch) For $2/3 \leq \sigma \leq 11/15$, the bound $\A(\sigma) \leq 9/4$ follows from Corollary \ref{zero-large-cor-0} with $\tau_0 = 3$. For $2 \leq \tau \leq 3$ one uses \eqref{chae-lv1}, or Theorem \ref{l2-mvt} after raising to the third power (Lemma \ref{power-lemma}). The critical case is $\tau = 8/3$, where \eqref{chae-lv1} gives $\LV(\sigma,\tau)/\tau = \frac{9}{4}(1-\sigma)$ for every $\sigma$. For $3 \leq \tau \leq 6$ one raises to the powers $k = 2, \dots, 5$ and uses \eqref{chae-lv1}, Theorem \ref{l2-mvt} and Theorem \ref{guth-maynard-lvt}. For $11/15 \leq \sigma < 1$ the bound $9/4$ follows from Theorem \ref{guth-maynard-density}.
+
+For $3/4 < \sigma < 1$, Corollary \ref{zero-large-cor} with $\tau_0 = 3/2$, Theorem \ref{l2-mvt} and \eqref{chae-lv2} give the density hypothesis, since \eqref{chae-lv2} gives $\LV(\sigma,\tau)/\tau \leq 2-2\sigma$ for $1 \leq \tau \leq 2$. In the same way, Corollary \ref{zero-large-cor-0} with $\tau_0 = 3$, \eqref{chae-lv2} and Theorem \ref{hb-12} give $\A(\sigma) \leq \frac{3}{2\sigma}$ for $3/4 < \sigma < 1$.
+
+The bounds in the display use further arguments from \cite{chae_zero_2026} on a single large value set, namely the additive energy of the set at rational frequencies, a signed trace inequality for $2/3 \leq \sigma \leq 3/4$, and shorter detecting polynomials together with Theorem \ref{hb-12} for $3/4 \leq \sigma < 1$. The endpoint $\sigma = 3/4$ comes from the bound $N(3/4,T) \ll T^{1/2+o(1)}$ in \cite[Theorem 1.2]{chae_zero_2026}.
+\end{proof}
+
 The following result appears in an unpublished preprint of Kerr, and is based on the large values theorems in Theorem \ref{kerr-thm}:
 
 \begin{proposition}\label{kerr-prop}\cite[Theorems 6, 7]{kerr}\uses{kerr-thm, zero-def} One has $\A(\sigma) \leq \frac{3}{2\sigma}$ for $\sigma \geq 23/29$, and
