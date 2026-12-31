@@ -882,12 +882,61 @@ def add_guth_maynard_large_values_estimate2(K):
             )
         )
 
+# Chae (2026) large values theorem [Theorems 1.3 and 1.4]
+# LV(s, t) \leq max(4 - 4s, 4 - 6s + 3t/4) for 2 <= t <= 3, and
+# LV(s, t) \leq max(2 - 2s, 3 - 4s + t/2) for 3/4 < s <= 1 and t >= 1.
+# Outside these ranges the bounds impose no restriction, so each bound is the union of
+# the constrained piece with unconstrained pieces covering the rest of the domain, as in
+# add_lver_guth_maynard_2024c(). The estimate is the intersection of the two regions.
+def add_chae_large_values_estimate():
+    ref = rm.get("chae_zero_2026")
+    box = [
+        [-frac(1,2), 1, 0, 0],                      # sigma >= 1/2
+        [1, -1, 0, 0],                              # sigma <= 1
+        [0, 0, 1, 0],                               # tau >= 0
+        [Constants.TAU_UPPER_LIMIT, 0, -1, 0],      # tau <= TAU_UPPER_LIMIT
+        [0, 0, 0, 1],                               # rho >= 0
+        [Constants.LV_DEFAULT_UPPER_BOUND, 0, 0, -1]# rho <= RHO_UPPER_LIMIT
+    ]
+    trace_bound = Region.from_union_of_halfplanes(
+        [
+            [2, 0, -1, 0],                  # tau <= 2 (unconstrained)
+            [-3, 0, 1, 0],                  # tau >= 3 (unconstrained)
+            [4, -4, 0, -1],                 # rho <= 4 - 4 sigma
+            [4, -6, frac(3,4), -1],         # rho <= 4 - 6 sigma + 3/4 tau
+        ],
+        box
+    )
+    two_length_bound = Region.from_union_of_halfplanes(
+        [
+            [frac(3,4), -1, 0, 0],          # sigma <= 3/4 (unconstrained)
+            [1, 0, -1, 0],                  # tau <= 1 (unconstrained)
+            [2, -2, 0, -1],                 # rho <= 2 - 2 sigma
+            [3, -4, frac(1,2), -1],         # rho <= 3 - 4 sigma + 1/2 tau
+        ],
+        box
+    )
+    literature.add_hypothesis(
+        Hypothesis(
+            "Chae large value estimate",
+            "Large value estimate",
+            lv.Large_Value_Estimate(
+                Region.intersect([trace_bound, two_length_bound]),
+                repr="ρ <= max(4 - 4σ, 4 - 6σ + 3/4τ) for 2 <= τ <= 3, "
+                     "ρ <= max(2 - 2σ, 3 - 4σ + 1/2τ) for σ > 3/4, τ >= 1"
+            ),
+            f"See [{ref.author()}, {ref.year()}]",
+            ref,
+        )
+    )
+
 add_huxley_large_values_estimate()
 add_heath_brown_large_values_estimate()
 add_jutila_large_values_estimate(Constants.LARGE_VALUES_TRUNCATION)
 add_bourgain_large_values_estimate()
 add_guth_maynard_large_values_estimate()
 add_guth_maynard_large_values_estimate2(Constants.LARGE_VALUES_TRUNCATION)
+add_chae_large_values_estimate()
 
 ########################################################################################
 # Chapter 8: List of zeta large value estimates in the literature
@@ -1462,6 +1511,20 @@ def add_zero_density_guth_maynard_2024():
         literature, "15 / (3 + 5 * x)", Itvl(frac(1, 2), 1), rm.get("guth-maynard")
     )
 add_zero_density_guth_maynard_2024()
+
+# M. Chae (2026) Zero density for the Riemann zeta function via mixed traces and differences of heights
+# [Theorem 1.2]. The bound 3/(2 - x) on [1/2, 2/3] is Ingham's, and B(x) <= 9/4 everywhere,
+# which is [Theorem 1.1].
+def add_zero_density_chae_2026():
+    for (bound, interval) in [
+        ("(5 - 6 * x) / (4 * (1 - x) ** 2)", Itvl(frac(2, 3), frac(3, 4))),
+        ("4 / (4 * x - 1)", Itvl(frac(3, 4), frac(7, 8))),
+        ("3 / (1 + x)", Itvl(frac(7, 8), frac(15, 17))),
+        ("9 / (20 * x - 12)", Itvl(frac(15, 17), frac(39, 44))),
+        ("4 / (4 * x - 1)", Itvl(frac(39, 44), 1)),
+    ]:
+        zd.add_zero_density(literature, bound, interval, rm.get("chae_zero_2026"))
+add_zero_density_chae_2026()
 
 
 ########################################################################################

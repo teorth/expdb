@@ -924,6 +924,29 @@ def prove_zero_density_guth_maynard_improved(verbose=True):
         print(zde.data)
     return zdes
 
+def prove_zero_density_chae_2026(verbose=True):
+    """
+    Derive zero density estimates from the Chae large value estimate:
+    - A(σ) <= 9/4 for 2/3 <= σ < 11/15, with L^2 and the Guth--Maynard large value
+      estimate, using method 1. Together with Ingham's bound on [1/2, 2/3] and the
+      Guth--Maynard bound on [11/15, 1], this gives ||A||_\\infty <= 9/4.
+    - A(σ) <= 2 for 3/4 < σ < 1, with L^2 only, using method 2 with tau0 = 3/2.
+    - A(σ) <= 3/(2σ) for 3/4 < σ < 1, with the Heath-Brown twelfth moment, using
+      method 1.
+    The returned list contains the estimates of all three derivations.
+    """
+    chae = literature.find_hypothesis(name="Chae large value estimate")
+    gm = literature.find_hypothesis(name="Guth--Maynard large value estimate")
+    hb = literature.find_hypothesis(
+        hypothesis_type="Zeta large value estimate", keywords="Heath-Brown"
+    )
+    right = Interval(frac(3,4), 1, False, False)
+    return (
+        prove_zero_density([chae, gm], verbose, Interval(frac(2,3), frac(11,15)), "Chae", tau0=frac(3))
+        + prove_zero_density([chae], verbose, right, "Chae", tau0=Affine(0, frac(3,2), right), method=2)
+        + prove_zero_density([chae, hb], verbose, right, "Chae", tau0=frac(3))
+    )
+
 def compute_best_zero_density():
 
     """
@@ -962,6 +985,7 @@ def prove_all_zero_density_estimates():
     prove_zero_density_guth_maynard_2024()
     prove_zero_density_heathbrown_extended()
     prove_zero_density_bourgain_improved()
+    prove_zero_density_chae_2026()
     compute_best_zero_density()
 
 #################################################################################################
