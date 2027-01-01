@@ -64,7 +64,7 @@ jobs:
           fetch-depth: 0 # Fetch all history for all branches and tags
 
       - name: Build and lint project
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # 2025-07-02
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # 2025-07-02
         with:
           build: true
           lint: false
